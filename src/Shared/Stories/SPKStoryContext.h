@@ -43,6 +43,11 @@ BOOL SPKStoryManualSeenAppliesToContext(SPKStoryContext *_Nullable context);
 /// Manually Mark Seen is on in either the tap or the toggle mode.
 BOOL SPKStoryManualSeenEnabled(void);
 BOOL SPKStoryEyeButtonTogglesSeenReceipts(void);
+/// The Swift story viewer some accounts get instead of IGStoryViewerViewController
+/// (IG 456+). It does not inherit from the Objective-C viewer.
+Class _Nullable SPKStorySwiftViewerControllerClass(void);
+/// Whether `object` is either story viewer view controller.
+BOOL SPKStoryObjectIsViewerController(id _Nullable object);
 BOOL SPKStorySeenReceiptsSessionEnabled(void);
 /// Starts a seen-receipts session scoped to `viewer`, or ends it when nil.
 void SPKStorySetSeenReceiptsSessionViewer(UIViewController *_Nullable viewer);

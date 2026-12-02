@@ -48,13 +48,15 @@ static id SPKStoryFirstObjectForSelectors(id target, NSArray<NSString *> *select
 static NSString *SPKStoryMediaID(id media);
 static NSString *SPKStoryFullNameFromMediaObject(id media);
 
-static UIViewController *SPKStoryViewerControllerFromController(UIViewController *controller, Class viewerClass) {
+// Some accounts get a Swift story viewer that does not inherit from the
+// Objective-C one, so both classes count as the viewer.
+static UIViewController *SPKStoryViewerControllerFromController(UIViewController *controller) {
     for (UIViewController *walker = controller; walker; walker = walker.parentViewController) {
-        if (!viewerClass || [walker isKindOfClass:viewerClass])
+        if (SPKStoryObjectIsViewerController(walker))
             return walker;
     }
     for (UIViewController *walker = controller.presentingViewController; walker; walker = walker.presentingViewController) {
-        if (!viewerClass || [walker isKindOfClass:viewerClass])
+        if (SPKStoryObjectIsViewerController(walker))
             return walker;
     }
     return nil;
@@ -64,21 +66,20 @@ static UIViewController *SPKStoryViewerControllerFromOverlay(UIView *overlayView
     if (!overlayView)
         return nil;
 
-    Class viewerClass = NSClassFromString(@"IGStoryViewerViewController");
     for (UIResponder *responder = overlayView; responder; responder = responder.nextResponder) {
-        if (viewerClass && [responder isKindOfClass:viewerClass])
+        if (SPKStoryObjectIsViewerController(responder))
             return (UIViewController *)responder;
     }
 
     id ancestor = SPKObjectForSelector(overlayView, @"_viewControllerForAncestor");
     UIViewController *viewer = [ancestor isKindOfClass:[UIViewController class]]
-                                   ? SPKStoryViewerControllerFromController(ancestor, viewerClass)
+                                   ? SPKStoryViewerControllerFromController(ancestor)
                                    : nil;
     if (viewer)
         return viewer;
 
     UIViewController *nearest = [SPKUtils nearestViewControllerForView:overlayView];
-    viewer = SPKStoryViewerControllerFromController(nearest, viewerClass);
+    viewer = SPKStoryViewerControllerFromController(nearest);
     return viewer ?: nearest;
 }
 
@@ -271,6 +272,9 @@ static id SPKStoryItemSeenReporter(id sectionController, id viewerController) {
     if ([reporter respondsToSelector:reportSelector])
         return reporter;
     id viewerContext = viewerController ? [SPKUtils getIvarForObj:viewerController name:"_viewerContext"] : nil;
+    // The Swift story viewer stores it without the underscore.
+    if (!viewerContext && viewerController)
+        viewerContext = [SPKUtils getIvarForObj:viewerController name:"viewerContext"];
     reporter = SPKObjectForSelector(viewerContext, @"itemSeenReporter");
     return [reporter respondsToSelector:reportSelector] ? reporter : nil;
 }
@@ -792,6 +796,20 @@ BOOL SPKStoryManualSeenEnabled(void) {
 
 BOOL SPKStoryEyeButtonTogglesSeenReceipts(void) {
     return [[SPKUtils getStringPref:@"stories_manual_seen_mode"] isEqualToString:@"toggle"];
+}
+
+Class SPKStorySwiftViewerControllerClass(void) {
+    return objc_getClass("_TtC32IGStoryViewerViewControllerSwift32IGStoryViewerViewControllerSwift");
+}
+
+BOOL SPKStoryObjectIsViewerController(id object) {
+    if (!object)
+        return NO;
+    Class viewerClass = objc_getClass("IGStoryViewerViewController");
+    if (viewerClass && [object isKindOfClass:viewerClass])
+        return YES;
+    Class swiftViewerClass = SPKStorySwiftViewerControllerClass();
+    return swiftViewerClass && [object isKindOfClass:swiftViewerClass];
 }
 
 BOOL SPKStorySeenReceiptsSessionEnabled(void) {

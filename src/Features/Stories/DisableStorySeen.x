@@ -78,6 +78,18 @@ static void SPKHandleStorySeenReport(id viewer, id sectionController, id item, v
 
 %end
 
+// The Swift story viewer some accounts get on 456+ owns its own session too.
+%group SPKDisableStorySeenSwiftViewerHooks
+
+%hook SPKStoryViewerViewControllerSwift
+- (void)viewDidDisappear:(BOOL)animated {
+    %orig(animated);
+    SPKStoryEndSeenReceiptsSessionForViewer((UIViewController *)self);
+}
+%end
+
+%end
+
 // Auto-advance installs unconditionally and re-checks the pref per item, so the
 // toggle works after enabling it mid-session or switching to an account that
 // has it on.
@@ -132,6 +144,9 @@ void SPKInstallDisableStorySeenHooksIfNeeded(void) {
     static dispatch_once_t onceToken;
     dispatch_once(&onceToken, ^{
         %init(SPKDisableStorySeenHooks);
+        Class swiftViewerClass = SPKStorySwiftViewerControllerClass();
+        if (swiftViewerClass)
+            %init(SPKDisableStorySeenSwiftViewerHooks, SPKStoryViewerViewControllerSwift = swiftViewerClass);
         Class viewerClass = objc_getClass("IGStoryViewerViewController");
         if (viewerClass && class_getInstanceMethod(viewerClass, NSSelectorFromString(@"fullscreenSectionController:didMarkItemAsSeen:")))
             %init(SPKDisableStorySeenLegacyHooks);
