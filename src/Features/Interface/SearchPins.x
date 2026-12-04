@@ -8,6 +8,7 @@
 #import "../../Shared/UI/SPKNotificationCenter.h"
 #import "../../Utils.h"
 #import "../../Shared/UI/SPKFont.h"
+#import "../../Networking/SPKInstagramAPI.h"
 
 // Pin people in the main search. Holding a person in search toggles their pin. Pinned
 // people get their own section above the recent searches, in the order they were
@@ -591,6 +592,8 @@ static void SPKSearchLearnListType(NSNumber *type) {
 /// Rebuilds Instagram's null state with the pinned section above the recent searches
 /// and the pinned people taken out of them. `owner` is the null-state source producing
 /// the list, nil when the caller already knows the list is the people search.
+static void SPKSearchRefreshPinStories(NSArray<NSDictionary *> *entries);
+
 static NSArray *SPKSearchApplyPins(NSArray *models, id owner, BOOL knownEligible) {
     if (!SPKSearchPinsEnabled() || ![models isKindOfClass:[NSArray class]])
         return models;
@@ -722,6 +725,8 @@ static NSArray *SPKSearchApplyPins(NSArray *models, id owner, BOOL knownEligible
     }
     if (refreshedEntries)
         SPKSearchSaveEntries(refreshedEntries);
+    if (!collapsed)
+        SPKSearchRefreshPinStories(entries);
     static NSInteger lastLoggedRows = -1;
     if (!collapsed && (NSInteger)pinnedRows.count != lastLoggedRows) {
         lastLoggedRows = pinnedRows.count;
@@ -871,6 +876,164 @@ static void SPKSearchTogglePin(id user, id adapter) {
     if (row)
         SPKSearchRebindVisibleCell(listAdapter, pk, row);
     [listAdapter performUpdatesAnimated:YES completion:nil];
+}
+
+#pragma mark - Story rings
+
+// A row's story ring is decided once, when Instagram builds it, from the person's
+// latest story timestamp. Recent searches carry a fresh one, but pinned people are
+// kept out of them, so a pinned person only had a current timestamp when something
+// else loaded their stories first. Fetch the timestamps for every pin in one request
+// when the null state shows, write them onto Instagram's own user, and rebind the
+// pinned rows on screen.
+static const NSTimeInterval kSPKSearchPinStoriesInterval = 60.0;
+static const NSUInteger kSPKSearchPinStoriesBatch = 50;
+static __weak id SPKSearchLastAdapter;
+static BOOL SPKSearchIsPinnedRow(id object);
+
+static NSString *SPKSearchPKString(id value) {
+    if ([value isKindOfClass:[NSString class]])
+        return [value length] > 0 ? value : nil;
+    if ([value isKindOfClass:[NSNumber class]])
+        return [value stringValue];
+    return nil;
+}
+
+/// Unix seconds from a `latest_reel_media` value; 0 when it is missing.
+static long long SPKSearchReelSeconds(id value) {
+    if ([value isKindOfClass:[NSNumber class]] || [value isKindOfClass:[NSString class]])
+        return [value longLongValue];
+    return 0;
+}
+
+/// Collects pk -> latest story seconds from the response, a `users` list where each
+/// person carries `latest_reel_media` (absent or 0 without a current story).
+static void SPKSearchCollectReelTimes(NSDictionary *response, NSSet<NSString *> *pks, NSMutableDictionary<NSString *, NSNumber *> *times) {
+    NSArray *users = response[@"users"];
+    if (![users isKindOfClass:[NSArray class]])
+        return;
+    for (NSDictionary *user in users) {
+        if (![user isKindOfClass:[NSDictionary class]])
+            continue;
+        NSString *pk = SPKSearchPKString(user[@"pk_id"]) ?: SPKSearchPKString(user[@"pk"]) ?: SPKSearchPKString(user[@"id"]);
+        long long seconds = SPKSearchReelSeconds(user[@"latest_reel_media"]);
+        if ([pks containsObject:pk] && seconds > 0)
+            times[pk] = @(seconds);
+    }
+}
+
+static long long SPKSearchUserReelSeconds(id user) {
+    @try {
+        id latest = [user valueForKey:@"latestReelMedia"];
+        if ([latest respondsToSelector:@selector(longLongValue)])
+            return [latest longLongValue];
+        id date = [user valueForKey:@"latestReelMediaDate"];
+        if ([date isKindOfClass:[NSDate class]])
+            return (long long)[(NSDate *)date timeIntervalSince1970];
+    } @catch (__unused NSException *exception) {
+    }
+    return 0;
+}
+
+/// Rebinds the pinned row on screen for this person, leaving search results alone.
+static void SPKSearchRebindPinnedRow(IGListAdapter *adapter, NSString *pk, id row) {
+    for (UICollectionViewCell *cell in adapter.collectionView.visibleCells) {
+        if (![cell respondsToSelector:@selector(viewModel)])
+            continue;
+        id current = ((id (*)(id, SEL))objc_msgSend)(cell, @selector(viewModel));
+        NSString *identifier = SPKSearchStringValue(current, @"identifier");
+        BOOL pinnedRow = identifier ? [identifier hasPrefix:@"spk_search_pin_"] : SPKSearchIsPinnedRow(current);
+        if (pinnedRow && [[SPKUtils pkFromIGUser:SPKSearchUserForViewModel(current)] isEqualToString:pk]) {
+            SPKSearchRebindVisibleCell(adapter, pk, row);
+            return;
+        }
+    }
+}
+
+static void SPKSearchApplyPinStories(NSDictionary<NSString *, NSNumber *> *times, NSString *accountKey) {
+    if (![accountKey isEqualToString:SPKEffectivePreferenceKey(kSPKSearchPinnedKey)])
+        return;
+    id session = [SPKUtils activeUserSession];
+    SEL setter = NSSelectorFromString(@"setLatestReelMediaDate:");
+    NSMutableArray<NSString *> *changed = [NSMutableArray array];
+    for (NSDictionary *entry in SPKSearchCachedEntries()) {
+        NSString *pk = SPKSearchPinPKForEntry(entry);
+        NSNumber *seconds = pk ? times[pk] : nil;
+        if (!seconds)
+            continue;
+        id user = SPKSearchUserForEntry(entry, session);
+        if (![user respondsToSelector:setter] || SPKSearchUserReelSeconds(user) >= seconds.longLongValue)
+            continue;
+        @try {
+            ((void (*)(id, SEL, id))objc_msgSend)(user, setter, [NSDate dateWithTimeIntervalSince1970:seconds.doubleValue]);
+        } @catch (NSException *exception) {
+            SPKLog(@"General", @"[Sparkle SearchPins] setting a story timestamp threw: %@", exception);
+            continue;
+        }
+        [changed addObject:pk];
+    }
+    SPKLog(@"General", @"[Sparkle SearchPins] story timestamps for %lu pins, %lu newer", (unsigned long)times.count, (unsigned long)changed.count);
+
+    IGListAdapter *adapter = SPKSearchLastAdapter;
+    if (changed.count == 0 || SPKSearchPinsCollapsed() || ![adapter isKindOfClass:objc_getClass("IGListAdapter")])
+        return;
+    for (NSString *pk in changed) {
+        id user = SPKSearchResolvedUsers[pk];
+        id row = user ? SPKSearchRowForUser(user, pk, session) : nil;
+        if (row)
+            SPKSearchRebindPinnedRow(adapter, pk, row);
+    }
+    [adapter performUpdatesAnimated:NO completion:nil];
+}
+
+static void SPKSearchRefreshPinStories(NSArray<NSDictionary *> *entries) {
+    static CFAbsoluteTime lastStart;
+    static NSString *lastAccountKey;
+    static BOOL inFlight;
+    NSString *accountKey = SPKEffectivePreferenceKey(kSPKSearchPinnedKey);
+    CFAbsoluteTime now = CFAbsoluteTimeGetCurrent();
+    BOOL sameAccount = [lastAccountKey isEqualToString:accountKey];
+    if (entries.count == 0 || (sameAccount && (inFlight || now - lastStart < kSPKSearchPinStoriesInterval)))
+        return;
+
+    NSMutableArray<NSString *> *pks = [NSMutableArray arrayWithCapacity:entries.count];
+    for (NSDictionary *entry in entries) {
+        NSString *pk = SPKSearchPinPKForEntry(entry);
+        if (pk)
+            [pks addObject:pk];
+    }
+    if (pks.count == 0)
+        return;
+    lastStart = now;
+    lastAccountKey = [accountKey copy];
+    inFlight = YES;
+
+    NSMutableDictionary<NSString *, NSNumber *> *times = [NSMutableDictionary dictionary];
+    dispatch_group_t group = dispatch_group_create();
+    for (NSUInteger start = 0; start < pks.count; start += kSPKSearchPinStoriesBatch) {
+        NSArray<NSString *> *batch = [pks subarrayWithRange:NSMakeRange(start, MIN(kSPKSearchPinStoriesBatch, pks.count - start))];
+        NSData *json = [NSJSONSerialization dataWithJSONObject:batch options:0 error:nil];
+        NSString *userIDs = json ? [[NSString alloc] initWithData:json encoding:NSUTF8StringEncoding] : nil;
+        if (!userIDs)
+            continue;
+        NSSet<NSString *> *batchSet = [NSSet setWithArray:batch];
+        dispatch_group_enter(group);
+        [SPKInstagramAPI sendRequestWithMethod:@"POST"
+                                          path:@"feed/get_latest_reel_media/"
+                                          body:@{@"user_ids" : userIDs}
+                                    completion:^(NSDictionary *response, NSError *error) {
+                                        if (error)
+                                            SPKLog(@"General", @"[Sparkle SearchPins] story timestamps failed: %@", error.localizedDescription);
+                                        if ([response isKindOfClass:[NSDictionary class]]) {
+                                            SPKSearchCollectReelTimes(response, batchSet, times);
+                                        }
+                                        dispatch_group_leave(group);
+                                    }];
+    }
+    dispatch_group_notify(group, dispatch_get_main_queue(), ^{
+        inFlight = NO;
+        SPKSearchApplyPinStories(times, accountKey);
+    });
 }
 
 #pragma mark - Pin gesture
@@ -1314,6 +1477,7 @@ static SPKSearchPinGestureTarget *SPKSearchPinTargetForContext(id context) {
 static void SPKSearchAttachPinGesture(id adapter) {
     if (![adapter respondsToSelector:@selector(collectionView)])
         return;
+    SPKSearchLastAdapter = adapter;
     UICollectionView *collectionView = ((id (*)(id, SEL))objc_msgSend)(adapter, @selector(collectionView));
     if (![collectionView isKindOfClass:[UICollectionView class]] || objc_getAssociatedObject(collectionView, kSPKSearchPinGestureKey))
         return;
@@ -1563,7 +1727,7 @@ static id replaced_networkStartRequest(id self, SEL _cmd, id request, id policy,
         id url = request ? [request valueForKey:@"URL"] : nil;
         if ([url isKindOfClass:[NSString class]])
             url = [NSURL URLWithString:url];
-        if ([url isKindOfClass:[NSURL class]] && [[(NSURL *)url path] hasSuffix:kSPKSearchRecentClickPath]) {
+                if ([url isKindOfClass:[NSURL class]] && [[(NSURL *)url path] hasSuffix:kSPKSearchRecentClickPath]) {
             id body = [request valueForKey:@"body"];
             NSData *data = [body respondsToSelector:@selector(dataBodyData)] ? [body valueForKey:@"dataBodyData"] : nil;
             NSData *stripped = [data isKindOfClass:[NSData class]] ? SPKSearchStrippedClickBody(data) : nil;
