@@ -654,9 +654,9 @@ then
 
     if [ "${#CYAN_FILES[@]}" -gt 0 ]; then
         if [ -n "$OPT_BUNDLE_ID" ]; then
-            cyan -i "$ipa_stage_input" -o "$ipa_out" -f "${CYAN_FILES[@]}" -c "$COMPRESSION" -m 15.0 -du -b "$OPT_BUNDLE_ID"
+            cyan -i "$ipa_stage_input" -o "$ipa_out" -f "${CYAN_FILES[@]}" -c "$COMPRESSION" -du -b "$OPT_BUNDLE_ID"
         else
-            cyan -i "$ipa_stage_input" -o "$ipa_out" -f "${CYAN_FILES[@]}" -c "$COMPRESSION" -m 15.0 -du
+            cyan -i "$ipa_stage_input" -o "$ipa_out" -f "${CYAN_FILES[@]}" -c "$COMPRESSION" -du
         fi
     else
         cp "$ipa_stage_input" "$ipa_out"
