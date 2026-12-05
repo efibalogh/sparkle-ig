@@ -34,6 +34,18 @@ Keychain diagnostics report only the operation, result status, timing, and
 whether a group was found/replaced/injected. Access-group strings, Keychain
 values, cookies, and credentials are never logged.
 
+It also keeps the signed-in user list across a force-quit. Instagram stores
+`IGSessionData` through the group defaults returned by
+`+[METAAppGroup appGroupForGroupName:]`, which resolves to `nil` on a foreign
+team signature; the writes and reads are then silent no-ops, so a cold start
+sees no user and clears the auth headers itself. `src/AuthSessionPersistence.xm`
+mirrors `-[IGAuthService persistAuthenticatedUsers]` into
+`standardUserDefaults` and restores that copy in `-initWithSessionData:` when
+Instagram starts with an empty list. Empty lists are never backed up, so the
+startup clear cannot overwrite a good copy. The user has to sign in once after
+installing the fix, since the list was never stored before. This addresses the
+account picker returning after every force-quit (sparkle-ig#50).
+
 Main-bundle identity is left untouched. Runtime `NSBundle` queries therefore
 match the identifier in the installed app's `Info.plist`, including identifiers
 rewritten by SideStore or another signer. Keeping those identities consistent
