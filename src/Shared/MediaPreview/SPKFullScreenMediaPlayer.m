@@ -220,6 +220,9 @@ static CGPoint SPKCenterForBounds(CGRect bounds) {
 @property (nonatomic, copy, nullable)
     SPKMediaPreviewPlaybackBlock resumePlaybackBlock;
 @property (nonatomic, assign) BOOL explicitPlaybackPauseActive;
+/// Screens left live under an over-full-screen presentation that this viewer told
+/// were disappearing, so each is told it is back once the viewer is gone.
+@property (nonatomic, strong, nullable) NSHashTable<UIViewController *> *coveredLiveControllers;
 /// Set when playback was paused for a screen pushed over this player, so returning resumes it.
 @property (nonatomic, assign) BOOL pausedForNavigationAway;
 
@@ -578,9 +581,16 @@ static CGPoint SPKCenterForBounds(CGRect bounds) {
             : UIModalPresentationOverFullScreen;
     navigationController.modalPresentationCapturesStatusBarAppearance = YES;
     navigationController.transitioningDelegate = self;
+    NSArray<UIViewController *> *covered =
+        [self shouldUseLifecycleSuppressingPresentation] && !presenter.presentedViewController
+            ? [self beginCoveringLiveControllersBelowPresenter:presenter]
+            : @[];
     [presenter presentViewController:navigationController
                             animated:YES
-                          completion:nil];
+                          completion:^{
+                              for (UIViewController *controller in covered)
+                                  [controller endAppearanceTransition];
+                          }];
 }
 
 #pragma mark - Lifecycle
@@ -2289,7 +2299,62 @@ static SPKAudioSource SPKAudioSourceForGallerySource(SPKGallerySource source) {
     }
 }
 
+// A full-screen presentation only tells the screen it covers that it is going
+// away. A screen pushed through an over-full-screen host (a post opened from the
+// clipboard, a profile) sits above a feed that was never told it disappeared, and
+// once the viewer pauses the pushed post Instagram hands playback back to that
+// feed, so it plays under the viewer. Every screen still live beneath the
+// presenter gets the disappearance it would have had without the host.
+- (NSArray<UIViewController *> *)beginCoveringLiveControllersBelowPresenter:(UIViewController *)presenter {
+    NSMutableArray<UIViewController *> *covered = [NSMutableArray array];
+    UIViewController *layer = presenter;
+    while (layer.parentViewController)
+        layer = layer.parentViewController;
+    for (NSInteger depth = 0; layer.presentingViewController && depth < 8; depth++) {
+        if (![self presentationKeepsPresenterLive:layer])
+            break;
+        UIViewController *below = layer.presentingViewController;
+        if (below.viewIfLoaded.window && ![covered containsObject:below])
+            [covered addObject:below];
+        layer = below;
+        while (layer.parentViewController)
+            layer = layer.parentViewController;
+    }
+    if (covered.count == 0)
+        return covered;
+
+    self.coveredLiveControllers = [NSHashTable weakObjectsHashTable];
+    for (UIViewController *controller in covered) {
+        SPKLog(@"MediaPreview", @"covering live %@ below the viewer", NSStringFromClass([controller class]));
+        [controller beginAppearanceTransition:NO animated:YES];
+        [self.coveredLiveControllers addObject:controller];
+    }
+    return covered;
+}
+
+- (BOOL)presentationKeepsPresenterLive:(UIViewController *)presented {
+    switch (presented.modalPresentationStyle) {
+    case UIModalPresentationOverFullScreen:
+    case UIModalPresentationOverCurrentContext:
+        return YES;
+    default:
+        break;
+    }
+    UIPresentationController *presentationController = presented.presentationController;
+    return presentationController && !presentationController.shouldRemovePresentersView;
+}
+
+- (void)uncoverLiveControllersIfNeeded {
+    NSArray<UIViewController *> *covered = self.coveredLiveControllers.allObjects;
+    self.coveredLiveControllers = nil;
+    for (UIViewController *controller in covered) {
+        [controller beginAppearanceTransition:YES animated:NO];
+        [controller endAppearanceTransition];
+    }
+}
+
 - (void)restorePreviewPlaybackIfNeeded {
+    [self uncoverLiveControllersIfNeeded];
     if (self.explicitPlaybackPauseActive && self.resumePlaybackBlock) {
         self.resumePlaybackBlock();
     }
