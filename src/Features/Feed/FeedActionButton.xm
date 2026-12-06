@@ -673,6 +673,8 @@ static void SPKAddFeedExpandLongPressIfNeeded(UIView *view, SEL action) {
     for (UIGestureRecognizer *gesture in view.gestureRecognizers) {
         if ([gesture isKindOfClass:[UILongPressGestureRecognizer class]] &&
             objc_getAssociatedObject(gesture, kSPKFeedExpandLongPressMarkerAssocKey)) {
+            // Recognizers attached by an earlier build of this code let the touch through.
+            gesture.cancelsTouchesInView = YES;
             SPKRequireNativeLongPressRecognizersToFail(view, (UILongPressGestureRecognizer *)gesture);
             return;
         }
@@ -680,13 +682,39 @@ static void SPKAddFeedExpandLongPressIfNeeded(UIView *view, SEL action) {
 
     UILongPressGestureRecognizer *longPress = [[UILongPressGestureRecognizer alloc] initWithTarget:view action:action];
     longPress.minimumPressDuration = 0.3;
-    longPress.cancelsTouchesInView = NO;
+    // The press only begins when it is about to expand (see the delegate), and the
+    // lift that follows must not also count as a tap: the feed and profile cells
+    // open the reels viewer on touch-up, which would land behind the viewer.
+    longPress.cancelsTouchesInView = YES;
     SPKFeedExpandLongPressDelegate *delegate = [[SPKFeedExpandLongPressDelegate alloc] init];
     longPress.delegate = delegate;
     [view addGestureRecognizer:longPress];
     objc_setAssociatedObject(longPress, kSPKFeedExpandLongPressMarkerAssocKey, @YES, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
     objc_setAssociatedObject(longPress, kSPKFeedExpandLongPressDelegateAssocKey, delegate, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
     SPKRequireNativeLongPressRecognizersToFail(view, longPress);
+}
+
+// Cancelling the touch reaches the views, not other recognizers that allow
+// recognizing alongside ours. Any tap still tracking this touch, from the pressed
+// view up to the list, is reset so the lift cannot fire it behind the viewer.
+// Pans are left alone: resetting the list's scroll mid-touch is visible.
+static void SPKFeedCancelCompetingRecognizers(UIView *view, UILongPressGestureRecognizer *sender) {
+    if (!view || !sender)
+        return;
+    UIView *walker = [view hitTest:[sender locationInView:view] withEvent:nil] ?: view;
+    for (NSInteger depth = 0; walker && depth < 16; depth++) {
+        for (UIGestureRecognizer *gesture in [walker.gestureRecognizers copy]) {
+            if (gesture == sender || !gesture.enabled || [gesture isKindOfClass:[UIPanGestureRecognizer class]])
+                continue;
+            if (objc_getAssociatedObject(gesture, kSPKFeedExpandLongPressMarkerAssocKey))
+                continue;
+            gesture.enabled = NO;
+            gesture.enabled = YES;
+        }
+        if ([walker isKindOfClass:[UICollectionView class]] || [walker isKindOfClass:[UITableView class]])
+            break;
+        walker = walker.superview;
+    }
 }
 
 static void SPKHandleFeedExpandLongPress(UIView *view, UILongPressGestureRecognizer *sender) {
@@ -734,6 +762,7 @@ static void SPKHandleFeedExpandLongPress(UIView *view, UILongPressGestureRecogni
             NSInteger index = SPKFeedCarouselPageIndexFromView(view);
             if (index < 0 || index >= (NSInteger)items.count)
                 index = 0;
+            SPKFeedCancelCompetingRecognizers(view, sender);
             // The long press is felt, not announced: the viewer opening is the confirmation.
             SPKNotificationTriggerHaptic(kSPKActionExpand, SPKNotificationToneInfo);
             [SPKFullScreenMediaPlayer showMediaItems:items
@@ -762,6 +791,7 @@ static void SPKHandleFeedExpandLongPress(UIView *view, UILongPressGestureRecogni
     if (username.length > 0)
         item.title = username;
 
+    SPKFeedCancelCompetingRecognizers(view, sender);
     SPKNotificationTriggerHaptic(kSPKActionExpand, SPKNotificationToneInfo);
     [SPKFullScreenMediaPlayer showMediaItems:@[ item ]
                              startingAtIndex:0
