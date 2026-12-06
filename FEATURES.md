@@ -178,6 +178,7 @@ One page for the whole tab bar, with a live preview of the bar you are building:
 - **Long Press to Expand**: Long-press feed media to open the expanded viewer.
 - **Disable Video Autoplay**: Prevents feed videos from auto-playing. **(restart)**
 - **Start Expanded Videos Muted**: Expanded videos open muted.
+- **Resume Expanded Videos**: Videos expanded from a feed post or a reel continue from where they were playing, and the post picks up where the viewer stopped after closing. On by default.
 
 ### Refresh
 - **Disable Home Tab Refresh**: No refresh when re-tapping the Home tab.
@@ -251,6 +252,7 @@ One page for the whole tab bar, with a live preview of the bar you are building:
 - **Keep Speed For**: `This Video`, `This Session` (until you leave Reels), or `Always`.
 - **Auto Scroll**: `Default`, `On`, or `Off`. Starts Instagram's reels auto scroll in that state every launch; the toggle in Reels still works for the rest of the session. **Disable Scrolling Reels** forces it off. `On` pauses **Stop Looping Reels**. Rows that are overridden are greyed out, and their saved values are kept. Only works on accounts where Instagram has rolled out auto scroll; Instagram decides this per account on its servers.
 - **Start Reels Muted**: Reels start without sound until you unmute them, in the Reels tab and in reels opened from Feed or elsewhere. **(restart)**
+- **Resume Expanded Videos**: Reels opened expanded from the action button continue from where they were playing, and the reel picks up where the viewer stopped after closing (on Instagram 410 the reel starts over instead). Shared with the Feed row of the same name. On by default.
 - **Disable Reels Tab Refresh**: No refresh when re-tapping the Reels tab.
 
 ### Limits

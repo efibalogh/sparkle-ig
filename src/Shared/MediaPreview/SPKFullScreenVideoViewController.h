@@ -14,6 +14,9 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, readonly) BOOL isZoomed;
 /// Whether the player is playing or waiting to play, however it was started.
 @property (nonatomic, readonly) BOOL isPlaybackActive;
+/// Where the player is now, in seconds, or -1 before playback starts or while the
+/// start position is still being sought.
+@property (nonatomic, readonly) NSTimeInterval currentPlaybackPosition;
 
 - (instancetype)initWithMediaItem:(SPKMediaItem *)item;
 - (void)preloadContent;

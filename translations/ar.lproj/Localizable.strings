@@ -613,6 +613,8 @@
 "FEED_MEDIA_HEADER" = "الوسائط";
 "FEED_MEDIA_LONG_PRESS_EXPAND_HELP" = "اضغط مطولاً على أي صورة أو فيديو في التغذية لفتحها بعرض موسّع.";
 "FEED_MEDIA_LONG_PRESS_EXPAND_TITLE" = "الضغط الطويل للتوسيع";
+"FEED_MEDIA_RESUME_EXPANDED_VIDEOS_HELP" = "تستمر الفيديوهات المفتوحة بعرض موسّع من منشور في التغذية أو من Reel من المكان الذي كانت تُشغَّل فيه.";
+"FEED_MEDIA_RESUME_EXPANDED_VIDEOS_TITLE" = "استئناف الفيديوهات الموسّعة";
 "FEED_MEDIA_START_EXPANDED_VIDEOS_MUTED_HELP" = "تبدأ الفيديوهات المفتوحة بعرض موسّع بصوت مكتوم.";
 "FEED_MEDIA_START_EXPANDED_VIDEOS_MUTED_TITLE" = "بدء الفيديوهات الموسعة بصوت مكتوم";
 "FEED_METRICS_HEADER" = "المقاييس";

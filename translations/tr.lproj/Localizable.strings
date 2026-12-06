@@ -613,6 +613,8 @@
 "FEED_MEDIA_HEADER" = "Medya";
 "FEED_MEDIA_LONG_PRESS_EXPAND_HELP" = "Akıştaki bir fotoğraf ya da videoya uzun basarak büyütülmüş halde aç.";
 "FEED_MEDIA_LONG_PRESS_EXPAND_TITLE" = "Genişletmek İçin Uzun Basın";
+"FEED_MEDIA_RESUME_EXPANDED_VIDEOS_HELP" = "Akıştaki bir gönderiden ya da reels'ten büyütülmüş halde açılan videolar, oynatıldıkları yerden devam eder.";
+"FEED_MEDIA_RESUME_EXPANDED_VIDEOS_TITLE" = "Genişletilmiş Videoları Devam Ettir";
 "FEED_MEDIA_START_EXPANDED_VIDEOS_MUTED_HELP" = "Büyütülmüş açılan videolar sessiz başlar.";
 "FEED_MEDIA_START_EXPANDED_VIDEOS_MUTED_TITLE" = "Genişletilmiş Videoları Sessize Başlat";
 "FEED_METRICS_HEADER" = "Metrikler";

@@ -68,6 +68,12 @@ static NSString *const kSPKReelsActionButtonEnabledKey = @"reels_action_btn";
                                     defaultsKey:@"reels_disable_auto_unmute"
                                 requiresRestart:YES],
                                SPKL(@"REELS_BEHAVIOR_START_MUTED_HELP")),
+            // Same preference as the Feed > Media row: one behavior for every expanded video.
+            SPKSettingMarkedNew(SPKSettingWithHelp([SPKSetting switchCellWithTitle:SPKL(@"FEED_MEDIA_RESUME_EXPANDED_VIDEOS_TITLE")
+                                                                              icon:SPKSettingsIcon(@"play")
+                                                                       defaultsKey:@"feed_expanded_vid_resume"],
+                                                  SPKL(@"FEED_MEDIA_RESUME_EXPANDED_VIDEOS_HELP")),
+                                @"v1.8.0"),
             SPKSettingWithHelp([SPKSetting switchCellWithTitle:SPKL(@"REELS_BEHAVIOR_DISABLE_REELS_TAB_REFRESH_TITLE")
                                            icon:SPKSettingsIcon(@"arrow_cw")
                                     defaultsKey:@"reels_disable_tab_refresh"],

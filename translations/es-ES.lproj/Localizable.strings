@@ -613,6 +613,8 @@
 "FEED_MEDIA_HEADER" = "Medios";
 "FEED_MEDIA_LONG_PRESS_EXPAND_HELP" = "Mantén pulsada cualquier foto o vídeo del feed para abrirlo ampliado.";
 "FEED_MEDIA_LONG_PRESS_EXPAND_TITLE" = "Toque prolongado para expandir";
+"FEED_MEDIA_RESUME_EXPANDED_VIDEOS_HELP" = "Los vídeos abiertos expandidos desde una publicación del feed o un reel continúan desde donde se estaban reproduciendo.";
+"FEED_MEDIA_RESUME_EXPANDED_VIDEOS_TITLE" = "Reanudar vídeos expandidos";
 "FEED_MEDIA_START_EXPANDED_VIDEOS_MUTED_HELP" = "Los vídeos abiertos ampliados empiezan sin sonido.";
 "FEED_MEDIA_START_EXPANDED_VIDEOS_MUTED_TITLE" = "Iniciar vídeos expandidos silenciados";
 "FEED_METRICS_HEADER" = "Métricas";

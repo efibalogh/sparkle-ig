@@ -613,6 +613,8 @@
 "FEED_MEDIA_HEADER" = "मीडिया";
 "FEED_MEDIA_LONG_PRESS_EXPAND_HELP" = "किसी भी फीड फ़ोटो या वीडियो को बड़ा करके खोलने के लिए उसे लंबा दबाएं।";
 "FEED_MEDIA_LONG_PRESS_EXPAND_TITLE" = "विस्तारित करने के लिए लंबे समय तक दबाएं";
+"FEED_MEDIA_RESUME_EXPANDED_VIDEOS_HELP" = "फ़ीड पोस्ट या Reel से विस्तारित रूप में खोले गए वीडियो वहीं से जारी रहते हैं जहाँ वे चल रहे थे।";
+"FEED_MEDIA_RESUME_EXPANDED_VIDEOS_TITLE" = "विस्तारित वीडियो फिर से शुरू करें";
 "FEED_MEDIA_START_EXPANDED_VIDEOS_MUTED_HELP" = "बड़े करके खोले गए वीडियो आवाज बंद करके शुरू होते हैं।";
 "FEED_MEDIA_START_EXPANDED_VIDEOS_MUTED_TITLE" = "विस्तारित वीडियो म्यूट के साथ शुरू करें";
 "FEED_METRICS_HEADER" = "मेट्रिक्स";

@@ -613,6 +613,8 @@
 "FEED_MEDIA_HEADER" = "Medie";
 "FEED_MEDIA_LONG_PRESS_EXPAND_HELP" = "Drück lang uf e beliebigi Feed-Foti oder -Video zum's uufklappt ufmache.";
 "FEED_MEDIA_LONG_PRESS_EXPAND_TITLE" = "Lang drücke zum Uufklappe";
+"FEED_MEDIA_RESUME_EXPANDED_VIDEOS_HELP" = "Uufklappt ufgmachti Video us me Feed-Biitrag oder Reel fahre dört witer, wo si gspielt händ.";
+"FEED_MEDIA_RESUME_EXPANDED_VIDEOS_TITLE" = "Uufklappti Video witer aaluege";
 "FEED_MEDIA_START_EXPANDED_VIDEOS_MUTED_HELP" = "Uufklappt gstartete Video starte mit usgschautetem Ton.";
 "FEED_MEDIA_START_EXPANDED_VIDEOS_MUTED_TITLE" = "Uufklappti Video stumm starte";
 "FEED_METRICS_HEADER" = "Metrike";

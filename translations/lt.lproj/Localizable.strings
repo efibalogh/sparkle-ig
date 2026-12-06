@@ -613,6 +613,8 @@
 "FEED_MEDIA_HEADER" = "Medija";
 "FEED_MEDIA_LONG_PRESS_EXPAND_HELP" = "Ilgai paspauskite bet kurią srauto nuotrauką ar vaizdo įrašą, kad atidarytumėte išplėstą.";
 "FEED_MEDIA_LONG_PRESS_EXPAND_TITLE" = "Ilgai paspauskite, kad išplėstumėte";
+"FEED_MEDIA_RESUME_EXPANDED_VIDEOS_HELP" = "Išplėsti atidaryti vaizdo įrašai iš srauto įrašo ar Reels tęsiami nuo vietos, kurioje buvo leidžiami.";
+"FEED_MEDIA_RESUME_EXPANDED_VIDEOS_TITLE" = "Tęsti išplėstus vaizdo įrašus";
 "FEED_MEDIA_START_EXPANDED_VIDEOS_MUTED_HELP" = "Išplėstai atidaryti vaizdo įrašai pradedami leisti be garso.";
 "FEED_MEDIA_START_EXPANDED_VIDEOS_MUTED_TITLE" = "Išplėstus vaizdo įrašus leisti be garso";
 "FEED_METRICS_HEADER" = "Rodikliai";

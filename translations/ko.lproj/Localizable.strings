@@ -613,6 +613,8 @@
 "FEED_MEDIA_HEADER" = "미디어";
 "FEED_MEDIA_LONG_PRESS_EXPAND_HELP" = "피드의 사진이나 동영상을 길게 눌러 확대해서 엽니다.";
 "FEED_MEDIA_LONG_PRESS_EXPAND_TITLE" = "길게 눌러 확대";
+"FEED_MEDIA_RESUME_EXPANDED_VIDEOS_HELP" = "피드 게시물이나 릴스에서 확대해서 연 동영상은 재생하던 위치부터 이어서 재생됩니다.";
+"FEED_MEDIA_RESUME_EXPANDED_VIDEOS_TITLE" = "확대된 동영상 이어서 재생";
 "FEED_MEDIA_START_EXPANDED_VIDEOS_MUTED_HELP" = "확대해서 연 동영상은 소리가 꺼진 상태로 시작합니다.";
 "FEED_MEDIA_START_EXPANDED_VIDEOS_MUTED_TITLE" = "확대된 비디오 음소거 시작";
 "FEED_METRICS_HEADER" = "메트릭";

@@ -613,6 +613,8 @@
 "FEED_MEDIA_HEADER" = "Media";
 "FEED_MEDIA_LONG_PRESS_EXPAND_HELP" = "Przytrzymaj dowolne zdjęcie lub film w kanale, aby otworzyć je rozwinięte.";
 "FEED_MEDIA_LONG_PRESS_EXPAND_TITLE" = "Przytrzymaj, aby rozwinąć";
+"FEED_MEDIA_RESUME_EXPANDED_VIDEOS_HELP" = "Filmy rozwinięte z posta w kanale lub z rolki wznawiają odtwarzanie od miejsca, w którym były odtwarzane.";
+"FEED_MEDIA_RESUME_EXPANDED_VIDEOS_TITLE" = "Wznawiaj rozwinięte filmy";
 "FEED_MEDIA_START_EXPANDED_VIDEOS_MUTED_HELP" = "Rozwinięte filmy otwierają się bez dźwięku.";
 "FEED_MEDIA_START_EXPANDED_VIDEOS_MUTED_TITLE" = "Wyciszaj rozwinięte filmy na starcie";
 "FEED_METRICS_HEADER" = "Metryki";

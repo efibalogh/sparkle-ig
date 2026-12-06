@@ -4,6 +4,7 @@
 #import "../../InstagramHeaders.h"
 #import "../../Shared/ActionButton/ActionButtonCore.h"
 #import "../../Shared/ActionButton/SPKActionButtonConfiguration.h"
+#import "../../Shared/MediaPreview/SPKPlaybackHandoff.h"
 #import "../../Shared/UI/SPKChrome.h"
 #import "../../Utils.h"
 #import "../../App/SPKPerfMeter.h"
@@ -425,6 +426,95 @@ static SPKActionButtonContext *SPKReelsActionContext(UIView *verticalUFIView) {
     };
     context.repostHandler = ^BOOL(SPKActionButtonContext *resolvedContext) {
         return SPKReelsTriggerRepost(resolvedContext);
+    };
+    context.playbackTimeResolver = ^NSTimeInterval(SPKActionButtonContext *resolvedContext) {
+        // Only this button's own video cell: an ancestor walk past it could reach
+        // a container that answers for another reel.
+        Class videoCellClass = NSClassFromString(@"IGSundialViewerVideoCell");
+        UICollectionViewCell *cell = SPKReelsOwnEnclosingCell(resolvedContext.view);
+        if (!videoCellClass || ![cell isKindOfClass:videoCellClass])
+            return -1;
+        return SPKPlaybackTimeFromReelsVideoCell(cell);
+    };
+    // Instagram picks a reel up again on its own after a full-screen presentation,
+    // not where the viewer stopped, so the reel is moved there once it closes.
+    context.playbackReturnResolver = ^(SPKActionButtonContext *resolvedContext) {
+        Class videoCellClass = NSClassFromString(@"IGSundialViewerVideoCell");
+        UICollectionViewCell *cell = SPKReelsOwnEnclosingCell(resolvedContext.view);
+        if (!videoCellClass || ![cell isKindOfClass:videoCellClass])
+            return (SPKPlaybackReturnHandler)nil;
+        // 410 (no clock on the cell itself) leaves its reel on a frozen frame, the
+        // audio running, after any seek following the viewer's dismissal, precise or
+        // not, so there the reel keeps Instagram's own restart.
+        if (![cell respondsToSelector:NSSelectorFromString(@"currentPlaybackTime")])
+            return (SPKPlaybackReturnHandler)nil;
+        __weak UICollectionViewCell *weakCell = cell;
+        // Cells are reused, so the reel is pinned: a cell showing another one by
+        // the time the viewer closes is left alone.
+        id initialMedia = SPKReelsMediaFromCell(cell);
+        __weak id expandedMedia = initialMedia;
+        // Without a media object to compare, the cell is trusted as before.
+        BOOL pinned = initialMedia != nil;
+        initialMedia = nil;
+        BOOL (^stillShowsReel)(UICollectionViewCell *) = ^BOOL(UICollectionViewCell *candidate) {
+            if (!pinned)
+                return YES;
+            id current = expandedMedia;
+            return current && SPKReelsMediaFromCell(candidate) == current;
+        };
+        return (SPKPlaybackReturnHandler)[^(NSTimeInterval time, BOOL settled) {
+            UICollectionViewCell *strongCell = weakCell;
+            if (!stillShowsReel(strongCell))
+                return;
+            NSTimeInterval igTime = SPKPlaybackTimeFromReelsVideoCell(strongCell);
+            // Already moved when the close started: seeking again would only reload
+            // the few frames the viewer played on during its dismissal.
+            BOOL alreadyThere = settled && igTime >= 0 && fabs(igTime - time) <= 0.75;
+            BOOL seeked = alreadyThere || SPKPlaybackSeekReelsVideoCell(strongCell, time, YES);
+            if (!seeked || !settled)
+                return;
+            if (alreadyThere)
+                time = igTime;
+            // Instagram resumes the reel itself while the viewer's dismissal settles
+            // and can put back its own position after the seek, so the position is
+            // checked a few times and the seek repeated once when it was overridden.
+            // Only once: a seek can land on the keyframe before the target, and
+            // chasing the exact time makes the reel jump back again and again.
+            CFTimeInterval sentAt = CACurrentMediaTime();
+            __block NSInteger reseeks = 0;
+            __block BOOL stopped = NO;
+            for (NSNumber *delay in @[ @0.12, @0.25, @0.4, @0.7, @1.1, @1.6 ]) {
+                dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(delay.doubleValue * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+                    UICollectionViewCell *laterCell = weakCell;
+                    if (stopped)
+                        return;
+                    // Covered again, scrolled away or unloaded: the person has moved
+                    // on, and a seek now would land on whatever the cell shows next.
+                    if (!laterCell.window || !stillShowsReel(laterCell)) {
+                        stopped = YES;
+                        return;
+                    }
+                    // No length yet: the reel is still reloading after the restart.
+                    NSTimeInterval duration = SPKPlaybackDurationFromReelsVideoCell(laterCell);
+                    if (duration <= 0)
+                        return;
+                    NSTimeInterval now = SPKPlaybackTimeFromReelsVideoCell(laterCell);
+                    CFTimeInterval elapsed = CACurrentMediaTime() - sentAt;
+                    // Anywhere between the target and where playing on from it
+                    // would have reached counts as landed (with slack for buffering).
+                    // After a repeated seek, a keyframe a few seconds early counts too.
+                    CGFloat earlySlack = reseeks > 0 ? 4.0 : 0.5;
+                    BOOL landed = now >= time - earlySlack && now <= time + elapsed + 0.5;
+                    // A reel that played past its end has looped back to the start.
+                    if (!landed && duration > 0 && time + elapsed + 0.5 >= duration)
+                        landed = now <= time + elapsed + 0.5 - duration;
+                    if (landed || now < 0 || reseeks >= 1)
+                        return;
+                    reseeks++;
+                    SPKPlaybackSeekReelsVideoCell(laterCell, time, YES);
+                });
+            }
+        } copy];
     };
     return context;
 }

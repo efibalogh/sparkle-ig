@@ -18,6 +18,7 @@
 #import "../MediaDownload/SPKMediaQualityManager.h"
 #import "../MediaPreview/SPKFullScreenMediaPlayer.h"
 #import "../MediaPreview/SPKMediaItem.h"
+#import "../MediaPreview/SPKPlaybackHandoff.h"
 #import "../../Features/Instants/InstantsResolver.h"
 #import "../Instants/SPKInstantsAutoSave.h"
 #import "../Instants/SPKInstantsManualSeenUsers.h"
@@ -3051,6 +3052,13 @@ static BOOL SPKExecuteCommonAction(NSString *identifier,
         NSInteger previewIndex = SPKPreviewIndexForEntry(currentEntry, previewEntries,
                                                          SPKResolveCurrentIndexForContext(context));
         NSInteger clampedIndex = SPKClampedIndex(previewIndex, (NSInteger)playerItems.count);
+        SPKMediaItem *startItem = playerItems[(NSUInteger)clampedIndex];
+        if (startItem.mediaType == SPKMediaItemTypeVideo && context.playbackTimeResolver &&
+            SPKExpandedVideoResumeEnabled()) {
+            startItem.startTime = MAX(0, context.playbackTimeResolver(context));
+            if (context.playbackReturnResolver)
+                startItem.playbackReturnHandler = context.playbackReturnResolver(context);
+        }
         // What opens is the confirmation; only the tap is felt.
         SPKNotificationTriggerHaptic(identifier, SPKNotificationToneInfo);
         [SPKFullScreenMediaPlayer showMediaItems:playerItems

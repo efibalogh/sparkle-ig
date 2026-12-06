@@ -613,6 +613,8 @@
 "FEED_MEDIA_HEADER" = "Медіа";
 "FEED_MEDIA_LONG_PRESS_EXPAND_HELP" = "Утримуйте будь-яке фото чи відео у стрічці, щоб відкрити його збільшеним.";
 "FEED_MEDIA_LONG_PRESS_EXPAND_TITLE" = "Довге натискання для розширення";
+"FEED_MEDIA_RESUME_EXPANDED_VIDEOS_HELP" = "Відео, відкриті розширеними з публікації в стрічці або з reel, продовжуються з місця, де відтворювалися.";
+"FEED_MEDIA_RESUME_EXPANDED_VIDEOS_TITLE" = "Продовжувати розширені відео";
 "FEED_MEDIA_START_EXPANDED_VIDEOS_MUTED_HELP" = "Відео, відкриті збільшеними, починаються без звуку.";
 "FEED_MEDIA_START_EXPANDED_VIDEOS_MUTED_TITLE" = "Початок розширених відео без звуку";
 "FEED_METRICS_HEADER" = "Метрики";

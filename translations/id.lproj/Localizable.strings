@@ -613,6 +613,8 @@
 "FEED_MEDIA_HEADER" = "Media";
 "FEED_MEDIA_LONG_PRESS_EXPAND_HELP" = "Tekan lama foto atau video feed mana pun untuk membukanya dalam tampilan diperluas.";
 "FEED_MEDIA_LONG_PRESS_EXPAND_TITLE" = "Tekan Lama untuk Memperluas";
+"FEED_MEDIA_RESUME_EXPANDED_VIDEOS_HELP" = "Video yang dibuka dalam tampilan diperluas dari postingan feed atau reel dilanjutkan dari posisi saat diputar.";
+"FEED_MEDIA_RESUME_EXPANDED_VIDEOS_TITLE" = "Lanjutkan Video Diperluas";
 "FEED_MEDIA_START_EXPANDED_VIDEOS_MUTED_HELP" = "Video yang dibuka dalam tampilan diperluas dimulai tanpa suara.";
 "FEED_MEDIA_START_EXPANDED_VIDEOS_MUTED_TITLE" = "Mulai Video Diperluas Tanpa Suara";
 "FEED_METRICS_HEADER" = "Metrik";

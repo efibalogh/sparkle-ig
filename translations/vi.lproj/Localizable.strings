@@ -613,6 +613,8 @@
 "FEED_MEDIA_HEADER" = "Phương tiện";
 "FEED_MEDIA_LONG_PRESS_EXPAND_HELP" = "Nhấn giữ bất kỳ ảnh hoặc video nào trên bảng tin để mở ở chế độ phóng to.";
 "FEED_MEDIA_LONG_PRESS_EXPAND_TITLE" = "Nhấn giữ để mở rộng";
+"FEED_MEDIA_RESUME_EXPANDED_VIDEOS_HELP" = "Video mở rộng từ bài đăng trên bảng tin hoặc Reel sẽ tiếp tục phát từ vị trí đang phát.";
+"FEED_MEDIA_RESUME_EXPANDED_VIDEOS_TITLE" = "Tiếp tục video mở rộng";
 "FEED_MEDIA_START_EXPANDED_VIDEOS_MUTED_HELP" = "Video khi mở rộng sẽ bắt đầu ở chế độ tắt âm thanh.";
 "FEED_MEDIA_START_EXPANDED_VIDEOS_MUTED_TITLE" = "Bắt đầu video mở rộng ở chế độ Tắt tiếng";
 "FEED_METRICS_HEADER" = "Chỉ số";

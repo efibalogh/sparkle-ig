@@ -613,6 +613,8 @@
 "FEED_MEDIA_HEADER" = "مدیا";
 "FEED_MEDIA_LONG_PRESS_EXPAND_HELP" = "روی هر عکس یا ویدیوی فید فشار طولانی بده تا به‌صورت بزرگ‌شده باز شود.";
 "FEED_MEDIA_LONG_PRESS_EXPAND_TITLE" = "فشار طولانی برای بزرگ‌نمایی";
+"FEED_MEDIA_RESUME_EXPANDED_VIDEOS_HELP" = "ویدیوهایی که از یک پست فید یا ریل به‌صورت بزرگ‌شده باز می‌شوند، از همان جایی که در حال پخش بودند ادامه پیدا می‌کنند.";
+"FEED_MEDIA_RESUME_EXPANDED_VIDEOS_TITLE" = "از سرگیری ویدیوهای بزرگ‌شده";
 "FEED_MEDIA_START_EXPANDED_VIDEOS_MUTED_HELP" = "ویدیوهایی که به‌صورت بزرگ‌شده باز می‌شوند بدون صدا شروع می‌شوند.";
 "FEED_MEDIA_START_EXPANDED_VIDEOS_MUTED_TITLE" = "شروع ویدیوهای بزرگ‌شده بدون صدا";
 "FEED_METRICS_HEADER" = "آمار";

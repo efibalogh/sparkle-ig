@@ -613,6 +613,8 @@
 "FEED_MEDIA_HEADER" = "Media";
 "FEED_MEDIA_LONG_PRESS_EXPAND_HELP" = "Long press any feed photo or video to open it expanded.";
 "FEED_MEDIA_LONG_PRESS_EXPAND_TITLE" = "Long Press to Expand";
+"FEED_MEDIA_RESUME_EXPANDED_VIDEOS_HELP" = "Videos opened expanded from a feed post or a reel continue from where they were playing.";
+"FEED_MEDIA_RESUME_EXPANDED_VIDEOS_TITLE" = "Resume Expanded Videos";
 "FEED_MEDIA_START_EXPANDED_VIDEOS_MUTED_HELP" = "Videos opened expanded start with their sound off.";
 "FEED_MEDIA_START_EXPANDED_VIDEOS_MUTED_TITLE" = "Start Expanded Videos Muted";
 "FEED_METRICS_HEADER" = "Metrics";

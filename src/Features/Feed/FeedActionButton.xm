@@ -9,6 +9,7 @@
 #import "../../Shared/Gallery/SPKGalleryOriginController.h"
 #import "../../Shared/Gallery/SPKGallerySaveMetadata.h"
 #import "../../Shared/MediaPreview/SPKMediaItem.h"
+#import "../../Shared/MediaPreview/SPKPlaybackHandoff.h"
 #import "../../Utils.h"
 #import "../../App/SPKPerfMeter.h"
 
@@ -348,6 +349,61 @@ static id SPKFeedMediaForZoomFromView(UIView *view) {
     return nil;
 }
 
+// Feed posts are split over several cells of one section (header, media, bar), so
+// the player is looked up across this post's own visible cells. Carousel pages
+// beside the visible one are rejected by on-screen area.
+static NSTimeInterval SPKFeedPlaybackTimeFromView(UIView *view, UIView **outPlayerView) {
+    if (outPlayerView)
+        *outPlayerView = nil;
+    UICollectionView *collectionView = SPKFeedOuterCollectionView(view);
+    if (!collectionView)
+        return -1;
+    NSInteger section = SPKFeedSectionForViewInCollection(view, collectionView);
+    if (section < 0)
+        return -1;
+
+    NSTimeInterval bestTime = -1;
+    CGFloat bestArea = 0;
+    for (UICollectionViewCell *cell in collectionView.visibleCells) {
+        NSIndexPath *indexPath = [collectionView indexPathForCell:cell];
+        if (!indexPath || indexPath.section != section)
+            continue;
+        CGFloat area = 0;
+        UIView *playerView = nil;
+        NSTimeInterval time = SPKPlaybackTimeInViewTree(cell, &area, &playerView);
+        if (time >= 0 && area > bestArea) {
+            bestArea = area;
+            bestTime = time;
+            if (outPlayerView)
+                *outPlayerView = playerView;
+        }
+    }
+    return bestTime;
+}
+
+// Instagram restarts a feed video after a full-screen presentation over it, so
+// once the viewer closes the video is moved to where the viewer stopped.
+static SPKPlaybackReturnHandler SPKFeedPlaybackReturnHandler(UIView *playerView) {
+    if (!playerView)
+        return nil;
+    __weak UIView *weakPlayerView = playerView;
+    return [^(NSTimeInterval time, BOOL settled) {
+        UIView *strongPlayerView = weakPlayerView;
+        NSTimeInterval now = SPKPlaybackStatusTime(strongPlayerView);
+        // Already moved when the close started: seeking again would only reload
+        // the few frames the viewer played on during its dismissal.
+        if (settled && now >= 0 && fabs(now - time) <= 0.75)
+            return;
+        SPKPlaybackSeekPlayerView(strongPlayerView, time);
+    } copy];
+}
+
+static void SPKFeedApplyPlaybackHandoff(SPKMediaItem *item, UIView *view) {
+    UIView *playerView = nil;
+    item.startTime = MAX(0, SPKFeedPlaybackTimeFromView(view, &playerView));
+    item.playbackReturnHandler = SPKFeedPlaybackReturnHandler(playerView);
+}
+
 static NSInteger SPKFeedCarouselPageIndexFromView(UIView *view) {
     UICollectionView *collectionView = SPKFeedOuterCollectionView(view);
     if (!collectionView)
@@ -549,6 +605,14 @@ static SPKActionButtonContext *SPKFeedActionContext(UIView *barView) {
     };
     context.repostHandler = ^BOOL(SPKActionButtonContext *resolvedContext) {
         return SPKFeedTriggerRepost(resolvedContext);
+    };
+    context.playbackTimeResolver = ^NSTimeInterval(SPKActionButtonContext *resolvedContext) {
+        return SPKFeedPlaybackTimeFromView(resolvedContext.view, NULL);
+    };
+    context.playbackReturnResolver = ^(SPKActionButtonContext *resolvedContext) {
+        UIView *playerView = nil;
+        SPKFeedPlaybackTimeFromView(resolvedContext.view, &playerView);
+        return SPKFeedPlaybackReturnHandler(playerView);
     };
     return context;
 }
@@ -762,6 +826,9 @@ static void SPKHandleFeedExpandLongPress(UIView *view, UILongPressGestureRecogni
             NSInteger index = SPKFeedCarouselPageIndexFromView(view);
             if (index < 0 || index >= (NSInteger)items.count)
                 index = 0;
+            SPKMediaItem *startItem = items[(NSUInteger)index];
+            if (startItem.mediaType == SPKMediaItemTypeVideo && SPKExpandedVideoResumeEnabled())
+                SPKFeedApplyPlaybackHandoff(startItem, view);
             SPKFeedCancelCompetingRecognizers(view, sender);
             // The long press is felt, not announced: the viewer opening is the confirmation.
             SPKNotificationTriggerHaptic(kSPKActionExpand, SPKNotificationToneInfo);
@@ -790,6 +857,8 @@ static void SPKHandleFeedExpandLongPress(UIView *view, UILongPressGestureRecogni
     item.parentMediaObject = media;
     if (username.length > 0)
         item.title = username;
+    if (videoURL && SPKExpandedVideoResumeEnabled())
+        SPKFeedApplyPlaybackHandoff(item, view);
 
     SPKFeedCancelCompetingRecognizers(view, sender);
     SPKNotificationTriggerHaptic(kSPKActionExpand, SPKNotificationToneInfo);

@@ -613,6 +613,8 @@
 "FEED_MEDIA_HEADER" = "Media";
 "FEED_MEDIA_LONG_PRESS_EXPAND_HELP" = "Pindutin nang matagal ang kahit anong larawan o video sa feed para buksan ito nang pinalaki.";
 "FEED_MEDIA_LONG_PRESS_EXPAND_TITLE" = "Pindutin nang Matagal para Palakihin";
+"FEED_MEDIA_RESUME_EXPANDED_VIDEOS_HELP" = "Ang mga video na binuksan nang pinalaki mula sa post sa feed o reel ay magpapatuloy mula sa puntong pinapanood na nila.";
+"FEED_MEDIA_RESUME_EXPANDED_VIDEOS_TITLE" = "Ipagpatuloy ang mga Pinalaking Video";
 "FEED_MEDIA_START_EXPANDED_VIDEOS_MUTED_HELP" = "Ang mga video na binuksan nang pinalaki ay magsisimula nang naka-mute.";
 "FEED_MEDIA_START_EXPANDED_VIDEOS_MUTED_TITLE" = "Simulan nang Naka-mute ang mga Pinalaking Video";
 "FEED_METRICS_HEADER" = "Mga Metrika";

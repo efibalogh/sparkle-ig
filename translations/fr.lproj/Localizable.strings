@@ -613,6 +613,8 @@
 "FEED_MEDIA_HEADER" = "Médias";
 "FEED_MEDIA_LONG_PRESS_EXPAND_HELP" = "Appuyez longuement sur une photo ou une vidéo du fil pour l'ouvrir en grand.";
 "FEED_MEDIA_LONG_PRESS_EXPAND_TITLE" = "Appui long pour agrandir";
+"FEED_MEDIA_RESUME_EXPANDED_VIDEOS_HELP" = "Les vidéos ouvertes en grand depuis une publication du fil ou un reel reprennent là où elles étaient lues.";
+"FEED_MEDIA_RESUME_EXPANDED_VIDEOS_TITLE" = "Reprendre les vidéos agrandies";
 "FEED_MEDIA_START_EXPANDED_VIDEOS_MUTED_HELP" = "Les vidéos ouvertes en grand démarrent sans son.";
 "FEED_MEDIA_START_EXPANDED_VIDEOS_MUTED_TITLE" = "Démarrer les vidéos agrandies en sourdine";
 "FEED_METRICS_HEADER" = "Métriques";

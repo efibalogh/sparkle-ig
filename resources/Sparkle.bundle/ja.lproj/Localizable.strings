@@ -613,6 +613,8 @@
 "FEED_MEDIA_HEADER" = "メディア";
 "FEED_MEDIA_LONG_PRESS_EXPAND_HELP" = "フィードの写真や動画を長押しすると拡大表示で開きます。";
 "FEED_MEDIA_LONG_PRESS_EXPAND_TITLE" = "長押しで展開";
+"FEED_MEDIA_RESUME_EXPANDED_VIDEOS_HELP" = "フィードの投稿やリールから拡大表示で開いた動画は、再生していた位置から続きを再生します。";
+"FEED_MEDIA_RESUME_EXPANDED_VIDEOS_TITLE" = "拡大表示の動画を再開";
 "FEED_MEDIA_START_EXPANDED_VIDEOS_MUTED_HELP" = "拡大表示で開いた動画は音声オフで始まります。";
 "FEED_MEDIA_START_EXPANDED_VIDEOS_MUTED_TITLE" = "展開された動画をミュート状態で開始";
 "FEED_METRICS_HEADER" = "メトリクス";

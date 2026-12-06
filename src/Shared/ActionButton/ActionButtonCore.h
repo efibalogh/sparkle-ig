@@ -3,6 +3,7 @@
 #import "../UI/SPKChrome.h"
 #import "../Downloads/SPKDownloadTypes.h"
 #import "ActionButtonLookupUtils.h"
+#import "../MediaPreview/SPKMediaItem.h"
 #import <UIKit/UIKit.h>
 
 @class SPKGallerySaveMetadata;
@@ -70,6 +71,11 @@ typedef NSInteger (^SPKActionButtonIndexResolver)(id context);
 typedef NSString *_Nullable (^SPKActionButtonCaptionResolver)(id context, id _Nullable media, NSArray *entries, NSInteger currentIndex);
 typedef BOOL (^SPKActionButtonRepostHandler)(id context);
 typedef BOOL (^SPKActionButtonVisibilityResolver)(id context, NSString *identifier, id _Nullable media, NSArray *entries, NSInteger currentIndex);
+/// Seconds into the Instagram video currently playing for this button, or -1 when unknown.
+typedef NSTimeInterval (^SPKActionButtonPlaybackTimeResolver)(id context);
+/// Block that continues the Instagram video from the viewer's last position once
+/// the expanded viewer closes, or nil when the source cannot be seeked.
+typedef SPKPlaybackReturnHandler _Nullable (^SPKActionButtonPlaybackReturnResolver)(id context);
 
 @interface SPKActionButtonContext : NSObject
 @property (nonatomic, assign) SPKActionButtonSource source;
@@ -85,6 +91,10 @@ typedef BOOL (^SPKActionButtonVisibilityResolver)(id context, NSString *identifi
 @property (nonatomic, copy, nullable) SPKActionButtonCaptionResolver captionResolver;
 @property (nonatomic, copy, nullable) SPKActionButtonRepostHandler repostHandler;
 @property (nonatomic, copy, nullable) SPKActionButtonVisibilityResolver visibilityResolver;
+/// Lets Expand continue a video from where it was playing.
+@property (nonatomic, copy, nullable) SPKActionButtonPlaybackTimeResolver playbackTimeResolver;
+/// Lets the source video continue from where the expanded viewer stopped.
+@property (nonatomic, copy, nullable) SPKActionButtonPlaybackReturnResolver playbackReturnResolver;
 @end
 
 #ifdef __cplusplus

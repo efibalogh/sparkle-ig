@@ -613,6 +613,8 @@
 "FEED_MEDIA_HEADER" = "Media";
 "FEED_MEDIA_LONG_PRESS_EXPAND_HELP" = "Apasă lung pe orice poză sau clip din feed pentru a-l deschide mărit.";
 "FEED_MEDIA_LONG_PRESS_EXPAND_TITLE" = "Apăsare lungă pentru expandare";
+"FEED_MEDIA_RESUME_EXPANDED_VIDEOS_HELP" = "Clipurile deschise expandat dintr-o postare din feed sau dintr-un reel continuă de unde se redau.";
+"FEED_MEDIA_RESUME_EXPANDED_VIDEOS_TITLE" = "Reluare videoclipuri expandate";
 "FEED_MEDIA_START_EXPANDED_VIDEOS_MUTED_HELP" = "Clipurile deschise mărit pornesc fără sunet.";
 "FEED_MEDIA_START_EXPANDED_VIDEOS_MUTED_TITLE" = "Porniți videoclipurile expandate mute";
 "FEED_METRICS_HEADER" = "Metrici";

@@ -160,6 +160,7 @@ static NSDictionary *SPKFeatureDefaults(void) {
         @"profile_action_btn_default_action" : @"none",
         @"feed_long_press_expand" : @(NO),
         @"feed_expanded_vid_start_muted" : @(NO),
+        @"feed_expanded_vid_resume" : @(YES),
         @"general_preview_show_metadata" : @(YES),
         @"general_preview_live_text" : @(YES),
         @"general_preview_allow_pip" : @(NO),

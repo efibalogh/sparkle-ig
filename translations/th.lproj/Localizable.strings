@@ -613,6 +613,8 @@
 "FEED_MEDIA_HEADER" = "สื่อ";
 "FEED_MEDIA_LONG_PRESS_EXPAND_HELP" = "กดค้างที่รูปภาพหรือวิดีโอในฟีดเพื่อเปิดแบบขยาย";
 "FEED_MEDIA_LONG_PRESS_EXPAND_TITLE" = "กดค้างเพื่อขยาย";
+"FEED_MEDIA_RESUME_EXPANDED_VIDEOS_HELP" = "วิดีโอที่เปิดแบบขยายจากโพสต์ในฟีดหรือรีลจะเล่นต่อจากตำแหน่งที่กำลังเล่นอยู่";
+"FEED_MEDIA_RESUME_EXPANDED_VIDEOS_TITLE" = "เล่นวิดีโอแบบขยายต่อ";
 "FEED_MEDIA_START_EXPANDED_VIDEOS_MUTED_HELP" = "วิดีโอที่เปิดแบบขยายจะเริ่มต้นโดยปิดเสียงไว้";
 "FEED_MEDIA_START_EXPANDED_VIDEOS_MUTED_TITLE" = "เริ่มวิดีโอแบบขยายโดยปิดเสียง";
 "FEED_METRICS_HEADER" = "ตัวชี้วัด";

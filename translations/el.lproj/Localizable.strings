@@ -613,6 +613,8 @@
 "FEED_MEDIA_HEADER" = "Πολυμέσα";
 "FEED_MEDIA_LONG_PRESS_EXPAND_HELP" = "Πάτα παρατεταμένα οποιαδήποτε φωτογραφία ή βίντεο της ροής για να ανοίξει σε μεγέθυνση.";
 "FEED_MEDIA_LONG_PRESS_EXPAND_TITLE" = "Παρατεταμένη Πίεση για Επέκταση";
+"FEED_MEDIA_RESUME_EXPANDED_VIDEOS_HELP" = "Τα βίντεο που ανοίγουν σε επέκταση από ανάρτηση της ροής ή από reel συνεχίζουν από εκεί που έπαιζαν.";
+"FEED_MEDIA_RESUME_EXPANDED_VIDEOS_TITLE" = "Συνέχιση Επεκταμένων Βίντεο";
 "FEED_MEDIA_START_EXPANDED_VIDEOS_MUTED_HELP" = "Τα βίντεο που ανοίγουν σε μεγέθυνση ξεκινούν χωρίς ήχο.";
 "FEED_MEDIA_START_EXPANDED_VIDEOS_MUTED_TITLE" = "Έναρξη Επεκταμένων Βίντεο χωρίς Ήχο";
 "FEED_METRICS_HEADER" = "Μετρήσεις";

@@ -2299,6 +2299,33 @@ static SPKAudioSource SPKAudioSourceForGallerySource(SPKGallerySource source) {
     }
 }
 
+// Seeking the source only once the viewer is gone leaves it loading that position
+// in plain sight, so it is told as soon as a close starts. A swipe that is let go
+// again leaves it there; the settled call after the real dismissal corrects it.
+- (void)beginReturningPlaybackPositions {
+    for (UIViewController *controller in self.controllerCache.allValues) {
+        if (![controller isKindOfClass:[SPKFullScreenVideoViewController class]])
+            continue;
+        SPKFullScreenVideoViewController *video = (SPKFullScreenVideoViewController *)controller;
+        SPKPlaybackReturnHandler handler = video.mediaItem.playbackReturnHandler;
+        NSTimeInterval position = video.currentPlaybackPosition;
+        if (handler && position >= 0)
+            handler(position, NO);
+    }
+}
+
+// Runs from every dismissal path, after cleanupAll recorded where each video stopped.
+- (void)returnPlaybackPositionsIfNeeded {
+    for (SPKMediaItem *item in self.items) {
+        SPKPlaybackReturnHandler handler = item.playbackReturnHandler;
+        if (!handler)
+            continue;
+        item.playbackReturnHandler = nil;
+        if (item.lastPlaybackTime >= 0)
+            handler(item.lastPlaybackTime, YES);
+    }
+}
+
 // A full-screen presentation only tells the screen it covers that it is going
 // away. A screen pushed through an over-full-screen host (a post opened from the
 // clipboard, a profile) sits above a feed that was never told it disappeared, and
@@ -2354,6 +2381,7 @@ static SPKAudioSource SPKAudioSourceForGallerySource(SPKGallerySource source) {
 }
 
 - (void)restorePreviewPlaybackIfNeeded {
+    [self returnPlaybackPositionsIfNeeded];
     [self uncoverLiveControllersIfNeeded];
     if (self.explicitPlaybackPauseActive && self.resumePlaybackBlock) {
         self.resumePlaybackBlock();
@@ -2364,6 +2392,7 @@ static SPKAudioSource SPKAudioSourceForGallerySource(SPKGallerySource source) {
 #pragma mark - Actions
 
 - (void)closeTapped {
+    [self beginReturningPlaybackPositions];
     UIViewController *dismissTarget = self.navigationController ?: self;
     [dismissTarget
         dismissViewControllerAnimated:YES
@@ -3406,6 +3435,7 @@ static SPKAudioSource SPKAudioSourceForGallerySource(SPKGallerySource source) {
 
     self.interactiveDismissalInProgress = YES;
     self.interactiveDismissAnchorPoint = self.pageViewController.view.center;
+    [self beginReturningPlaybackPositions];
     UIViewController *dismissTarget = self.navigationController ?: self;
     [dismissTarget dismissViewControllerAnimated:YES completion:nil];
 }
@@ -3592,6 +3622,28 @@ static SPKAudioSource SPKAudioSourceForGallerySource(SPKGallerySource source) {
 }
 
 #pragma mark - Cleanup
+
+// Every dismissal path hands the source its position back after cleanupAll, but
+// a dismissal that none of them drives (Instagram dismissing what is presented
+// over it) would skip that, so the viewer's own disappearance does it as well.
+// Whichever runs first releases the handlers; the other finds none.
+- (void)viewDidDisappear:(BOOL)animated {
+    [super viewDidDisappear:animated];
+    UIViewController *container = self.navigationController ?: self;
+    if (!container.isBeingDismissed || self.pictureInPictureHandoffActive)
+        return;
+    for (UIViewController *controller in self.controllerCache.allValues) {
+        if (![controller isKindOfClass:[SPKFullScreenVideoViewController class]])
+            continue;
+        SPKFullScreenVideoViewController *video = (SPKFullScreenVideoViewController *)controller;
+        NSTimeInterval position = video.currentPlaybackPosition;
+        if (position >= 0)
+            video.mediaItem.lastPlaybackTime = position;
+    }
+    dispatch_async(dispatch_get_main_queue(), ^{
+        [self returnPlaybackPositionsIfNeeded];
+    });
+}
 
 - (void)cleanupAll {
     for (UIViewController *controller in self.controllerCache.allValues) {
