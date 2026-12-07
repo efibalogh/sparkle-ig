@@ -1880,7 +1880,11 @@
 "MESSAGES_KEEP_DELETED_MESSAGES_VALUE_REMOVED_VALUE_REACTIONS_ACTION" = "%@ eliminó %lu reacciones";
 "MESSAGES_KEEP_DELETED_MESSAGES_VALUE_REMOVED_VALUE_REACTION_ACTION" = "%@ eliminó una reacción de %@";
 "MESSAGES_KEEP_DELETED_MESSAGES_VOICE_MESSAGE" = "mensaje de voz";
-"MESSAGES_LAST_ACTIVE_STATUS_FORMAT" = "Última actividad: %@";
+"MESSAGES_LAST_ACTIVE_STATUS_DATE_TIME_FORMAT" = "Activo el %1$@ a las %2$@";
+"MESSAGES_LAST_ACTIVE_STATUS_DATE_TIME_SHORT_FORMAT" = "%1$@, %2$@";
+"MESSAGES_LAST_ACTIVE_STATUS_TIME_FORMAT" = "Activo a las %@";
+"MESSAGES_LAST_ACTIVE_STATUS_YESTERDAY_FORMAT" = "Activo ayer a las %@";
+"MESSAGES_LAST_ACTIVE_STATUS_YESTERDAY_SHORT_FORMAT" = "Ayer, %@";
 "MESSAGES_MEDIA_SHOW_GIF_TITLE_HELP" = "Mantén presionado un mensaje con GIF para ver su nombre y canal, y toca para copiarlo. Direct no guarda ningún nombre para un GIF, así que se pregunta a giphy.com y la respuesta se reutiliza el resto de la sesión.";
 "MESSAGES_MEDIA_UPLOAD_PHOTO_GALLERY_HELP" = "Añade al menú más del cuadro de redacción una opción que envía al chat una foto de la galería de Sparkle.";
 "MESSAGES_MESSAGING_EXCLUDED_CHATS_HELP" = "Los mensajes de estos chats se marcan como vistos mientras los lees, como siempre. Gestiona los chats desde el botón del ojo, manteniendo presionado en la bandeja de entrada o desde esta lista.";

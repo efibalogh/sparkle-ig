@@ -1880,7 +1880,11 @@
 "MESSAGES_KEEP_DELETED_MESSAGES_VALUE_REMOVED_VALUE_REACTIONS_ACTION" = "%@ đã gỡ %lu cảm xúc";
 "MESSAGES_KEEP_DELETED_MESSAGES_VALUE_REMOVED_VALUE_REACTION_ACTION" = "%@ đã gỡ cảm xúc %@";
 "MESSAGES_KEEP_DELETED_MESSAGES_VOICE_MESSAGE" = "tin nhắn thoại";
-"MESSAGES_LAST_ACTIVE_STATUS_FORMAT" = "Hoạt động lần cuối: %@";
+"MESSAGES_LAST_ACTIVE_STATUS_DATE_TIME_FORMAT" = "Hoạt động %1$@ lúc %2$@";
+"MESSAGES_LAST_ACTIVE_STATUS_DATE_TIME_SHORT_FORMAT" = "%1$@, %2$@";
+"MESSAGES_LAST_ACTIVE_STATUS_TIME_FORMAT" = "Hoạt động lúc %@";
+"MESSAGES_LAST_ACTIVE_STATUS_YESTERDAY_FORMAT" = "Hoạt động hôm qua lúc %@";
+"MESSAGES_LAST_ACTIVE_STATUS_YESTERDAY_SHORT_FORMAT" = "Hôm qua, %@";
 "MESSAGES_MEDIA_SHOW_GIF_TITLE_HELP" = "Nhấn giữ tin nhắn GIF để xem tên và kênh của GIF, sau đó nhấn để sao chép. Direct không lưu tên GIF nên tính năng này sẽ truy vấn giphy.com và dùng lại kết quả cho phần còn lại của phiên làm việc.";
 "MESSAGES_MEDIA_UPLOAD_PHOTO_GALLERY_HELP" = "Thêm tùy chọn vào menu dấu cộng ở khung soạn thảo để gửi ảnh từ Thư viện Sparkle vào cuộc trò chuyện.";
 "MESSAGES_MESSAGING_EXCLUDED_CHATS_HELP" = "Tin nhắn trong các đoạn chat này được đánh dấu đã xem khi bạn đọc, như bình thường. Quản lý đoạn chat từ nút mắt, nhấn giữ trong hộp thư hoặc danh sách này.";

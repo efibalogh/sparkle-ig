@@ -1880,7 +1880,11 @@
 "MESSAGES_KEEP_DELETED_MESSAGES_VALUE_REMOVED_VALUE_REACTIONS_ACTION" = "%@이(가) %lu개의 반응을 제거했습니다.";
 "MESSAGES_KEEP_DELETED_MESSAGES_VALUE_REMOVED_VALUE_REACTION_ACTION" = "%@이(가) %@ 반응을 제거했습니다.";
 "MESSAGES_KEEP_DELETED_MESSAGES_VOICE_MESSAGE" = "음성 메시지";
-"MESSAGES_LAST_ACTIVE_STATUS_FORMAT" = "최근 활동: %@";
+"MESSAGES_LAST_ACTIVE_STATUS_DATE_TIME_FORMAT" = "%1$@ %2$@에 활동";
+"MESSAGES_LAST_ACTIVE_STATUS_DATE_TIME_SHORT_FORMAT" = "%1$@ %2$@";
+"MESSAGES_LAST_ACTIVE_STATUS_TIME_FORMAT" = "%@에 활동";
+"MESSAGES_LAST_ACTIVE_STATUS_YESTERDAY_FORMAT" = "어제 %@에 활동";
+"MESSAGES_LAST_ACTIVE_STATUS_YESTERDAY_SHORT_FORMAT" = "어제 %@";
 "MESSAGES_MEDIA_SHOW_GIF_TITLE_HELP" = "GIF 메시지를 길게 눌러 이름과 채널을 확인한 뒤 탭하여 복사합니다. 다이렉트 메시지는 GIF 이름을 저장하지 않으므로 giphy.com에 정보를 요청하며, 이후에는 세션이 끝날 때까지 이 결과를 재사용합니다.";
 "MESSAGES_MEDIA_UPLOAD_PHOTO_GALLERY_HELP" = "작성 화면의 + 메뉴에 Sparkle 갤러리의 사진을 채팅으로 보내는 옵션을 추가합니다.";
 "MESSAGES_MESSAGING_EXCLUDED_CHATS_HELP" = "이 채팅의 메시지는 평소처럼 읽을 때 읽음으로 표시됩니다. 눈 버튼, 받은 메시지함에서 길게 누르기 또는 이 목록에서 채팅을 관리하세요.";

@@ -1880,7 +1880,11 @@
 "MESSAGES_KEEP_DELETED_MESSAGES_VALUE_REMOVED_VALUE_REACTIONS_ACTION" = "%@ удалил(а) %lu реакций";
 "MESSAGES_KEEP_DELETED_MESSAGES_VALUE_REMOVED_VALUE_REACTION_ACTION" = "%@ удалил(а) реакцию %@";
 "MESSAGES_KEEP_DELETED_MESSAGES_VOICE_MESSAGE" = "голосовое сообщение";
-"MESSAGES_LAST_ACTIVE_STATUS_FORMAT" = "Последняя активность: %@";
+"MESSAGES_LAST_ACTIVE_STATUS_DATE_TIME_FORMAT" = "В сети %1$@ в %2$@";
+"MESSAGES_LAST_ACTIVE_STATUS_DATE_TIME_SHORT_FORMAT" = "%1$@, %2$@";
+"MESSAGES_LAST_ACTIVE_STATUS_TIME_FORMAT" = "В сети в %@";
+"MESSAGES_LAST_ACTIVE_STATUS_YESTERDAY_FORMAT" = "В сети вчера в %@";
+"MESSAGES_LAST_ACTIVE_STATUS_YESTERDAY_SHORT_FORMAT" = "Вчера, %@";
 "MESSAGES_MEDIA_SHOW_GIF_TITLE_HELP" = "Удерживайте GIF-сообщение, чтобы увидеть его название и канал, затем нажмите, чтобы скопировать. Direct не хранит название для GIF, поэтому запрос уходит на giphy.com, а ответ используется до конца сессии.";
 "MESSAGES_MEDIA_UPLOAD_PHOTO_GALLERY_HELP" = "Добавляет в меню плюс у поля ввода пункт, который отправляет в чат фото из галереи Sparkle.";
 "MESSAGES_MESSAGING_EXCLUDED_CHATS_HELP" = "Сообщения в этих чатах отмечаются как прочитанные во время чтения, как обычно. Управляйте чатами через кнопку глаза, долгое нажатие во входящих или этот список.";

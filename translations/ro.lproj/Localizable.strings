@@ -1880,7 +1880,11 @@
 "MESSAGES_KEEP_DELETED_MESSAGES_VALUE_REMOVED_VALUE_REACTIONS_ACTION" = "%@ a eliminat %lu reacții";
 "MESSAGES_KEEP_DELETED_MESSAGES_VALUE_REMOVED_VALUE_REACTION_ACTION" = "%@ a eliminat o reacție %@";
 "MESSAGES_KEEP_DELETED_MESSAGES_VOICE_MESSAGE" = "mesaj vocal";
-"MESSAGES_LAST_ACTIVE_STATUS_FORMAT" = "Ultima activitate: %@";
+"MESSAGES_LAST_ACTIVE_STATUS_DATE_TIME_FORMAT" = "Activ pe %1$@ la %2$@";
+"MESSAGES_LAST_ACTIVE_STATUS_DATE_TIME_SHORT_FORMAT" = "%1$@, %2$@";
+"MESSAGES_LAST_ACTIVE_STATUS_TIME_FORMAT" = "Activ la %@";
+"MESSAGES_LAST_ACTIVE_STATUS_YESTERDAY_FORMAT" = "Activ ieri la %@";
+"MESSAGES_LAST_ACTIVE_STATUS_YESTERDAY_SHORT_FORMAT" = "Ieri, %@";
 "MESSAGES_MEDIA_SHOW_GIF_TITLE_HELP" = "Apasă lung pe un mesaj GIF pentru numele și canalul lui, apoi atinge pentru a copia. Direct nu stochează niciun nume pentru un GIF, așa că este întrebat giphy.com, iar răspunsul este refolosit pentru restul sesiunii.";
 "MESSAGES_MEDIA_UPLOAD_PHOTO_GALLERY_HELP" = "Adaugă în meniul plus al câmpului de scriere o opțiune care trimite în conversație o poză din galeria Sparkle.";
 "MESSAGES_MESSAGING_EXCLUDED_CHATS_HELP" = "Mesajele din aceste conversații sunt marcate ca văzute pe măsură ce le citești, ca de obicei. Gestionează conversațiile din butonul ochi, cu o apăsare lungă în inbox sau din această listă.";

@@ -1880,7 +1880,11 @@
 "MESSAGES_KEEP_DELETED_MESSAGES_VALUE_REMOVED_VALUE_REACTIONS_ACTION" = "%@ تعداد %lu واکنش را حذف کرد";
 "MESSAGES_KEEP_DELETED_MESSAGES_VALUE_REMOVED_VALUE_REACTION_ACTION" = "%@ یک واکنش %@ را حذف کرد";
 "MESSAGES_KEEP_DELETED_MESSAGES_VOICE_MESSAGE" = "پیام صوتی";
-"MESSAGES_LAST_ACTIVE_STATUS_FORMAT" = "آخرین فعالیت: %@";
+"MESSAGES_LAST_ACTIVE_STATUS_DATE_TIME_FORMAT" = "فعال %1$@ در %2$@";
+"MESSAGES_LAST_ACTIVE_STATUS_DATE_TIME_SHORT_FORMAT" = "%1$@، %2$@";
+"MESSAGES_LAST_ACTIVE_STATUS_TIME_FORMAT" = "فعال در %@";
+"MESSAGES_LAST_ACTIVE_STATUS_YESTERDAY_FORMAT" = "دیروز فعال در %@";
+"MESSAGES_LAST_ACTIVE_STATUS_YESTERDAY_SHORT_FORMAT" = "دیروز، %@";
 "MESSAGES_MEDIA_SHOW_GIF_TITLE_HELP" = "برای دیدن نام و کانال یک گیف، روی پیام گیف فشار طولانی دهید، سپس برای کپی ضربه بزنید. دایرکت نامی برای گیف ذخیره نمی‌کند، بنابراین این ویژگی از giphy.com سؤال می‌کند و پاسخ را برای بقیهٔ جلسه دوباره استفاده می‌کند.";
 "MESSAGES_MEDIA_UPLOAD_PHOTO_GALLERY_HELP" = "گزینه‌ای به منوی به‌علاوهٔ کادر پیام اضافه می‌کند که یک عکس از گالری Sparkle را به چت ارسال می‌کند.";
 "MESSAGES_MESSAGING_EXCLUDED_CHATS_HELP" = "چت‌هایی که رفتار عادی «دیده‌شدن» اینستاگرام را حفظ می‌کنند. آن‌ها را از دکمهٔ چشم، فشار طولانی روی صندوق ورودی یا این فهرست مدیریت کنید.";

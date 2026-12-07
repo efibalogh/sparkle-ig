@@ -1880,7 +1880,11 @@
 "MESSAGES_KEEP_DELETED_MESSAGES_VALUE_REMOVED_VALUE_REACTIONS_ACTION" = "%@ pašalino %lu reakcijas";
 "MESSAGES_KEEP_DELETED_MESSAGES_VALUE_REMOVED_VALUE_REACTION_ACTION" = "%@ pašalino %@ reakciją";
 "MESSAGES_KEEP_DELETED_MESSAGES_VOICE_MESSAGE" = "balso žinutė";
-"MESSAGES_LAST_ACTIVE_STATUS_FORMAT" = "Paskutinį kartą aktyvus: %@";
+"MESSAGES_LAST_ACTIVE_STATUS_DATE_TIME_FORMAT" = "Aktyvus %1$@ %2$@";
+"MESSAGES_LAST_ACTIVE_STATUS_DATE_TIME_SHORT_FORMAT" = "%1$@, %2$@";
+"MESSAGES_LAST_ACTIVE_STATUS_TIME_FORMAT" = "Aktyvus %@";
+"MESSAGES_LAST_ACTIVE_STATUS_YESTERDAY_FORMAT" = "Aktyvus vakar %@";
+"MESSAGES_LAST_ACTIVE_STATUS_YESTERDAY_SHORT_FORMAT" = "Vakar, %@";
 "MESSAGES_MEDIA_SHOW_GIF_TITLE_HELP" = "Ilgai paspauskite GIF žinutę, kad matytumėte pavadinimą ir kanalą, tada palieskite, kad nukopijuotumėte. Tiesioginis pranešimas GIF pavadinimo nesaugo, todėl apie jį klausiama giphy.com ir atsakymas naudojamas iki sesijos pabaigos.";
 "MESSAGES_MEDIA_UPLOAD_PHOTO_GALLERY_HELP" = "Prideda kūrimo plius meniu parinktį, siunčiančią nuotrauką iš Sparkle Galerijos į pokalbį.";
 "MESSAGES_MESSAGING_EXCLUDED_CHATS_HELP" = "Šių pokalbių žinutės žymimos kaip matytos jas skaitant, kaip įprasta. Tvarkykite pokalbius akies mygtuku, ilgai paspaudę gautuosiuose arba šiame sąraše.";

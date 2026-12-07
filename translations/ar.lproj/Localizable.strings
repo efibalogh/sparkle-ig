@@ -1880,7 +1880,11 @@
 "MESSAGES_KEEP_DELETED_MESSAGES_VALUE_REMOVED_VALUE_REACTIONS_ACTION" = "%@ قام بإزالة %lu تفاعلات";
 "MESSAGES_KEEP_DELETED_MESSAGES_VALUE_REMOVED_VALUE_REACTION_ACTION" = "%@ قام بإزالة تفاعل %@";
 "MESSAGES_KEEP_DELETED_MESSAGES_VOICE_MESSAGE" = "رسالة صوتية";
-"MESSAGES_LAST_ACTIVE_STATUS_FORMAT" = "آخر نشاط: %@";
+"MESSAGES_LAST_ACTIVE_STATUS_DATE_TIME_FORMAT" = "نشط %1$@ في %2$@";
+"MESSAGES_LAST_ACTIVE_STATUS_DATE_TIME_SHORT_FORMAT" = "%1$@، %2$@";
+"MESSAGES_LAST_ACTIVE_STATUS_TIME_FORMAT" = "نشط في %@";
+"MESSAGES_LAST_ACTIVE_STATUS_YESTERDAY_FORMAT" = "نشط أمس في %@";
+"MESSAGES_LAST_ACTIVE_STATUS_YESTERDAY_SHORT_FORMAT" = "أمس، %@";
 "MESSAGES_MEDIA_SHOW_GIF_TITLE_HELP" = "اضغط مطولاً على رسالة GIF لمعرفة اسمها وقناتها، ثم اضغط للنسخ. لا يخزن Direct اسماً لصور GIF، لذا يسأل giphy.com عنها ويعيد استخدام الجواب لبقية الجلسة.";
 "MESSAGES_MEDIA_UPLOAD_PHOTO_GALLERY_HELP" = "يضيف خياراً إلى قائمة زر الجمع في مربع الكتابة يرسل صورة من معرض Sparkle إلى المحادثة.";
 "MESSAGES_MESSAGING_EXCLUDED_CHATS_HELP" = "تُميَّز الرسائل في هذه الدردشات كمقروءة أثناء قراءتها كالمعتاد. أدِر الدردشات من زر العين أو بالضغط المطوّل في صندوق الوارد أو من هذه القائمة.";

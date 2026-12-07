@@ -1880,7 +1880,11 @@
 "MESSAGES_KEEP_DELETED_MESSAGES_VALUE_REMOVED_VALUE_REACTIONS_ACTION" = "%@ %lu tepkiyi kaldırdı";
 "MESSAGES_KEEP_DELETED_MESSAGES_VALUE_REMOVED_VALUE_REACTION_ACTION" = "%@ bir %@ tepkisini kaldırdı";
 "MESSAGES_KEEP_DELETED_MESSAGES_VOICE_MESSAGE" = "Ses mesajı";
-"MESSAGES_LAST_ACTIVE_STATUS_FORMAT" = "Son aktiflik: %@";
+"MESSAGES_LAST_ACTIVE_STATUS_DATE_TIME_FORMAT" = "%1$@ %2$@ saatinde aktifti";
+"MESSAGES_LAST_ACTIVE_STATUS_DATE_TIME_SHORT_FORMAT" = "%1$@, %2$@";
+"MESSAGES_LAST_ACTIVE_STATUS_TIME_FORMAT" = "%@ saatinde aktifti";
+"MESSAGES_LAST_ACTIVE_STATUS_YESTERDAY_FORMAT" = "Dün %@ saatinde aktifti";
+"MESSAGES_LAST_ACTIVE_STATUS_YESTERDAY_SHORT_FORMAT" = "Dün, %@";
 "MESSAGES_MEDIA_SHOW_GIF_TITLE_HELP" = "Adını ve kanalını görmek için bir GIF mesajına uzun bas, sonra kopyalamak için dokun. Direct bir GIF için ad saklamadığından bu, giphy.com'a sorar ve yanıtı oturumun geri kalanında yeniden kullanır.";
 "MESSAGES_MEDIA_UPLOAD_PHOTO_GALLERY_HELP" = "Yazma alanının artı menüsüne, Sparkle galerisinden bir fotoğrafı sohbete gönderen bir seçenek ekler.";
 "MESSAGES_MESSAGING_EXCLUDED_CHATS_HELP" = "Bu sohbetlerdeki mesajlar, her zamanki gibi okudukça görüldü olarak işaretlenir. Sohbetleri göz düğmesinden, gelen kutusunda uzun basarak veya bu listeden yönetin.";

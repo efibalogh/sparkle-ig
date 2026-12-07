@@ -1880,7 +1880,11 @@
 "MESSAGES_KEEP_DELETED_MESSAGES_VALUE_REMOVED_VALUE_REACTIONS_ACTION" = "%@ ने %lu प्रतिक्रियाएं हटाईं";
 "MESSAGES_KEEP_DELETED_MESSAGES_VALUE_REMOVED_VALUE_REACTION_ACTION" = "%@ ने एक %@ प्रतिक्रिया हटाई";
 "MESSAGES_KEEP_DELETED_MESSAGES_VOICE_MESSAGE" = "वॉइस संदेश";
-"MESSAGES_LAST_ACTIVE_STATUS_FORMAT" = "पिछली बार सक्रिय: %@";
+"MESSAGES_LAST_ACTIVE_STATUS_DATE_TIME_FORMAT" = "%1$@ को %2$@ पर सक्रिय";
+"MESSAGES_LAST_ACTIVE_STATUS_DATE_TIME_SHORT_FORMAT" = "%1$@, %2$@";
+"MESSAGES_LAST_ACTIVE_STATUS_TIME_FORMAT" = "%@ पर सक्रिय";
+"MESSAGES_LAST_ACTIVE_STATUS_YESTERDAY_FORMAT" = "कल %@ पर सक्रिय";
+"MESSAGES_LAST_ACTIVE_STATUS_YESTERDAY_SHORT_FORMAT" = "कल, %@";
 "MESSAGES_MEDIA_SHOW_GIF_TITLE_HELP" = "किसी GIF संदेश का नाम और चैनल देखने के लिए उसे लंबा दबाएं, फिर कॉपी करने के लिए टैप करें। Direct किसी GIF का नाम संग्रहित नहीं करता, इसलिए इसके बारे में giphy.com से पूछा जाता है और वही जवाब बाकी सत्र के लिए इस्तेमाल होता है।";
 "MESSAGES_MEDIA_UPLOAD_PHOTO_GALLERY_HELP" = "कंपोजर के प्लस मेन्यू में एक विकल्प जोड़ता है जो Sparkle Gallery से चैट में फ़ोटो भेजता है।";
 "MESSAGES_MESSAGING_EXCLUDED_CHATS_HELP" = "इन चैट के मैसेज पढ़ते समय सामान्य रूप से देखे गए चिह्नित होते हैं। चैट को आई बटन, इनबॉक्स में लंबे प्रेस या इस सूची से प्रबंधित करें।";

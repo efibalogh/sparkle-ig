@@ -1880,7 +1880,11 @@
 "MESSAGES_KEEP_DELETED_MESSAGES_VALUE_REMOVED_VALUE_REACTIONS_ACTION" = "%@ a supprimé %lu réactions";
 "MESSAGES_KEEP_DELETED_MESSAGES_VALUE_REMOVED_VALUE_REACTION_ACTION" = "%@ a supprimé une réaction %@";
 "MESSAGES_KEEP_DELETED_MESSAGES_VOICE_MESSAGE" = "message vocal";
-"MESSAGES_LAST_ACTIVE_STATUS_FORMAT" = "Dernière activité : %@";
+"MESSAGES_LAST_ACTIVE_STATUS_DATE_TIME_FORMAT" = "Actif le %1$@ à %2$@";
+"MESSAGES_LAST_ACTIVE_STATUS_DATE_TIME_SHORT_FORMAT" = "%1$@, %2$@";
+"MESSAGES_LAST_ACTIVE_STATUS_TIME_FORMAT" = "Actif à %@";
+"MESSAGES_LAST_ACTIVE_STATUS_YESTERDAY_FORMAT" = "Actif hier à %@";
+"MESSAGES_LAST_ACTIVE_STATUS_YESTERDAY_SHORT_FORMAT" = "Hier, %@";
 "MESSAGES_MEDIA_SHOW_GIF_TITLE_HELP" = "Appuyez longuement sur un message GIF pour voir son nom et sa chaîne, puis appuyez pour copier. Direct ne stocke aucun nom pour un GIF : giphy.com est donc interrogé et la réponse est réutilisée pour le reste de la session.";
 "MESSAGES_MEDIA_UPLOAD_PHOTO_GALLERY_HELP" = "Ajoute au menu plus de la zone de rédaction une option qui envoie une photo de la galerie Sparkle dans la discussion.";
 "MESSAGES_MESSAGING_EXCLUDED_CHATS_HELP" = "Les messages de ces discussions sont marqués comme vus pendant que vous les lisez, comme d’habitude. Gérez les discussions depuis le bouton œil, un appui long dans la boîte de réception ou cette liste.";

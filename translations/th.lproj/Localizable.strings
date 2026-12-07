@@ -1880,7 +1880,11 @@
 "MESSAGES_KEEP_DELETED_MESSAGES_VALUE_REMOVED_VALUE_REACTIONS_ACTION" = "%@ ลบการแสดงความรู้สึก %lu รายการออก";
 "MESSAGES_KEEP_DELETED_MESSAGES_VALUE_REMOVED_VALUE_REACTION_ACTION" = "%@ ลบรีแอกชัน %@ ออก";
 "MESSAGES_KEEP_DELETED_MESSAGES_VOICE_MESSAGE" = "ข้อความเสียง";
-"MESSAGES_LAST_ACTIVE_STATUS_FORMAT" = "ใช้งานล่าสุด: %@";
+"MESSAGES_LAST_ACTIVE_STATUS_DATE_TIME_FORMAT" = "ใช้งาน %1$@ เวลา %2$@";
+"MESSAGES_LAST_ACTIVE_STATUS_DATE_TIME_SHORT_FORMAT" = "%1$@ %2$@";
+"MESSAGES_LAST_ACTIVE_STATUS_TIME_FORMAT" = "ใช้งานเมื่อ %@";
+"MESSAGES_LAST_ACTIVE_STATUS_YESTERDAY_FORMAT" = "ใช้งานเมื่อวานเวลา %@";
+"MESSAGES_LAST_ACTIVE_STATUS_YESTERDAY_SHORT_FORMAT" = "เมื่อวาน %@";
 "MESSAGES_MEDIA_SHOW_GIF_TITLE_HELP" = "กดค้างที่ข้อความ GIF เพื่อดูชื่อและช่องของมัน แล้วแตะเพื่อคัดลอก Direct ไม่ได้จัดเก็บชื่อของ GIF ไว้ ดังนั้นฟีเจอร์นี้จะสอบถามจาก giphy.com และนำคำตอบมาใช้ซ้ำตลอดเซสชันนั้น";
 "MESSAGES_MEDIA_UPLOAD_PHOTO_GALLERY_HELP" = "เพิ่มตัวเลือกในเมนูบวกของช่องพิมพ์ข้อความ ซึ่งจะส่งรูปภาพจาก Sparkle Gallery เข้าไปในแชท";
 "MESSAGES_MESSAGING_EXCLUDED_CHATS_HELP" = "แชทที่คงพฤติกรรมการทำเครื่องหมายว่าเห็นแล้วแบบปกติของ Instagram ไว้ จัดการได้จากปุ่มรูปตา การกดค้างในกล่องข้อความ หรือรายการนี้";

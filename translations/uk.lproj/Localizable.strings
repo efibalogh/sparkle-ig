@@ -1880,7 +1880,11 @@
 "MESSAGES_KEEP_DELETED_MESSAGES_VALUE_REMOVED_VALUE_REACTIONS_ACTION" = "%@ видалив(-ла) %lu реакцій";
 "MESSAGES_KEEP_DELETED_MESSAGES_VALUE_REMOVED_VALUE_REACTION_ACTION" = "%@ видалив(-ла) реакцію %@";
 "MESSAGES_KEEP_DELETED_MESSAGES_VOICE_MESSAGE" = "голосове повідомлення";
-"MESSAGES_LAST_ACTIVE_STATUS_FORMAT" = "Остання активність: %@";
+"MESSAGES_LAST_ACTIVE_STATUS_DATE_TIME_FORMAT" = "Активність %1$@ о %2$@";
+"MESSAGES_LAST_ACTIVE_STATUS_DATE_TIME_SHORT_FORMAT" = "%1$@, %2$@";
+"MESSAGES_LAST_ACTIVE_STATUS_TIME_FORMAT" = "Активність о %@";
+"MESSAGES_LAST_ACTIVE_STATUS_YESTERDAY_FORMAT" = "Активність учора о %@";
+"MESSAGES_LAST_ACTIVE_STATUS_YESTERDAY_SHORT_FORMAT" = "Учора, %@";
 "MESSAGES_MEDIA_SHOW_GIF_TITLE_HELP" = "Утримуйте GIF-повідомлення, щоб побачити його назву й канал, потім торкніться, щоб скопіювати. Direct не зберігає назви для GIF, тож запит іде на giphy.com, а відповідь використовується до кінця сесії.";
 "MESSAGES_MEDIA_UPLOAD_PHOTO_GALLERY_HELP" = "Додає в меню плюс біля поля введення пункт, який надсилає в чат фото з галереї Sparkle.";
 "MESSAGES_MESSAGING_EXCLUDED_CHATS_HELP" = "Повідомлення в цих чатах позначаються як переглянуті під час читання, як зазвичай. Керуйте чатами через кнопку ока, довге натискання у вхідних або цей список.";
