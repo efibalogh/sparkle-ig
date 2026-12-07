@@ -33,6 +33,7 @@ static NSMutableArray<SPKDirectInboxMenuTransformerEntry *> *SPKDirectInboxMenuT
 static id (*SPKDirectOrigInboxContextMenu)(id, SEL, id);
 static id (*SPKDirectOrigInboxSwiftContextMenu)(id, SEL, id);
 static id (*SPKDirectOrigInboxLegacyContextMenu)(id, SEL, id);
+static id (*SPKDirectOrigInboxCoordinatorContextMenu)(id, SEL, id);
 
 static id SPKDirectInboxMenuKVCObject(id target, NSString *key) {
     if (!target || key.length == 0)
@@ -249,6 +250,10 @@ static id SPKDirectInboxLegacyContextMenu(id self, SEL _cmd, id viewModel) {
     return SPKDirectInboxMenuWrapConfigurationForViewModel(viewModel, SPKDirectOrigInboxLegacyContextMenu(self, _cmd, viewModel));
 }
 
+static id SPKDirectInboxCoordinatorContextMenu(id self, SEL _cmd, id viewModel) {
+    return SPKDirectInboxMenuWrapConfigurationForViewModel(viewModel, SPKDirectOrigInboxCoordinatorContextMenu(self, _cmd, viewModel));
+}
+
 static BOOL SPKDirectInboxMenuHookClass(Class inboxClass, SEL selector, IMP replacement, IMP *orig) {
     if (!inboxClass || !class_getInstanceMethod(inboxClass, selector))
         return NO;
@@ -270,6 +275,18 @@ void SPKDirectInboxMenuInstallHooksIfNeeded(void) {
                                                  selector,
                                                  (IMP)SPKDirectInboxSwiftContextMenu,
                                                  (IMP *)&SPKDirectOrigInboxSwiftContextMenu);
+        if (!installed) {
+            // 458 removed the networking-coordinator callback from the inbox. The
+            // collection view delegate now asks the context menu coordinator through
+            // its interaction-handling protocol, which is a runtime message send.
+            // The coordinator's view-model method is reached only from Swift, so a
+            // hook there never runs. Only hooked when the inbox callback is missing,
+            // so older builds that route through both do not get the menu wrapped twice.
+            installed = SPKDirectInboxMenuHookClass(SPKResolveIGClass(@"IGDirectInboxContextMenu.IGDirectInboxContextMenuCoordinator", nil),
+                                                    NSSelectorFromString(@"contextMenuConfigurationForItem:"),
+                                                    (IMP)SPKDirectInboxCoordinatorContextMenu,
+                                                    (IMP *)&SPKDirectOrigInboxCoordinatorContextMenu);
+        }
         if (!installed) {
             // Builds before the networking-coordinator callback existed build the
             // configuration from the view model itself.

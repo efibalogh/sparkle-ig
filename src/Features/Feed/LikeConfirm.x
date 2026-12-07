@@ -915,7 +915,9 @@ void SPKInstallLikeConfirmHooksIfNeeded(void) {
     dispatch_once(&onceToken, ^{
         %init(SPKLikeConfirmHooks,
                        IGVideoPlayerOverlayContainerView = SPKResolveIGClass(@"IGModernFeedVideoOverlays.IGVideoPlayerOverlayContainerView", @"IGVideoPlayerOverlayContainerView"),
-                       IGCommentCell = SPKResolveIGClass(@"IGCommentCells.IGCommentCell", @"IGCommentCell"));
+                       IGCommentCell = SPKResolveIGClass(@"IGCommentCells.IGCommentCell", @"IGCommentCell"),
+                       // Swift since 458.
+                       IGCommentCellController = SPKResolveIGClass(@"IGCommentCellController.IGCommentCellController", @"IGCommentCellController"));
     });
 
     SPKInstallStoryLikeConfirmHookIfNeeded();

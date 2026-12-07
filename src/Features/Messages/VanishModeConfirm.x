@@ -203,6 +203,10 @@ void SPKInstallShhConfirmHooksIfNeeded(void) {
         Class scrollManager = objc_getClass("IGDirectBottomSwipeableScrollManager") ?: objc_getClass("_TtC46IGDirectThreadViewBottomSwipeFeatureController36IGDirectBottomSwipeableScrollManager");
         // The feature controller followed it into Swift in 453.
         Class bottomSwipeController = objc_getClass("IGDirectThreadViewBottomSwipeFeatureController") ?: objc_getClass("_TtC46IGDirectThreadViewBottomSwipeFeatureController46IGDirectThreadViewBottomSwipeFeatureController");
-        %init(SPKShhConfirmHooks, IGDirectBottomSwipeableScrollManager = scrollManager, IGDirectThreadViewBottomSwipeFeatureController = bottomSwipeController);
+        // The message list feature controller went Swift in 458.
+        Class messageListController = SPKResolveIGClass(@"IGDirectThreadViewMessageListFeatureController.IGDirectThreadViewMessageListFeatureController",
+                                                        @"IGDirectThreadViewMessageListFeatureController");
+        %init(SPKShhConfirmHooks, IGDirectBottomSwipeableScrollManager = scrollManager, IGDirectThreadViewBottomSwipeFeatureController = bottomSwipeController,
+              IGDirectThreadViewMessageListFeatureController = messageListController);
     });
 }

@@ -662,6 +662,13 @@
 - (void)tryShowQuickSnapPeek;
 @end
 
+// IG 458+: IGDirectInboxCameraMedia.IGDirectInboxCameraMediaFeature (Swift).
+@interface IGDirectInboxCameraMediaFeature : NSObject
+- (id)viewControllerForCameraMediaCoordinator;
+- (void)layoutQuickSnapPeekIfNeeded;
+- (void)cameraMediaCoordinator_layoutQuickSnapPeekIfNeeded;
+@end
+
 // Swift class (IGQuickSnapExperimentation module). The class methods are thin
 // @objc thunks; Swift callers inline the gate, so only ObjC call sites see a hook.
 @interface IGQuickSnapExperimentationHelper : NSObject
@@ -890,6 +897,12 @@
 @interface IGDirectInboxFeatureManager : NSObject
 - (BOOL)_isChatPeekEligibleForThreadId:(id)threadId;
 - (BOOL)_isChatPeekEligibleForThreadId:(id)threadId experience:(id)experience;
+@end
+
+// IG 458+: IGDirectInboxContextMenu.IGDirectInboxChatPeekController (Swift).
+@interface IGDirectInboxChatPeekController : NSObject
+- (id)previewViewControllerForThreadId:(id)threadId experience:(id)experience;
+- (BOOL)chatPeekPreviewHandler:(id)handler isThreadStillEligibleForPreview:(id)threadId;
 @end
 
 @interface _TtC29IGConsumerSubsDirectChatPeeks35IGDirectInboxChatPeekPreviewHandler : NSObject
@@ -1241,6 +1254,7 @@
 
 @interface IGGalleryVideoStickerView : UIView
 - (id)initWithModel:(id)model;
+- (id)initWithModel:(id)model audioStatusAnnouncing:(id)announcing;
 @end
 
 @interface IGStoryMediaCompositionEditingViewController : UIViewController

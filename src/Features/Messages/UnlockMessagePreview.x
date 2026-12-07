@@ -154,7 +154,26 @@ static id SPKMessagePreviewController(id threadId, id session) {
 
 %end
 
-// Objective-C class managing direct inbox features
+// IG 458 split the inbox feature manager up. The context menu coordinator asks the
+// chat peek controller for the preview through a protocol message, while the
+// eligibility checks behind it are Swift-only calls no hook can reach. Building the
+// receipt-free preview here is what unlocks it on 458.
+%hook IGDirectInboxChatPeekController
+- (id)previewViewControllerForThreadId:(id)threadId experience:(id)experience {
+    id session = [SPKUtils getIvarForObj:self name:"userSession"];
+    if (!session)
+        return %orig;
+    return SPKMessagePreviewController(threadId, session) ?: %orig;
+}
+
+- (BOOL)chatPeekPreviewHandler:(id)handler isThreadStillEligibleForPreview:(id)threadId {
+    if (SPKUnlockMessagePreviewEnabled())
+        return YES;
+    return %orig;
+}
+%end
+
+// Objective-C class managing direct inbox features (gone in 458)
 %hook IGDirectInboxFeatureManager
 
 - (BOOL)_isChatPeekEligibleForThreadId:(id)threadId {
@@ -184,7 +203,8 @@ void SPKInstallUnlockMessagePreviewHooksIfEnabled(void) {
 
     static dispatch_once_t onceToken;
     dispatch_once(&onceToken, ^{
-        %init(SPKUnlockMessagePreviewHooks);
+        %init(SPKUnlockMessagePreviewHooks,
+              IGDirectInboxChatPeekController = SPKResolveIGClass(@"IGDirectInboxContextMenu.IGDirectInboxChatPeekController", nil));
         SPKDirectInboxMenuRegisterTransformer(@"message_preview", 0, ^UIMenu *(SPKDirectThreadContext *context, id viewModel, UIMenu *menu) {
             (void)context;
             (void)viewModel;
