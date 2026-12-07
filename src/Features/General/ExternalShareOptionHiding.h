@@ -13,10 +13,15 @@ extern "C" {
 NSString *_Nullable SPKExternalShareOptionLoggingName(NSNumber *option);
 
 /// Hides every button in an `IGExternalShareOptionsView` whose destination
-/// matches, sliding the buttons after it left so the row keeps no gap. Call
-/// after the view's own layout pass, which resets the frames, so the shift
-/// never accumulates. Returns the number of buttons hidden.
-NSUInteger SPKExternalShareOptionsViewCollapseMatching(UIView *view, BOOL (^matches)(NSString *loggingName));
+/// matches and flags it `hiddenFromLayout`, so Instagram's own stack layout
+/// packs the row without it. Call before the view's layout pass and hand the
+/// result to `SPKExternalShareOptionsViewFinishExcluding` after it.
+NSArray<UIView *> *_Nullable SPKExternalShareOptionsViewExcludeMatching(UIView *view, BOOL (^matches)(NSString *loggingName));
+
+/// Fallback for a layout pass that still placed an excluded button: hides it
+/// and slides the buttons after it left so the row keeps no gap. Returns the
+/// number of buttons that needed it.
+NSUInteger SPKExternalShareOptionsViewFinishExcluding(NSArray<UIView *> *_Nullable buttons);
 
 #ifdef __cplusplus
 }

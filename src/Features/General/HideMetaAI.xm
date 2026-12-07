@@ -869,12 +869,15 @@ static BOOL SPKHasShortcutManager(void) {
 // 454 reports the destination as "meta_ai" (option 41).
 %hook _TtC22IGExternalShareOptions26IGExternalShareOptionsView
 - (void)layoutSubviews {
-    %orig;
-    if (!SPKHideMetaAIGlobal())
+    if (!SPKHideMetaAIGlobal()) {
+        %orig;
         return;
-    SPKExternalShareOptionsViewCollapseMatching(self, ^BOOL(NSString *loggingName) {
+    }
+    NSArray<UIView *> *excluded = SPKExternalShareOptionsViewExcludeMatching(self, ^BOOL(NSString *loggingName) {
         return [loggingName isEqualToString:@"meta_ai"];
     });
+    %orig;
+    SPKExternalShareOptionsViewFinishExcluding(excluded);
 }
 %end
 

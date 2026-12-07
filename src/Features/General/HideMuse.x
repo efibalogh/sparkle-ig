@@ -94,34 +94,33 @@ static BOOL replaced_museGridTargetMatchesSearch(id self, SEL _cmd, id query) {
 // The external share row (Add to story, Muse, WhatsApp, ...). Destinations are
 // matched by the analytics name Instagram logs for them, never by the label.
 static BOOL SPKHideMuseIsMuseShareOption(NSString *loggingName) {
-    return [loggingName isEqualToString:@"muse"] || [loggingName isEqualToString:@"hatch"] ||
-           [loggingName hasPrefix:@"muse_"] || [loggingName hasPrefix:@"hatch_"];
+    // Exact names only: the binary carries many muse_/hatch_ analytics names
+    // (avatar story shares among them) that are not the Muse destination.
+    return [loggingName isEqualToString:@"muse"] || [loggingName isEqualToString:@"hatch"];
 }
 
 static void (*orig_shareOptionsViewLayoutSubviews)(UIView *, SEL) = NULL;
 static void replaced_shareOptionsViewLayoutSubviews(UIView *self, SEL _cmd) {
-    orig_shareOptionsViewLayoutSubviews(self, _cmd);
-    if (!SPKHideMuseShareSheetEnabled())
+    if (!SPKHideMuseShareSheetEnabled()) {
+        orig_shareOptionsViewLayoutSubviews(self, _cmd);
         return;
-    NSUInteger hidden = SPKExternalShareOptionsViewCollapseMatching(self, ^BOOL(NSString *loggingName) {
+    }
+    NSArray<UIView *> *excluded = SPKExternalShareOptionsViewExcludeMatching(self, ^BOOL(NSString *loggingName) {
         return SPKHideMuseIsMuseShareOption(loggingName);
     });
-    static dispatch_once_t logToken;
-    dispatch_once(&logToken, ^{
-        // One line per launch with every destination name, so a report from a
-        // region with Muse shows what the row actually holds.
-        NSMutableArray<NSString *> *names = [NSMutableArray array];
-        SEL optionsSelector = NSSelectorFromString(@"shareOptions");
-        NSArray *options = [self respondsToSelector:optionsSelector] ? ((id (*)(id, SEL))objc_msgSend)(self, optionsSelector) : nil;
-        if ([options isKindOfClass:NSArray.class]) {
-            for (id option in options) {
-                NSString *name = SPKExternalShareOptionLoggingName(option);
-                [names addObject:[NSString stringWithFormat:@"%@=%@", option, name ?: @"?"]];
-            }
-        }
-        SPKLog(@"General", @"[Sparkle] Hiding muse: share row options [%@], hid %lu",
-               [names componentsJoinedByString:@", "], (unsigned long)hidden);
-    });
+    orig_shareOptionsViewLayoutSubviews(self, _cmd);
+    NSUInteger hidden = excluded.count;
+    NSUInteger collapsed = SPKExternalShareOptionsViewFinishExcluding(excluded);
+    // Instagram's stack layout honors hiddenFromLayout (458), so the fallback
+    // should never run. Log once when it does, and once per launch otherwise.
+    static BOOL loggedHidden, loggedFallback;
+    if (collapsed > 0 && !loggedFallback) {
+        loggedFallback = YES;
+        SPKLog(@"General", @"[Sparkle] Hiding muse: layout ignored hiddenFromLayout, collapsed %lu by hand", (unsigned long)collapsed);
+    } else if (hidden > 0 && !loggedHidden) {
+        loggedHidden = YES;
+        SPKLog(@"General", @"[Sparkle] Hiding muse: share row destination");
+    }
 }
 
 #pragma mark - Profile navigation bar
