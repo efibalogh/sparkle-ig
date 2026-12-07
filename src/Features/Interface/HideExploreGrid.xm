@@ -1,6 +1,28 @@
 #import "../../InstagramHeaders.h"
 #import "../../Utils.h"
 #import "../../Shared/Account/SPKAccountManager.h"
+#import <objc/runtime.h>
+
+// Instagram hides the loading shimmer itself once the grid loads, and shows or
+// hides the grid as it needs to. Writing hidden = NO on every appear with the
+// setting off re-showed the loading shimmer over a loaded grid after coming back
+// from a post or reel. So Sparkle only writes hidden = YES while the setting is
+// on, and writes hidden = NO only to undo its own earlier hide.
+static char kSPKExploreGridHiddenBySparkleKey;
+
+static void SPKApplyExploreGridHidden(UIView *view, BOOL hide) {
+    if (!view)
+        return;
+    BOOL hiddenBySparkle = [objc_getAssociatedObject(view, &kSPKExploreGridHiddenBySparkleKey) boolValue];
+    if (hide) {
+        view.hidden = YES;
+        if (!hiddenBySparkle)
+            objc_setAssociatedObject(view, &kSPKExploreGridHiddenBySparkleKey, @YES, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+    } else if (hiddenBySparkle) {
+        view.hidden = NO;
+        objc_setAssociatedObject(view, &kSPKExploreGridHiddenBySparkleKey, nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+    }
+}
 
 %group SPKHideExploreGridHooks
 
@@ -27,7 +49,7 @@
 %new
 - (void)spk_updateExploreGridVisibility {
     BOOL hidden = [SPKUtils getBoolPref:@"interface_hide_explore_grid"];
-    self.view.hidden = hidden;
+    SPKApplyExploreGridHidden(self.viewIfLoaded, hidden);
     SPKLog(@"General", @"[Sparkle] Explore grid visibility updated: %@", hidden ? @"hidden" : @"visible");
 }
 
@@ -56,7 +78,7 @@
 %new
 - (void)spk_updateExploreShimmerVisibility {
     IGShimmeringGridView *shimmeringGridView = MSHookIvar<IGShimmeringGridView *>(self, "_shimmeringGridView");
-    shimmeringGridView.hidden = [SPKUtils getBoolPref:@"interface_hide_explore_grid"];
+    SPKApplyExploreGridHidden(shimmeringGridView, [SPKUtils getBoolPref:@"interface_hide_explore_grid"]);
 }
 
 %end
