@@ -338,11 +338,11 @@ Its own page, reached from a single row on the Messages topic that shows how man
 - **Disable Screenshot Detection**: Allows screen capture while vanish mode is active.
 
 ### Notes & Location
-- **Hide Notes Tray**.
+- **Hide Notes Tray**: Removes the notes tray from the top of the inbox. On accounts where Instagram shows a row of tiles there instead (your note, stories, map), the whole row is removed.
 - **Download Notes Audio**: Long-press a note in the tray to add a "Save audio" row to its menu (Save Audio to Files, Share Audio, Save Audio to Gallery, Play Audio, or Copy Audio Download URL). Only appears on notes that carry audio. **(restart)**
 - **Copy Note Text**: Long-press a note to add a "Copy text" row to its menu. Only appears on text notes. **(restart)**
 - _Note actions are not supported on IG 410.1.0 (yet)._
-- **Hide Friends Map**.
+- **Hide Friends Map**: Removes the Friends Map entry from the inbox, both from the notes tray and from the row of tiles some accounts get instead.
 - **Fake Location**: Opens the page below.
 
 ### Fake Location
@@ -369,7 +369,7 @@ Its own page, reached from a single row on the Messages topic that shows how man
 ## Instants
 
 ### Inbox
-- **Hide Instants in Inbox**: Removes the Instants stack from the top of the Direct inbox, the same result as Instagram's own *Hide Instants in inbox* setting, which Instagram only offers to some accounts. Takes effect live: a stack already on screen is removed when the inbox next lays it out. Instants on profiles and in the camera are unaffected. While it is on, every other setting on this page is locked: values are kept, but they can't be changed until it is turned off.
+- **Hide Instants in Inbox**: Removes the Instants stack from the top of the Direct inbox, the same result as Instagram's own *Hide Instants in inbox* setting, which Instagram only offers to some accounts. On accounts where Instagram shows a row of tiles at the top of the inbox instead, the Instants tile is removed from it. Takes effect live: a stack already on screen is removed when the inbox next lays it out. Instants on profiles and in the camera are unaffected. While it is on, every other setting on this page is locked: values are kept, but they can't be changed until it is turned off.
 
 ### Action Button
 - **Instants Action Button**, **Default Tap Action**, **Configure Actions**: Actions resolve the currently visible Instant with its author, posted date, and full-resolution media. Bulk actions retain every Instant encountered during the current viewer session until it closes, including ones already tapped past.

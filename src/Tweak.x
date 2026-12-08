@@ -131,8 +131,11 @@ static NSArray *SPKFilterDirectInboxObjects(NSArray *originalObjs) {
             }
         }
 
-        // Hide notes tray
-        else if (SPKObjectIsKindOfClassNamed(obj, @"IGDirectNotesTrayRowViewModel")) {
+        // Hide notes tray. Some accounts get a server-gated carousel in its place
+        // (your note, stories, map and Instants tiles), one row with its own
+        // view model, so it is removed with the same toggle.
+        else if (SPKObjectIsKindOfClassNamed(obj, @"IGDirectNotesTrayRowViewModel") ||
+                 SPKObjectIsKindOfClassNamed(obj, @"IGDirectFriendAppsRowViewModel")) {
             if ([SPKUtils getBoolPref:@"msgs_hide_notes_tray"]) {
                 SPKLog(@"General", @"[Sparkle] Hiding notes tray");
                 shouldHide = YES;

@@ -649,6 +649,13 @@ static NSArray *SPKMessagesSettingsSections(void) {
                                     defaultsKey:@"msgs_hide_friends_map"],
                                SPKL(@"MESSAGES_NOTES_HIDE_FRIENDS_MAP_HELP")),
             fakeLocationEntry,
+#if SPK_DEV
+            SPKSettingWithHelp([SPKSetting switchCellWithTitle:SPKL(@"DEV_MESSAGES_FORCE_FRIEND_APPS_INBOX_TITLE")
+                                           icon:SPKSettingsIcon(@"interface")
+                                    defaultsKey:@"msgs_dev_force_friend_apps_inbox"
+                                requiresRestart:YES],
+                               SPKL(@"DEV_MESSAGES_FORCE_FRIEND_APPS_INBOX_HELP")),
+#endif
         ],
                         nil),
         SPKTopicSection(SPKL(@"MESSAGES_DIRECT_MESSAGE_MENU_AUDIO_TITLE"), @[

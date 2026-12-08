@@ -442,6 +442,8 @@
 "DEV_LG_TEST_STEP_FORMAT" = "Liquid Glass test, step %1$ld of about %2$ld";
 "DEV_LG_TEST_STOP" = "Stop Test";
 "DEV_LG_TEST_TITLE" = "Find Liquid Glass Problem";
+"DEV_MESSAGES_FORCE_FRIEND_APPS_INBOX_HELP" = "Answers yes for the server gate of the tile-row inbox header (your note, stories, map) so it can be tested on accounts outside the rollout. Needs a restart.";
+"DEV_MESSAGES_FORCE_FRIEND_APPS_INBOX_TITLE" = "[DEV] Force Tile-Row Inbox Header";
 "DOWNLOADS_AUDIO_MASTER_HELP" = "Enables audio actions on audio pages and media action buttons. Turn this on before configuring the other audio options.";
 "DOWNLOADS_AUDIO_PAGE_DEFAULT_ACTION_HELP" = "What a tap on that button does. Long press opens the full menu.";
 "DOWNLOADS_AUTO_SAVE_HELP" = "Automatically downloads media as you view it, surface by surface.";

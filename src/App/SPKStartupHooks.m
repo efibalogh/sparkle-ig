@@ -117,6 +117,7 @@ FOUNDATION_EXPORT void SPKInstallDisableTypingStatusHooksIfEnabled(void);
 FOUNDATION_EXPORT void SPKInstallFullLastActiveHooksIfEnabled(void);
 FOUNDATION_EXPORT void SPKInstallShhConfirmHooksIfNeeded(void);
 FOUNDATION_EXPORT void SPKInstallHideFriendsMapHooksIfEnabled(void);
+FOUNDATION_EXPORT void SPKInstallInboxTileRowHooksIfEnabled(void);
 FOUNDATION_EXPORT void SPKInstallFakeLocationHooksIfNeeded(void);
 FOUNDATION_EXPORT void SPKInstallFriendsMapFakeLocationButtonHooksIfNeeded(void);
 FOUNDATION_EXPORT void SPKInstallKeepDeletedMessagesHooksIfEnabled(void);
@@ -344,6 +345,7 @@ void SPKInstallMessagesSurfaceHooksIfNeeded(void) {
     SPK_INSTALL(SPKInstallPresenceNotificationsHooksIfEnabled);
     SPK_INSTALL(SPKInstallShhConfirmHooksIfNeeded);
     SPK_INSTALL(SPKInstallHideFriendsMapHooksIfEnabled);
+    SPK_INSTALL(SPKInstallInboxTileRowHooksIfEnabled);
     SPK_INSTALL(SPKInstallFriendsMapFakeLocationButtonHooksIfNeeded);
     SPK_INSTALL(SPKInstallKeepDeletedMessagesHooksIfEnabled);
     SPK_INSTALL(SPKInstallCallConfirmHooksIfEnabled);
