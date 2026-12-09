@@ -172,9 +172,26 @@ static id SPKDirectCurrentMessageFromController(UIViewController *controller) {
         dataSource = SPKKVCObject(controller, @"dataSource");
 
     id message = [SPKUtils getIvarForObj:dataSource name:"_currentMessage"];
+    // 458 moved the view-mode-aware data source to Swift: the stored field has no
+    // underscore and is invisible to KVC.
+    if (!message)
+        message = [SPKUtils getIvarForObj:dataSource name:"currentMessage"];
     if (!message)
         message = SPKKVCObject(dataSource, @"currentMessage");
-    return message;
+    Class visualMessageClass = NSClassFromString(@"IGDirectVisualMessage");
+    if (message && (!visualMessageClass || [message isKindOfClass:visualMessageClass]))
+        return message;
+
+    // Fall back to the controller's own index into the data source's ordered list.
+    // A max-value sentinel marks "not set" during transitions.
+    Ivar indexIvar = class_getInstanceVariable([controller class], "_currentVisualMessageIndex");
+    if (!indexIvar || ![dataSource respondsToSelector:@selector(visualMessages)])
+        return nil;
+    long long index = *(long long *)((uint8_t *)(__bridge void *)controller + ivar_getOffset(indexIvar));
+    NSArray *messages = SPKArrayFromCollection(((id (*)(id, SEL))objc_msgSend)(dataSource, @selector(visualMessages)));
+    if (index < 0 || index == (long long)NSIntegerMax || (NSUInteger)index >= messages.count)
+        return nil;
+    return messages[(NSUInteger)index];
 }
 
 static NSInteger SPKDirectCurrentIndexFromController(UIViewController *controller) {
