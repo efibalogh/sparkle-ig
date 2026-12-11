@@ -2838,8 +2838,8 @@ static SPKAudioSource SPKAudioSourceForGallerySource(SPKGallerySource source) {
 // silently fall back to the mobile-sized variant. Fetch them here too.
 //
 // Returns YES when a fetch was started; `retry` re-runs the operation once the
-// candidates have landed (or the request failed, which is marked so it is not
-// retried on every tap).
+// candidates have landed (or the request failed; that action then proceeds
+// without them, and the next tap tries again).
 - (BOOL)beginFetching4KCandidatesForItem:(SPKMediaItem *)item
                               identifier:(NSString *)identifier
                                    retry:(void (^)(void))retry {
@@ -2876,6 +2876,10 @@ static SPKAudioSource SPKAudioSourceForGallerySource(SPKGallerySource source) {
                                      dispatch_async(dispatch_get_main_queue(), ^{
                                          if (retry)
                                              retry();
+                                         // The mark only stops the retry from fetching
+                                         // again; a failure stays retryable on the next tap.
+                                         if (!response)
+                                             [SPKMediaQualityManager clearWebPhotoCandidatesFetchedForPK:mediaPK];
                                      });
                                  }];
     return YES;

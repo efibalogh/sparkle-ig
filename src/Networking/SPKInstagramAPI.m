@@ -398,6 +398,12 @@ static NSString *spkNormalizePK(NSString *pk) {
             [request setValue:@"936619743392459" forHTTPHeaderField:@"X-IG-App-ID"];
             [request setValue:@"XMLHttpRequest" forHTTPHeaderField:@"X-Requested-With"];
             [request setValue:@"https://www.instagram.com/" forHTTPHeaderField:@"Referer"];
+            // A browser XHR always carries these. Without them the web host can
+            // treat the request as a page navigation and answer with HTML.
+            [request setValue:@"*/*" forHTTPHeaderField:@"Accept"];
+            [request setValue:@"same-origin" forHTTPHeaderField:@"Sec-Fetch-Site"];
+            [request setValue:@"cors" forHTTPHeaderField:@"Sec-Fetch-Mode"];
+            [request setValue:@"empty" forHTTPHeaderField:@"Sec-Fetch-Dest"];
 
             // Merge cookies from both shared HTTP cookie storage and WebKit cookie store
             NSMutableDictionary<NSString *, NSString *> *cookieDict = [NSMutableDictionary dictionary];
@@ -490,13 +496,15 @@ static NSString *spkNormalizePK(NSString *pk) {
                                                                          completionHandler:^(NSData *data, NSURLResponse *response, NSError *error) {
                                                                              NSHTTPURLResponse *httpResponse = (NSHTTPURLResponse *)response;
                                                                              NSInteger statusCode = httpResponse.statusCode;
-                                                                             SPKLog(@"Downloads", @"[4K] fetchWebMediaInfoForPK request finished. Status: %ld", (long)statusCode);
+                                                                             // The final URL shows a silent redirect (login, challenge) that a
+                                                                             // 200 status hides. It carries only the media PK.
+                                                                             SPKLog(@"Downloads", @"[4K] fetchWebMediaInfoForPK request finished. Status: %ld, type: %@, final path: %@",
+                                                                                    (long)statusCode,
+                                                                                    httpResponse.MIMEType ?: @"-",
+                                                                                    httpResponse.URL.path ?: @"-");
 #ifdef SPK_DEV
                                                                              if (error) {
                                                                                  SPKLog(@"Downloads", @"[4K Debug] Request error: %@", error);
-                                                                             }
-                                                                             if (httpResponse) {
-                                                                                 SPKLog(@"Downloads", @"[4K Debug] Response headers: %@", httpResponse.allHeaderFields);
                                                                              }
 #endif
 
@@ -526,6 +534,14 @@ static NSString *spkNormalizePK(NSString *pk) {
 #endif
                                                                              }
                                                                              
+                                                                             // A 200 that is not a JSON object (the web app's HTML shell) is
+                                                                             // a rejection, not an empty result.
+                                                                             if (!parsedResponse && !error) {
+                                                                                 error = [NSError errorWithDomain:@"SPKInstagramAPI"
+                                                                                                             code:statusCode
+                                                                                                         userInfo:@{NSLocalizedDescriptionKey : [NSString stringWithFormat:@"HTTP %ld, no JSON", (long)statusCode]}];
+                                                                             }
+
                                                                              NSArray<SPKAPICompletion> *callbacksToInvoke = nil;
                                                                              @synchronized (pendingCompletions) {
                                                                                  callbacksToInvoke = [pendingCompletions[normPK] copy];

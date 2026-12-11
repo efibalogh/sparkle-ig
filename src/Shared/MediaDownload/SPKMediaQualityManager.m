@@ -3089,6 +3089,14 @@ static NSURL *SPKMediaDownloadLinkURL(SPKMediaAnalysis *analysis, NSString *phot
     }
 }
 
++ (void)clearWebPhotoCandidatesFetchedForPK:(NSString *)pk {
+    SPKInitializeWebPhotoCandidatesCacheIfNeeded();
+    NSString *norm = SPKNormalizePK(pk);
+    if (norm.length > 0) {
+        [SPKWebPhotoCandidatesFetchedPKs removeObject:norm];
+    }
+}
+
 + (nullable NSArray<NSDictionary *> *)webPhotoCandidatesForPK:(NSString *)pk {
     SPKInitializeWebPhotoCandidatesCacheIfNeeded();
     NSString *norm = SPKNormalizePK(pk);

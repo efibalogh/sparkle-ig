@@ -143,6 +143,8 @@ NS_ASSUME_NONNULL_BEGIN
 
 + (BOOL)hasWebPhotoCandidatesFetchedForPK:(NSString *)pk;
 + (void)markWebPhotoCandidatesFetchedForPK:(NSString *)pk;
+/// Makes a failed fetch retryable on the next tap.
++ (void)clearWebPhotoCandidatesFetchedForPK:(NSString *)pk;
 + (nullable NSArray<NSDictionary *> *)webPhotoCandidatesForPK:(NSString *)pk;
 + (void)cacheWebCandidatesFromResponse:(NSDictionary *)response;
 

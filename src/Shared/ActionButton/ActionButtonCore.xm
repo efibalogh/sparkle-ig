@@ -2722,6 +2722,10 @@ static void SPKPerformBatchDownloadWithQualityPrompt(NSArray<SPKResolvedMediaEnt
                     dispatch_async(dispatch_get_main_queue(), ^{
                         if (!cancelled)
                             startDownload();
+                        // The mark only stops the resumed action from fetching
+                        // again; a failure stays retryable on the next tap.
+                        if (!response)
+                            [SPKMediaQualityManager clearWebPhotoCandidatesFetchedForPK:topPK];
                     });
                 }];
                 return;
@@ -3560,6 +3564,10 @@ BOOL SPKExecuteActionIdentifier(NSString *identifier, SPKActionButtonContext *co
                 dispatch_async(dispatch_get_main_queue(), ^{
                     if (!cancelled)
                         SPKExecuteActionIdentifier(identifier, context, isDefaultTap);
+                    // The mark only stops the re-run from fetching again; a
+                    // failure stays retryable on the next tap.
+                    if (!response)
+                        [SPKMediaQualityManager clearWebPhotoCandidatesFetchedForPK:topPK];
                 });
             }];
             return YES;
