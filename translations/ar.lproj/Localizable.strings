@@ -2159,6 +2159,8 @@
 "REELS_LAYOUT_HIDE_REELS_HEADER_HELP" = "يزيل الرأس من عارض Reels.";
 "REELS_LAYOUT_HIDE_REELS_HEADER_TITLE" = "إخفاء رأس Reels";
 "REELS_LAYOUT_HIDE_REPOST_BUTTON_HELP" = "يزيل زر إعادة النشر من Reels. يتطلب إعادة تشغيل.";
+"REELS_LAYOUT_HIDE_SOCIAL_CONTEXT_HELP" = "يزيل سطر النشاط أسفل وصف مقاطع الريلز، مثل أُعجب به وتتم متابعته من قِبل وأعاد نشره وتمت الإشارة بواسطة.";
+"REELS_LAYOUT_HIDE_SOCIAL_CONTEXT_TITLE" = "إخفاء السياق الاجتماعي";
 "REELS_LAYOUT_HIDE_VIEWER_COMMENT_BAR_HELP" = "يخفي حقل التعليق السفلي في عارض Reels لإتاحة مساحة أكبر للتسميات التوضيحية على الشاشات الأقصر. يتطلب إعادة تشغيل.";
 "REELS_LAYOUT_HIDE_VIEWER_COMMENT_BAR_TITLE" = "إخفاء شريط التعليقات في العارض";
 "REELS_LAYOUT_HIDE_VISUAL_SEARCH_BUTTON_HELP" = "يزيل زر البحث البصري من مقاطع ريلز.";

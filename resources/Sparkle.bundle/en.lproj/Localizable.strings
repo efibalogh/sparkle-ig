@@ -2227,6 +2227,8 @@
 "REELS_LAYOUT_HIDE_REELS_HEADER_HELP" = "Removes the header from the reels viewer.";
 "REELS_LAYOUT_HIDE_REELS_HEADER_TITLE" = "Hide Reels Header";
 "REELS_LAYOUT_HIDE_REPOST_BUTTON_HELP" = "Removes the repost button from reels. Requires a restart.";
+"REELS_LAYOUT_HIDE_SOCIAL_CONTEXT_HELP" = "Removes the activity line under reel captions, such as liked by, followed by, reposted by and tagged by.";
+"REELS_LAYOUT_HIDE_SOCIAL_CONTEXT_TITLE" = "Hide Social Context";
 "REELS_LAYOUT_HIDE_VIEWER_COMMENT_BAR_HELP" = "Hides the bottom comment field in the reels viewer to leave more room for captions on shorter displays. Requires a restart.";
 "REELS_LAYOUT_HIDE_VIEWER_COMMENT_BAR_TITLE" = "Hide Viewer Comment Bar";
 "REELS_LAYOUT_HIDE_VISUAL_SEARCH_BUTTON_HELP" = "Removes the visual search button from reels.";

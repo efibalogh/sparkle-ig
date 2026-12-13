@@ -2159,6 +2159,8 @@
 "REELS_LAYOUT_HIDE_REELS_HEADER_HELP" = "سربرگ را از نمایشگر ریلز حذف می‌کند.";
 "REELS_LAYOUT_HIDE_REELS_HEADER_TITLE" = "پنهان کردن سربرگ ریلز";
 "REELS_LAYOUT_HIDE_REPOST_BUTTON_HELP" = "دکمهٔ بازنشر را از ریلز حذف می‌کند. نیاز به راه‌اندازی مجدد دارد.";
+"REELS_LAYOUT_HIDE_SOCIAL_CONTEXT_HELP" = "خط فعالیت زیر توضیحات ریلزها را حذف می‌کند، مانند پسندیده‌شده توسط، دنبال‌شده توسط، بازنشرشده توسط و برچسب‌گذاری‌شده توسط.";
+"REELS_LAYOUT_HIDE_SOCIAL_CONTEXT_TITLE" = "پنهان کردن زمینه اجتماعی";
 "REELS_LAYOUT_HIDE_VIEWER_COMMENT_BAR_HELP" = "فیلد نظر پایین را در نمایشگر ریلز پنهان می‌کند تا فضای بیشتری برای زیرنویس‌ها در نمایشگرهای کوچک‌تر باقی بماند. نیاز به راه‌اندازی مجدد دارد.";
 "REELS_LAYOUT_HIDE_VIEWER_COMMENT_BAR_TITLE" = "پنهان کردن نوار نظر نمایشگر";
 "REELS_LAYOUT_HIDE_VISUAL_SEARCH_BUTTON_HELP" = "دکمه جستجوی تصویری را از ریلزها حذف می‌کند.";

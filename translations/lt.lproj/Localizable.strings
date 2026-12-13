@@ -2159,6 +2159,8 @@
 "REELS_LAYOUT_HIDE_REELS_HEADER_HELP" = "Pašalina antraštę iš įrašų peržiūros.";
 "REELS_LAYOUT_HIDE_REELS_HEADER_TITLE" = "Slėpti Reels antraštę";
 "REELS_LAYOUT_HIDE_REPOST_BUTTON_HELP" = "Pašalina perskelbimo mygtuką iš įrašų. Reikia paleisti iš naujo.";
+"REELS_LAYOUT_HIDE_SOCIAL_CONTEXT_HELP" = "Pašalina veiklos eilutę po reel aprašu, pvz., patinka, seka, pakartotinai paskelbė ir pažymėjo.";
+"REELS_LAYOUT_HIDE_SOCIAL_CONTEXT_TITLE" = "Slėpti socialinį kontekstą";
 "REELS_LAYOUT_HIDE_VIEWER_COMMENT_BAR_HELP" = "Slepia apatinį komentarų lauką įrašų peržiūroje, kad liktų daugiau vietos aprašams mažesniuose ekranuose. Reikia paleisti iš naujo.";
 "REELS_LAYOUT_HIDE_VIEWER_COMMENT_BAR_TITLE" = "Slėpti peržiūros komentarų juostą";
 "REELS_LAYOUT_HIDE_VISUAL_SEARCH_BUTTON_HELP" = "Pašalina vaizdinės paieškos mygtuką iš „Reels“.";

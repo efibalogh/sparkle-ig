@@ -2159,6 +2159,8 @@
 "REELS_LAYOUT_HIDE_REELS_HEADER_HELP" = "移除 Reels 查看器的顶栏。";
 "REELS_LAYOUT_HIDE_REELS_HEADER_TITLE" = "隐藏 Reels 头部";
 "REELS_LAYOUT_HIDE_REPOST_BUTTON_HELP" = "移除 Reels 中的转发按钮。需要重启。";
+"REELS_LAYOUT_HIDE_SOCIAL_CONTEXT_HELP" = "移除 Reels 说明文字下方的动态行，例如谁赞了、谁关注了、谁转发了以及谁标记了。";
+"REELS_LAYOUT_HIDE_SOCIAL_CONTEXT_TITLE" = "隐藏社交动态";
 "REELS_LAYOUT_HIDE_VIEWER_COMMENT_BAR_HELP" = "隐藏 Reels 查看器底部的评论框，在较小屏幕上为文案留出更多空间。需要重启。";
 "REELS_LAYOUT_HIDE_VIEWER_COMMENT_BAR_TITLE" = "隐藏查看器评论栏";
 "REELS_LAYOUT_HIDE_VISUAL_SEARCH_BUTTON_HELP" = "从 Reels 中移除视觉搜索按钮。";

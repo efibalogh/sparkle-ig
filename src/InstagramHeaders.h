@@ -371,6 +371,13 @@
 @interface IGSundialViewerPhotoView : UIView
 @end
 
+// Activity line under a reel caption (liked by, followed by, reposted by, tagged by).
+// IGBouncyButton subclass on 410 and 458; the Swift controls overlay owns it.
+@interface IGSundialSocialContextButton : UIView
+@property (readonly, nonatomic) long long socialContextType;
+- (void)revealTextAnimated:(BOOL)animated;
+@end
+
 @interface IGImageProgressView : UIView
 @property (retain, nonatomic) IGImageSpecifier *imageSpecifier;
 @end

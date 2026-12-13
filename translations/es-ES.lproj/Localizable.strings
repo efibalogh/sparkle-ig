@@ -2159,6 +2159,8 @@
 "REELS_LAYOUT_HIDE_REELS_HEADER_HELP" = "Quita la cabecera del visor de reels.";
 "REELS_LAYOUT_HIDE_REELS_HEADER_TITLE" = "Ocultar encabezado de Reels";
 "REELS_LAYOUT_HIDE_REPOST_BUTTON_HELP" = "Quita el botón de volver a publicar de los reels. Requiere reiniciar.";
+"REELS_LAYOUT_HIDE_SOCIAL_CONTEXT_HELP" = "Quita la línea de actividad bajo la descripción de los reels, como le gusta a, seguido por, republicado por y etiquetado por.";
+"REELS_LAYOUT_HIDE_SOCIAL_CONTEXT_TITLE" = "Ocultar contexto social";
 "REELS_LAYOUT_HIDE_VIEWER_COMMENT_BAR_HELP" = "Oculta el campo de comentarios inferior del visor de reels para dejar más espacio a los pies de foto en pantallas cortas. Requiere reiniciar.";
 "REELS_LAYOUT_HIDE_VIEWER_COMMENT_BAR_TITLE" = "Ocultar barra de comentarios del visor";
 "REELS_LAYOUT_HIDE_VISUAL_SEARCH_BUTTON_HELP" = "Quita el botón de búsqueda visual de los reels.";

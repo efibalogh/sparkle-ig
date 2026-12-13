@@ -2159,6 +2159,8 @@
 "REELS_LAYOUT_HIDE_REELS_HEADER_HELP" = "Retire l'en-tête de la visionneuse de reels.";
 "REELS_LAYOUT_HIDE_REELS_HEADER_TITLE" = "Masquer l'en-tête Reels";
 "REELS_LAYOUT_HIDE_REPOST_BUTTON_HELP" = "Retire le bouton de republication des reels. Nécessite un redémarrage.";
+"REELS_LAYOUT_HIDE_SOCIAL_CONTEXT_HELP" = "Retire la ligne d’activité sous la légende des reels, comme aimé par, suivi par, republié par et identifié par.";
+"REELS_LAYOUT_HIDE_SOCIAL_CONTEXT_TITLE" = "Masquer le contexte social";
 "REELS_LAYOUT_HIDE_VIEWER_COMMENT_BAR_HELP" = "Masque le champ de commentaire du bas dans la visionneuse de reels pour laisser plus de place aux légendes sur les écrans courts. Nécessite un redémarrage.";
 "REELS_LAYOUT_HIDE_VIEWER_COMMENT_BAR_TITLE" = "Masquer la barre de commentaires";
 "REELS_LAYOUT_HIDE_VISUAL_SEARCH_BUTTON_HELP" = "Retire le bouton de recherche visuelle des reels.";

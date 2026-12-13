@@ -2159,6 +2159,8 @@
 "REELS_LAYOUT_HIDE_REELS_HEADER_HELP" = "Αφαιρεί την κεφαλίδα από την προβολή reels.";
 "REELS_LAYOUT_HIDE_REELS_HEADER_TITLE" = "Απόκρυψη Κεφαλίδας Reels";
 "REELS_LAYOUT_HIDE_REPOST_BUTTON_HELP" = "Αφαιρεί το κουμπί αναδημοσίευσης από τα reels. Απαιτεί επανεκκίνηση.";
+"REELS_LAYOUT_HIDE_SOCIAL_CONTEXT_HELP" = "Αφαιρεί τη γραμμή δραστηριότητας κάτω από τις λεζάντες των reels, όπως αρέσει σε, ακολουθείται από, αναδημοσιεύτηκε από και επισημάνθηκε από.";
+"REELS_LAYOUT_HIDE_SOCIAL_CONTEXT_TITLE" = "Απόκρυψη κοινωνικού πλαισίου";
 "REELS_LAYOUT_HIDE_VIEWER_COMMENT_BAR_HELP" = "Κρύβει το κάτω πεδίο σχολίων στην προβολή reels ώστε να μένει περισσότερος χώρος για λεζάντες σε κοντές οθόνες. Απαιτεί επανεκκίνηση.";
 "REELS_LAYOUT_HIDE_VIEWER_COMMENT_BAR_TITLE" = "Απόκρυψη γραμμής σχολίων προβολής";
 "REELS_LAYOUT_HIDE_VISUAL_SEARCH_BUTTON_HELP" = "Αφαιρεί το κουμπί οπτικής αναζήτησης από τα Reels.";

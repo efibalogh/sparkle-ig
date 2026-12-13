@@ -2159,6 +2159,8 @@
 "REELS_LAYOUT_HIDE_REELS_HEADER_HELP" = "Usuwa nagłówek z przeglądarki rolek.";
 "REELS_LAYOUT_HIDE_REELS_HEADER_TITLE" = "Ukryj nagłówek rolek";
 "REELS_LAYOUT_HIDE_REPOST_BUTTON_HELP" = "Usuwa przycisk udostępnienia ponownego z rolek. Wymaga restartu.";
+"REELS_LAYOUT_HIDE_SOCIAL_CONTEXT_HELP" = "Ukrywa wiersz aktywności pod opisem rolki, np. polubione przez, obserwowane przez, udostępnione ponownie przez i oznaczone przez.";
+"REELS_LAYOUT_HIDE_SOCIAL_CONTEXT_TITLE" = "Ukryj kontekst społecznościowy";
 "REELS_LAYOUT_HIDE_VIEWER_COMMENT_BAR_HELP" = "Ukrywa dolne pole komentarza w podglądzie rolek, aby zostawić więcej miejsca na podpisy na mniejszych ekranach. Wymaga restartu.";
 "REELS_LAYOUT_HIDE_VIEWER_COMMENT_BAR_TITLE" = "Ukryj pasek komentarzy w podglądzie";
 "REELS_LAYOUT_HIDE_VISUAL_SEARCH_BUTTON_HELP" = "Usuwa przycisk wyszukiwania wizualnego z rolek.";

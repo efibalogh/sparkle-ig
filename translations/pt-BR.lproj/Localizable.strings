@@ -2159,6 +2159,8 @@
 "REELS_LAYOUT_HIDE_REELS_HEADER_HELP" = "Remove o cabeçalho do visualizador de reels.";
 "REELS_LAYOUT_HIDE_REELS_HEADER_TITLE" = "Ocultar Cabeçalho de Reels";
 "REELS_LAYOUT_HIDE_REPOST_BUTTON_HELP" = "Remove o botão de repostar dos reels. Requer reiniciar.";
+"REELS_LAYOUT_HIDE_SOCIAL_CONTEXT_HELP" = "Remove a linha de atividade abaixo da legenda dos reels, como curtido por, seguido por, repostado por e marcado por.";
+"REELS_LAYOUT_HIDE_SOCIAL_CONTEXT_TITLE" = "Ocultar contexto social";
 "REELS_LAYOUT_HIDE_VIEWER_COMMENT_BAR_HELP" = "Oculta o campo de comentários inferior no visualizador de reels para deixar mais espaço às legendas em telas curtas. Requer reiniciar.";
 "REELS_LAYOUT_HIDE_VIEWER_COMMENT_BAR_TITLE" = "Ocultar barra de comentários";
 "REELS_LAYOUT_HIDE_VISUAL_SEARCH_BUTTON_HELP" = "Remove o botão de pesquisa visual dos reels.";

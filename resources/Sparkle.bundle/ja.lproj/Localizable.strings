@@ -2159,6 +2159,8 @@
 "REELS_LAYOUT_HIDE_REELS_HEADER_HELP" = "リールビューアーからヘッダーを非表示にします。";
 "REELS_LAYOUT_HIDE_REELS_HEADER_TITLE" = "リールのヘッダーを非表示";
 "REELS_LAYOUT_HIDE_REPOST_BUTTON_HELP" = "リールから再投稿ボタンを取り除きます。再起動が必要です。";
+"REELS_LAYOUT_HIDE_SOCIAL_CONTEXT_HELP" = "リール動画のキャプション下に表示されるアクティビティ行（いいね！した人、フォロー中の人、リポストした人、タグ付けした人など）を非表示にします。";
+"REELS_LAYOUT_HIDE_SOCIAL_CONTEXT_TITLE" = "ソーシャルコンテキストを非表示";
 "REELS_LAYOUT_HIDE_VIEWER_COMMENT_BAR_HELP" = "小さい画面でキャプションのスペースを広げるため、リールビューア下部のコメント欄を非表示にします。再起動が必要です。";
 "REELS_LAYOUT_HIDE_VIEWER_COMMENT_BAR_TITLE" = "ビューアのコメントバーを非表示";
 "REELS_LAYOUT_HIDE_VISUAL_SEARCH_BUTTON_HELP" = "リールからビジュアル検索ボタンを削除します。";

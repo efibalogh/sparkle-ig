@@ -2159,6 +2159,8 @@
 "REELS_LAYOUT_HIDE_REELS_HEADER_HELP" = "릴스 뷰어에서 헤더를 제거합니다.";
 "REELS_LAYOUT_HIDE_REELS_HEADER_TITLE" = "릴스 헤더 숨기기";
 "REELS_LAYOUT_HIDE_REPOST_BUTTON_HELP" = "릴스에서 리포스트 버튼을 제거합니다. 다시 시작해야 적용됩니다.";
+"REELS_LAYOUT_HIDE_SOCIAL_CONTEXT_HELP" = "릴스 캡션 아래의 활동 줄(좋아한 사람, 팔로우하는 사람, 리포스트한 사람, 태그한 사람 등)을 숨깁니다.";
+"REELS_LAYOUT_HIDE_SOCIAL_CONTEXT_TITLE" = "소셜 컨텍스트 숨기기";
 "REELS_LAYOUT_HIDE_VIEWER_COMMENT_BAR_HELP" = "릴스 뷰어 하단의 댓글 입력창을 숨겨 화면이 작은 기기에서 캡션 공간을 더 확보합니다. 다시 시작해야 적용됩니다.";
 "REELS_LAYOUT_HIDE_VIEWER_COMMENT_BAR_TITLE" = "뷰어 댓글 표시줄 숨기기";
 "REELS_LAYOUT_HIDE_VISUAL_SEARCH_BUTTON_HELP" = "릴스에서 비주얼 검색 버튼을 제거합니다.";

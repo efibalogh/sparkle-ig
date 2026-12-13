@@ -2159,6 +2159,8 @@
 "REELS_LAYOUT_HIDE_REELS_HEADER_HELP" = "Inaalis ang header mula sa reels viewer.";
 "REELS_LAYOUT_HIDE_REELS_HEADER_TITLE" = "Itago ang Reels Header";
 "REELS_LAYOUT_HIDE_REPOST_BUTTON_HELP" = "Inaalis ang repost button mula sa mga reel. Kailangan ng restart.";
+"REELS_LAYOUT_HIDE_SOCIAL_CONTEXT_HELP" = "Inaalis ang linya ng aktibidad sa ilalim ng caption ng reel, gaya ng ni-like ni, sinusundan ni, ni-repost ni at na-tag ni.";
+"REELS_LAYOUT_HIDE_SOCIAL_CONTEXT_TITLE" = "Itago ang Social Context";
 "REELS_LAYOUT_HIDE_VIEWER_COMMENT_BAR_HELP" = "Itinatago ang comment field sa ibaba ng reels viewer para may mas maraming espasyo ang caption sa mas maiikling display. Kailangan ng restart.";
 "REELS_LAYOUT_HIDE_VIEWER_COMMENT_BAR_TITLE" = "Itago ang Comment Bar sa Viewer";
 "REELS_LAYOUT_HIDE_VISUAL_SEARCH_BUTTON_HELP" = "Inaalis ang button ng visual na paghahanap mula sa mga reel.";

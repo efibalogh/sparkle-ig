@@ -3,6 +3,7 @@
 #import "SPKStrings.h"
 
 #import "../../Features/Reels/HideReelsHeader.h"
+#import "../../Features/Reels/HideReelsSocialContext.h"
 #import "../../Features/Reels/ReelsAutoScrollDefault.h"
 #import "../../Shared/ActionButton/SPKActionButtonConfiguration.h"
 #import "../../Utils.h"
@@ -146,6 +147,18 @@ static NSString *const kSPKReelsActionButtonEnabledKey = @"reels_action_btn";
                                            icon:SPKSettingsIcon(@"visual_search")
                                     defaultsKey:@"reels_hide_visual_search_btn"],
                                SPKL(@"REELS_LAYOUT_HIDE_VISUAL_SEARCH_BUTTON_HELP")),
+            ({
+                // Reels already on screen or preloaded do not lay out again on their own.
+                SPKSetting *hideSocialContext = [SPKSetting switchCellWithTitle:SPKL(@"REELS_LAYOUT_HIDE_SOCIAL_CONTEXT_TITLE")
+                                                                           icon:SPKSettingsIcon(@"users")
+                                                                    defaultsKey:@"reels_hide_social_context"];
+                hideSocialContext.action = ^{
+                    [[NSNotificationCenter defaultCenter] postNotificationName:SPKHideReelsSocialContextDidChangeNotification
+                                                                        object:nil];
+                };
+                hideSocialContext.helpText = SPKL(@"REELS_LAYOUT_HIDE_SOCIAL_CONTEXT_HELP");
+                SPKSettingMarkedNew(hideSocialContext, @"v1.8.0");
+            }),
             SPKSettingWithHelp([SPKSetting switchCellWithTitle:SPKL(@"REELS_LAYOUT_SHOW_REPOST_DATE_TITLE")
                                            icon:SPKSettingsIcon(@"calendar")
                                     defaultsKey:@"reels_show_repost_date"],

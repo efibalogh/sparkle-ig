@@ -2159,6 +2159,8 @@
 "REELS_LAYOUT_HIDE_REELS_HEADER_HELP" = "從 Reels 檢視器中移除標題列。";
 "REELS_LAYOUT_HIDE_REELS_HEADER_TITLE" = "隱藏 Reels 標題列";
 "REELS_LAYOUT_HIDE_REPOST_BUTTON_HELP" = "從 Reels 中移除轉發按鈕。需要重新啟動。";
+"REELS_LAYOUT_HIDE_SOCIAL_CONTEXT_HELP" = "移除 Reels 說明文字下方的動態列，例如誰按讚、誰追蹤、誰轉發以及誰標註了。";
+"REELS_LAYOUT_HIDE_SOCIAL_CONTEXT_TITLE" = "隱藏社交動態";
 "REELS_LAYOUT_HIDE_VIEWER_COMMENT_BAR_HELP" = "隱藏 Reels 檢視器底部的留言欄位,讓較小的螢幕有更多空間顯示字幕。需要重新啟動。";
 "REELS_LAYOUT_HIDE_VIEWER_COMMENT_BAR_TITLE" = "隱藏檢視器留言欄";
 "REELS_LAYOUT_HIDE_VISUAL_SEARCH_BUTTON_HELP" = "從 Reels 中移除視覺搜尋按鈕。";

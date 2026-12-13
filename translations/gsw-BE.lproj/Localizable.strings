@@ -2159,6 +2159,8 @@
 "REELS_LAYOUT_HIDE_REELS_HEADER_HELP" = "Entfernt dr Header us em Reels-Viewer.";
 "REELS_LAYOUT_HIDE_REELS_HEADER_TITLE" = "Reels-Header verstecke";
 "REELS_LAYOUT_HIDE_REPOST_BUTTON_HELP" = "Entfernt dr Repost-Chnopf vo Reels. Bruucht en Neustart.";
+"REELS_LAYOUT_HIDE_SOCIAL_CONTEXT_HELP" = "Entfernt d Aktivitätszile under de Reel-Beschriibig, zum Bispiil gfallt, gfolgt, wieder poschtet und markiert vo.";
+"REELS_LAYOUT_HIDE_SOCIAL_CONTEXT_TITLE" = "Soziale Kontext usblände";
 "REELS_LAYOUT_HIDE_VIEWER_COMMENT_BAR_HELP" = "Versteckt s Kommentarfäud unde im Reels-Viewer, für meh Platz für Ungertitu bi chlyneri Displays. Bruucht e Neustart.";
 "REELS_LAYOUT_HIDE_VIEWER_COMMENT_BAR_TITLE" = "Kommentar-Läiste im Viewer verstecke";
 "REELS_LAYOUT_HIDE_VISUAL_SEARCH_BUTTON_HELP" = "Entfernt d Schaltflächi für d visuelli Suechi us de Reels.";

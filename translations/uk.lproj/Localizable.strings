@@ -2159,6 +2159,8 @@
 "REELS_LAYOUT_HIDE_REELS_HEADER_HELP" = "Прибирає шапку з переглядача reels.";
 "REELS_LAYOUT_HIDE_REELS_HEADER_TITLE" = "Приховати заголовок Reels";
 "REELS_LAYOUT_HIDE_REPOST_BUTTON_HELP" = "Прибирає кнопку репосту з reels. Потрібен перезапуск.";
+"REELS_LAYOUT_HIDE_SOCIAL_CONTEXT_HELP" = "Прибирає рядок активності під підписом до Reels, наприклад «подобається», «стежить», «поширив» і «позначив».";
+"REELS_LAYOUT_HIDE_SOCIAL_CONTEXT_TITLE" = "Приховати соціальний контекст";
 "REELS_LAYOUT_HIDE_VIEWER_COMMENT_BAR_HELP" = "Приховує нижнє поле коментарів у переглядачі reels, щоб на невисоких екранах лишалося більше місця для підписів. Потрібен перезапуск.";
 "REELS_LAYOUT_HIDE_VIEWER_COMMENT_BAR_TITLE" = "Приховати панель коментарів";
 "REELS_LAYOUT_HIDE_VISUAL_SEARCH_BUTTON_HELP" = "Прибирає кнопку візуального пошуку з Reels.";

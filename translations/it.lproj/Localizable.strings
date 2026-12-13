@@ -2159,6 +2159,8 @@
 "REELS_LAYOUT_HIDE_REELS_HEADER_HELP" = "Rimuove l'intestazione dal visualizzatore dei reel.";
 "REELS_LAYOUT_HIDE_REELS_HEADER_TITLE" = "Nascondi Intestazione Reels";
 "REELS_LAYOUT_HIDE_REPOST_BUTTON_HELP" = "Rimuove il pulsante di ripubblicazione dai reel. Richiede un riavvio.";
+"REELS_LAYOUT_HIDE_SOCIAL_CONTEXT_HELP" = "Rimuove la riga di attività sotto la didascalia dei reel, come piace a, seguito da, ripubblicato da e taggato da.";
+"REELS_LAYOUT_HIDE_SOCIAL_CONTEXT_TITLE" = "Nascondi contesto social";
 "REELS_LAYOUT_HIDE_VIEWER_COMMENT_BAR_HELP" = "Nasconde il campo commenti in basso nel visualizzatore dei reel per lasciare più spazio alle didascalie sugli schermi corti. Richiede un riavvio.";
 "REELS_LAYOUT_HIDE_VIEWER_COMMENT_BAR_TITLE" = "Nascondi barra commenti del visualizzatore";
 "REELS_LAYOUT_HIDE_VISUAL_SEARCH_BUTTON_HELP" = "Rimuove il pulsante di ricerca visiva dai reel.";

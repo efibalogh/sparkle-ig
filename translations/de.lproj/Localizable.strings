@@ -2159,6 +2159,8 @@
 "REELS_LAYOUT_HIDE_REELS_HEADER_HELP" = "Entfernt den Header aus dem Reels-Viewer.";
 "REELS_LAYOUT_HIDE_REELS_HEADER_TITLE" = "Reels-Header ausblenden";
 "REELS_LAYOUT_HIDE_REPOST_BUTTON_HELP" = "Entfernt den Repost-Button aus Reels. Erfordert einen Neustart.";
+"REELS_LAYOUT_HIDE_SOCIAL_CONTEXT_HELP" = "Entfernt die Aktivitätszeile unter Reel-Beschreibungen, etwa gefällt, gefolgt, erneut gepostet und markiert von.";
+"REELS_LAYOUT_HIDE_SOCIAL_CONTEXT_TITLE" = "Sozialen Kontext ausblenden";
 "REELS_LAYOUT_HIDE_VIEWER_COMMENT_BAR_HELP" = "Blendet das untere Kommentarfeld im Reels-Viewer aus, um auf kleineren Displays mehr Platz für Bildunterschriften zu lassen. Erfordert einen Neustart.";
 "REELS_LAYOUT_HIDE_VIEWER_COMMENT_BAR_TITLE" = "Kommentarleiste im Viewer ausblenden";
 "REELS_LAYOUT_HIDE_VISUAL_SEARCH_BUTTON_HELP" = "Entfernt die Schaltfläche für die visuelle Suche aus Reels.";

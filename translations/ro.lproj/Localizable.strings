@@ -2159,6 +2159,8 @@
 "REELS_LAYOUT_HIDE_REELS_HEADER_HELP" = "Elimină antetul din vizualizatorul de reels.";
 "REELS_LAYOUT_HIDE_REELS_HEADER_TITLE" = "Ascunde antetul Reels";
 "REELS_LAYOUT_HIDE_REPOST_BUTTON_HELP" = "Elimină butonul de repostare din reels. Necesită repornire.";
+"REELS_LAYOUT_HIDE_SOCIAL_CONTEXT_HELP" = "Elimină rândul de activitate de sub descrierea reelurilor, cum ar fi apreciat de, urmărit de, repostat de și etichetat de.";
+"REELS_LAYOUT_HIDE_SOCIAL_CONTEXT_TITLE" = "Ascunde contextul social";
 "REELS_LAYOUT_HIDE_VIEWER_COMMENT_BAR_HELP" = "Ascunde câmpul de comentarii de jos din vizualizatorul de reels, ca să rămână mai mult loc pentru descrieri pe ecranele scurte. Necesită repornire.";
 "REELS_LAYOUT_HIDE_VIEWER_COMMENT_BAR_TITLE" = "Ascunde bara de comentarii";
 "REELS_LAYOUT_HIDE_VISUAL_SEARCH_BUTTON_HELP" = "Elimină butonul de căutare vizuală din reels.";
