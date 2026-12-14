@@ -279,6 +279,7 @@ static NSDictionary<NSString *, SPKAssetDescriptor *> *SPKAssetOverrides(void) {
             @"save" : @{@"candidates" : @[ @"ig_icon_save_prism_outline_24", @"ig_icon_save_pano_outline_24", @"ig_icon_save_outline_24" ]},
             @"save_filled" : @{@"candidates" : @[ @"ig_icon_save_prism_filled_24", @"ig_icon_save_pano_filled_24", @"ig_icon_save_filled_24" ]},
             @"search" : @{@"candidates" : @[ @"ig_icon_search_pano_outline_24", @"ig_icon_search_outline_24" ]},
+            @"search_gen_ai" : @{@"candidates" : @[ @"ig_icon_search_gen_ai_pano_outline_24", @"ig_icon_search_gen_ai_outline_24" ]},
             @"settings" : @{@"candidates" : @[ @"ig_icon_settings_pano_outline_24", @"ig_icon_settings_outline_24" ]},
             @"hamburger": @{@"candidates": @[ @"ig_icon_menu_outline_24" ]},
             @"settings_reels" : @{@"candidates" : @[ @"ig_icon_settings_outline_44" ]},
@@ -537,6 +538,20 @@ static NSCache<NSString *, id> *SPKAssetIconNameCache(void) {
     return cache;
 }
 
+// Per thread: image loads happen on whichever thread builds the UI.
+static __thread NSInteger sSPKAssetOwnIconDepth;
+
+BOOL SPKAssetIsLoadingOwnIcon(void) {
+    return sSPKAssetOwnIconDepth > 0;
+}
+
+static UIImage *SPKAssetLoadOwnImage(NSString *name, NSBundle *bundle) {
+    sSPKAssetOwnIconDepth++;
+    UIImage *image = [UIImage imageNamed:name inBundle:bundle compatibleWithTraitCollection:nil];
+    sSPKAssetOwnIconDepth--;
+    return image;
+}
+
 static NSString *SPKAssetResolvedIconCandidateName(NSString *name, CGFloat pointSize, SPKAssetCatalogSource source) {
     NSString *normalizedName = SPKAssetEffectiveInternalName(SPKAssetNormalizeInternalName(name));
     if (normalizedName.length == 0) {
@@ -561,7 +576,7 @@ static NSString *SPKAssetResolvedIconCandidateName(NSString *name, CGFloat point
         }
 
         for (NSString *candidate in candidates) {
-            UIImage *image = [UIImage imageNamed:candidate inBundle:bundle compatibleWithTraitCollection:nil];
+            UIImage *image = SPKAssetLoadOwnImage(candidate, bundle);
             if (image) {
                 [SPKAssetIconNameCache() setObject:candidate forKey:cacheKey];
                 return candidate;
@@ -614,7 +629,7 @@ static UIImage *SPKAssetLookupInstagramIcon(NSString *name, CGFloat pointSize, S
         }
 
         for (NSString *candidate in candidates) {
-            UIImage *image = [UIImage imageNamed:candidate inBundle:bundle compatibleWithTraitCollection:nil];
+            UIImage *image = SPKAssetLoadOwnImage(candidate, bundle);
             if (!image) {
                 continue;
             }

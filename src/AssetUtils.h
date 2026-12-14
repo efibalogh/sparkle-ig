@@ -8,6 +8,11 @@ FOUNDATION_EXPORT const CGFloat kSPKMenuIconPointSize;
 // Native point size of Instagram's menu glyphs, for rows Sparkle adds to them.
 FOUNDATION_EXPORT const CGFloat kSPKInstagramMenuIconPointSize;
 
+/// YES while SPKAssetUtils is loading one of Instagram's icons for Sparkle's own UI, so
+/// hooks that swap Instagram's images by name (the Explore search icon remap) can leave
+/// Sparkle's lookups alone.
+FOUNDATION_EXPORT BOOL SPKAssetIsLoadingOwnIcon(void);
+
 typedef NS_ENUM(NSInteger, SPKAssetCatalogSource) {
     SPKAssetCatalogSourceAutomatic = 0,
     SPKAssetCatalogSourceFBSharedFramework = 1,
