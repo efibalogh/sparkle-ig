@@ -126,6 +126,20 @@ typedef struct {
 static SPKMCOverride sSPKMCOverrides[SPK_MC_MAX_OVERRIDES];
 static _Atomic size_t sSPKMCOverrideCount = 0;
 
+// Logs each override the first time it is read and whenever its preference flips,
+// so a device log shows which gates Instagram actually reads, without a line per read.
+static _Atomic int8_t sSPKMCLoggedState[SPK_MC_MAX_OVERRIDES];
+static void SPKMCLogReadState(size_t index, const SPKMCOverride *entry, BOOL active) {
+    int8_t state = active ? 2 : 1;
+    if (atomic_exchange_explicit(&sSPKMCLoggedState[index], state, memory_order_relaxed) == state)
+        return;
+    SPKLog(@"MobileConfig", @"Read 0x%016llx: %@ (%@)", entry->param,
+           active ? (entry->isDouble ? [NSString stringWithFormat:@"overridden to %g", entry->doubleValue]
+                                     : (entry->boolValue ? @"overridden to true" : @"overridden to false"))
+                  : @"preference off, Instagram's value",
+           entry->prefKey);
+}
+
 static const SPKMCOverride *SPKMCActiveOverride(unsigned long long param, BOOL isDouble) {
     size_t count = atomic_load_explicit(&sSPKMCOverrideCount, memory_order_acquire);
     for (size_t i = 0; i < count; i++) {
@@ -134,8 +148,10 @@ static const SPKMCOverride *SPKMCActiveOverride(unsigned long long param, BOOL i
         // overridden parameters, never on the hot path of every other read.
         if (entry->param != param || entry->isDouble != isDouble)
             continue;
-        if (entry->mode ? [[SPKUtils getStringPref:entry->prefKey] isEqualToString:entry->mode]
-                        : [SPKUtils getBoolPref:entry->prefKey])
+        BOOL active = entry->mode ? [[SPKUtils getStringPref:entry->prefKey] isEqualToString:entry->mode]
+                                  : [SPKUtils getBoolPref:entry->prefKey];
+        SPKMCLogReadState(i, entry, active);
+        if (active)
             return entry;
     }
     return NULL;
