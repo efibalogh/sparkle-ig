@@ -1924,6 +1924,8 @@
 "MESSAGES_NOTES_HIDE_NOTES_TRAY_HELP" = "سینی نوت‌ها را از بالای صندوق ورودی حذف می‌کند.";
 "MESSAGES_NOTES_HIDE_NOTES_TRAY_TITLE" = "پنهان کردن سینی نوت‌ها";
 "MESSAGES_NOTES_LOCATION_HEADER" = "نوت‌ها و مکان";
+"MESSAGES_NOTES_PAUSE_OTHER_AUDIO_HELP" = "وقتی یادداشتی با آهنگ شروع به پخش می‌شود، موسیقی یا پادکست برنامه‌های دیگر متوقف می‌شود تا صداها روی هم پخش نشوند.";
+"MESSAGES_NOTES_PAUSE_OTHER_AUDIO_TITLE" = "توقف صدای دیگر برای یادداشت‌های موسیقی";
 "MESSAGES_REEL_SEND_TO_THREAD_CONFIRM_GROUP_FORMAT" = "آیا مطمئن هستید که می‌خواهید این ریل را به «%@» ارسال کنید؟";
 "MESSAGES_REEL_SEND_TO_THREAD_CONFIRM_MESSAGE" = "آیا مطمئن هستید که می‌خواهید این ریل را به گفتگو ارسال کنید؟";
 "MESSAGES_REEL_SEND_TO_THREAD_CONFIRM_TITLE" = "ارسال ریل";

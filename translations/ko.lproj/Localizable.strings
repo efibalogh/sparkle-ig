@@ -1924,6 +1924,8 @@
 "MESSAGES_NOTES_HIDE_NOTES_TRAY_HELP" = "받은 메시지함 상단에서 노트 트레이를 제거합니다.";
 "MESSAGES_NOTES_HIDE_NOTES_TRAY_TITLE" = "노트 트레이 숨기기";
 "MESSAGES_NOTES_LOCATION_HEADER" = "노트 및 위치";
+"MESSAGES_NOTES_PAUSE_OTHER_AUDIO_HELP" = "노래가 포함된 노트가 재생되면 다른 앱의 음악이나 팟캐스트를 일시정지하여 소리가 겹치지 않게 합니다.";
+"MESSAGES_NOTES_PAUSE_OTHER_AUDIO_TITLE" = "음악 노트 재생 시 다른 오디오 일시정지";
 "MESSAGES_REEL_SEND_TO_THREAD_CONFIRM_GROUP_FORMAT" = "이 릴스를 “%@”에 보내시겠습니까?";
 "MESSAGES_REEL_SEND_TO_THREAD_CONFIRM_MESSAGE" = "이 릴스를 채팅에 보내시겠습니까?";
 "MESSAGES_REEL_SEND_TO_THREAD_CONFIRM_TITLE" = "릴스 보내기";

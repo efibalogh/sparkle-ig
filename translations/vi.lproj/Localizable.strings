@@ -1924,6 +1924,8 @@
 "MESSAGES_NOTES_HIDE_NOTES_TRAY_HELP" = "Ẩn khay Ghi chú khỏi phần trên cùng của hộp thư đến.";
 "MESSAGES_NOTES_HIDE_NOTES_TRAY_TITLE" = "Ẩn khay ghi chú";
 "MESSAGES_NOTES_LOCATION_HEADER" = "Ghi chú & vị trí";
+"MESSAGES_NOTES_PAUSE_OTHER_AUDIO_HELP" = "Khi ghi chú có bài hát bắt đầu phát, nhạc hoặc podcast từ ứng dụng khác sẽ tạm dừng để không phát chồng lên nhau.";
+"MESSAGES_NOTES_PAUSE_OTHER_AUDIO_TITLE" = "Tạm dừng âm thanh khác cho ghi chú nhạc";
 "MESSAGES_REEL_SEND_TO_THREAD_CONFIRM_GROUP_FORMAT" = "Bạn có chắc chắn muốn gửi reel này đến “%@” không?";
 "MESSAGES_REEL_SEND_TO_THREAD_CONFIRM_MESSAGE" = "Bạn có chắc chắn muốn gửi reel này đến đoạn chat không?";
 "MESSAGES_REEL_SEND_TO_THREAD_CONFIRM_TITLE" = "Gửi reel";

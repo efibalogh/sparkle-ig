@@ -1924,6 +1924,8 @@
 "MESSAGES_NOTES_HIDE_NOTES_TRAY_HELP" = "Entfernt d'Notiz-Läiste vo obe im Postfach.";
 "MESSAGES_NOTES_HIDE_NOTES_TRAY_TITLE" = "Notiz-Läiste verstecke";
 "MESSAGES_NOTES_LOCATION_HEADER" = "Notize & Standort";
+"MESSAGES_NOTES_PAUSE_OTHER_AUDIO_HELP" = "Wenn e Notiz mit emne Song afangt spiele, werdet Musik oder Podcasts vo andere Apps pausiert, damit sich beides nöd überlagert.";
+"MESSAGES_NOTES_PAUSE_OTHER_AUDIO_TITLE" = "Anderi Audio bi Musik-Notize pausiere";
 "MESSAGES_REEL_SEND_TO_THREAD_CONFIRM_GROUP_FORMAT" = "Bisch sicher, dass du das Reel an «%@» wottsch schicke?";
 "MESSAGES_REEL_SEND_TO_THREAD_CONFIRM_MESSAGE" = "Bisch sicher, dass du das Reel an dä Chat wottsch schicke?";
 "MESSAGES_REEL_SEND_TO_THREAD_CONFIRM_TITLE" = "Reel schicke";

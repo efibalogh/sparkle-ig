@@ -1924,6 +1924,8 @@
 "MESSAGES_NOTES_HIDE_NOTES_TRAY_HELP" = "Retire la barre de notes en haut de la boîte de réception.";
 "MESSAGES_NOTES_HIDE_NOTES_TRAY_TITLE" = "Masquer le plateau de notes";
 "MESSAGES_NOTES_LOCATION_HEADER" = "Notes et position";
+"MESSAGES_NOTES_PAUSE_OTHER_AUDIO_HELP" = "Quand une note avec une chanson commence, la musique ou les podcasts d'autres apps sont mis en pause pour éviter que les deux se superposent.";
+"MESSAGES_NOTES_PAUSE_OTHER_AUDIO_TITLE" = "Mettre en pause l'audio pour les notes musicales";
 "MESSAGES_REEL_SEND_TO_THREAD_CONFIRM_GROUP_FORMAT" = "Êtes-vous sûr de vouloir envoyer ce reel à « %@ » ?";
 "MESSAGES_REEL_SEND_TO_THREAD_CONFIRM_MESSAGE" = "Êtes-vous sûr de vouloir envoyer ce reel à la discussion ?";
 "MESSAGES_REEL_SEND_TO_THREAD_CONFIRM_TITLE" = "Envoyer le reel";

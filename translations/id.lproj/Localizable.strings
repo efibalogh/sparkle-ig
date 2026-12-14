@@ -1924,6 +1924,8 @@
 "MESSAGES_NOTES_HIDE_NOTES_TRAY_HELP" = "Menghapus tray catatan dari bagian atas kotak masuk.";
 "MESSAGES_NOTES_HIDE_NOTES_TRAY_TITLE" = "Sembunyikan Tray Catatan";
 "MESSAGES_NOTES_LOCATION_HEADER" = "Catatan & Lokasi";
+"MESSAGES_NOTES_PAUSE_OTHER_AUDIO_HELP" = "Saat catatan dengan lagu mulai diputar, musik atau podcast dari aplikasi lain dijeda agar keduanya tidak terputar bersamaan.";
+"MESSAGES_NOTES_PAUSE_OTHER_AUDIO_TITLE" = "Jeda Audio Lain untuk Catatan Musik";
 "MESSAGES_REEL_SEND_TO_THREAD_CONFIRM_GROUP_FORMAT" = "Apakah Anda yakin ingin mengirim reel ini ke “%@”?";
 "MESSAGES_REEL_SEND_TO_THREAD_CONFIRM_MESSAGE" = "Apakah Anda yakin ingin mengirim reel ini ke obrolan?";
 "MESSAGES_REEL_SEND_TO_THREAD_CONFIRM_TITLE" = "Kirim Reel";

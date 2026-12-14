@@ -1924,6 +1924,8 @@
 "MESSAGES_NOTES_HIDE_NOTES_TRAY_HELP" = "Rimuove la barra delle note in cima alla posta in arrivo.";
 "MESSAGES_NOTES_HIDE_NOTES_TRAY_TITLE" = "Nascondi Vassoio Note";
 "MESSAGES_NOTES_LOCATION_HEADER" = "Note e posizione";
+"MESSAGES_NOTES_PAUSE_OTHER_AUDIO_HELP" = "Quando inizia la riproduzione di una nota con un brano, la musica o i podcast di altre app vengono messi in pausa per non sovrapporsi.";
+"MESSAGES_NOTES_PAUSE_OTHER_AUDIO_TITLE" = "Metti in pausa altro audio per le note musicali";
 "MESSAGES_REEL_SEND_TO_THREAD_CONFIRM_GROUP_FORMAT" = "Sei sicuro di voler inviare questo reel a «%@»?";
 "MESSAGES_REEL_SEND_TO_THREAD_CONFIRM_MESSAGE" = "Sei sicuro di voler inviare questo reel alla chat?";
 "MESSAGES_REEL_SEND_TO_THREAD_CONFIRM_TITLE" = "Invia reel";

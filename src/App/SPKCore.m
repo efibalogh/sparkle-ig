@@ -305,6 +305,7 @@ static NSDictionary *SPKFeatureDefaults(void) {
         @"msgs_download_audio_messages" : @(NO),
         @"msgs_download_notes_audio" : @(NO),
         @"msgs_copy_note_text" : @(YES),
+        @"msgs_notes_pause_other_audio" : @(YES),
         @"msgs_fake_location" : @(NO),
         @"msgs_fake_location_map_button" : @(NO),
         @"msgs_upload_audio_messages" : @(NO),

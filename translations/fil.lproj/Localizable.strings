@@ -1924,6 +1924,8 @@
 "MESSAGES_NOTES_HIDE_NOTES_TRAY_HELP" = "Inaalis ang notes tray mula sa itaas ng inbox.";
 "MESSAGES_NOTES_HIDE_NOTES_TRAY_TITLE" = "Itago ang Notes Tray";
 "MESSAGES_NOTES_LOCATION_HEADER" = "Mga Tala at Lokasyon";
+"MESSAGES_NOTES_PAUSE_OTHER_AUDIO_HELP" = "Kapag nagsimulang tumugtog ang note na may kanta, ipo-pause ang musika o podcast mula sa ibang app para hindi sila magsabay.";
+"MESSAGES_NOTES_PAUSE_OTHER_AUDIO_TITLE" = "I-pause ang Ibang Audio para sa Music Notes";
 "MESSAGES_REEL_SEND_TO_THREAD_CONFIRM_GROUP_FORMAT" = "Sigurado ka bang gusto mong ipadala ang reel na ito sa “%@”?";
 "MESSAGES_REEL_SEND_TO_THREAD_CONFIRM_MESSAGE" = "Sigurado ka bang gusto mong ipadala ang reel na ito sa chat?";
 "MESSAGES_REEL_SEND_TO_THREAD_CONFIRM_TITLE" = "Ipadala ang Reel";

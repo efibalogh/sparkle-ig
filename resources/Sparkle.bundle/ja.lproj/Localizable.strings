@@ -1924,6 +1924,8 @@
 "MESSAGES_NOTES_HIDE_NOTES_TRAY_HELP" = "受信箱上部のノートトレイを取り除きます。";
 "MESSAGES_NOTES_HIDE_NOTES_TRAY_TITLE" = "ノートトレイを非表示";
 "MESSAGES_NOTES_LOCATION_HEADER" = "ノートと位置情報";
+"MESSAGES_NOTES_PAUSE_OTHER_AUDIO_HELP" = "曲付きのノートが再生されると、他のアプリの音楽やポッドキャストを一時停止し、音が重ならないようにします。";
+"MESSAGES_NOTES_PAUSE_OTHER_AUDIO_TITLE" = "音楽ノート再生中は他の音声を一時停止";
 "MESSAGES_REEL_SEND_TO_THREAD_CONFIRM_GROUP_FORMAT" = "このリールを「%@」に送信してもよろしいですか?";
 "MESSAGES_REEL_SEND_TO_THREAD_CONFIRM_MESSAGE" = "このリールをチャットに送信してもよろしいですか?";
 "MESSAGES_REEL_SEND_TO_THREAD_CONFIRM_TITLE" = "リールを送信";

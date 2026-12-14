@@ -425,6 +425,10 @@ static NSArray *SPKMessagesSettingsSections(void) {
         return [SPKUtils getBoolPref:@"msgs_manual_seen"];
     };
 
+    SPKSetting *notesPauseOtherAudio = [SPKSetting switchCellWithTitle:SPKL(@"MESSAGES_NOTES_PAUSE_OTHER_AUDIO_TITLE") icon:SPKSettingsIcon(@"pause") defaultsKey:@"msgs_notes_pause_other_audio"];
+    notesPauseOtherAudio.helpText = SPKL(@"MESSAGES_NOTES_PAUSE_OTHER_AUDIO_HELP");
+    SPKSettingMarkedNew(notesPauseOtherAudio, @"v1.8.0");
+
     // Only changes how manual seen behaves, so it locks with the other triggers.
     SPKSetting *keepSeenLocally = [SPKSetting switchCellWithTitle:SPKL(@"MESSAGES_MESSAGING_KEEP_SEEN_LOCALLY_TITLE") icon:SPKSettingsIcon(@"eye_off") defaultsKey:@"msgs_manual_seen_keep_local"];
     keepSeenLocally.helpText = SPKL(@"MESSAGES_MESSAGING_KEEP_SEEN_LOCALLY_HELP");
@@ -639,7 +643,8 @@ static NSArray *SPKMessagesSettingsSections(void) {
             SPKSettingWithHelp([SPKSetting switchCellWithTitle:SPKL(@"MESSAGES_NOTES_COPY_NOTE_TEXT_TITLE")
                                            icon:SPKSettingsIcon(@"copy")
                                     defaultsKey:@"msgs_copy_note_text"],
-                               SPKL(@"MESSAGES_NOTES_COPY_NOTE_TEXT_HELP"))
+                               SPKL(@"MESSAGES_NOTES_COPY_NOTE_TEXT_HELP")),
+            notesPauseOtherAudio
         ],
                         nil),
         // Continues the section above, so the info button there explains these too.

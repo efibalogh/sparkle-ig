@@ -1924,6 +1924,8 @@
 "MESSAGES_NOTES_HIDE_NOTES_TRAY_HELP" = "Gelen kutusunun üstündeki not çubuğunu kaldırır.";
 "MESSAGES_NOTES_HIDE_NOTES_TRAY_TITLE" = "Notlar Tepsisini Gizle";
 "MESSAGES_NOTES_LOCATION_HEADER" = "Notlar ve Konum";
+"MESSAGES_NOTES_PAUSE_OTHER_AUDIO_HELP" = "Şarkı içeren bir not çalmaya başladığında diğer uygulamalardaki müzik veya podcast'ler duraklatılır, böylece sesler üst üste binmez.";
+"MESSAGES_NOTES_PAUSE_OTHER_AUDIO_TITLE" = "Müzikli notlarda diğer sesleri duraklat";
 "MESSAGES_REEL_SEND_TO_THREAD_CONFIRM_GROUP_FORMAT" = "Bu reelsi “%@” grubuna göndermek istediğinden emin misin?";
 "MESSAGES_REEL_SEND_TO_THREAD_CONFIRM_MESSAGE" = "Bu reelsi sohbete göndermek istediğinden emin misin?";
 "MESSAGES_REEL_SEND_TO_THREAD_CONFIRM_TITLE" = "Reelsi Gönder";

@@ -1924,6 +1924,8 @@
 "MESSAGES_NOTES_HIDE_NOTES_TRAY_HELP" = "Entfernt die Notizenleiste am oberen Rand des Postfachs.";
 "MESSAGES_NOTES_HIDE_NOTES_TRAY_TITLE" = "Notizen-Ablage ausblenden";
 "MESSAGES_NOTES_LOCATION_HEADER" = "Notizen & Standort";
+"MESSAGES_NOTES_PAUSE_OTHER_AUDIO_HELP" = "Wenn eine Note mit einem Song abgespielt wird, werden Musik oder Podcasts aus anderen Apps pausiert, damit sich beides nicht überlagert.";
+"MESSAGES_NOTES_PAUSE_OTHER_AUDIO_TITLE" = "Andere Audiowiedergabe bei Musik-Notes pausieren";
 "MESSAGES_REEL_SEND_TO_THREAD_CONFIRM_GROUP_FORMAT" = "Möchtest du dieses Reel wirklich an „%@“ senden?";
 "MESSAGES_REEL_SEND_TO_THREAD_CONFIRM_MESSAGE" = "Möchtest du dieses Reel wirklich an den Chat senden?";
 "MESSAGES_REEL_SEND_TO_THREAD_CONFIRM_TITLE" = "Reel senden";

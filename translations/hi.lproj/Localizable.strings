@@ -1924,6 +1924,8 @@
 "MESSAGES_NOTES_HIDE_NOTES_TRAY_HELP" = "इनबॉक्स के ऊपर से नोट्स ट्रे हटाता है।";
 "MESSAGES_NOTES_HIDE_NOTES_TRAY_TITLE" = "नोट्स ट्रे छिपाएं";
 "MESSAGES_NOTES_LOCATION_HEADER" = "नोट्स और स्थान";
+"MESSAGES_NOTES_PAUSE_OTHER_AUDIO_HELP" = "जब गाने वाला नोट चलना शुरू होता है, तो अन्य ऐप्स का संगीत या पॉडकास्ट रुक जाता है ताकि दोनों एक साथ न चलें।";
+"MESSAGES_NOTES_PAUSE_OTHER_AUDIO_TITLE" = "म्यूज़िक नोट्स के लिए अन्य ऑडियो रोकें";
 "MESSAGES_REEL_SEND_TO_THREAD_CONFIRM_GROUP_FORMAT" = "क्या आप निश्चित रूप से यह रील “%@” को भेजना चाहते हैं?";
 "MESSAGES_REEL_SEND_TO_THREAD_CONFIRM_MESSAGE" = "क्या आप निश्चित रूप से यह रील चैट में भेजना चाहते हैं?";
 "MESSAGES_REEL_SEND_TO_THREAD_CONFIRM_TITLE" = "रील भेजें";

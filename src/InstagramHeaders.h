@@ -1507,3 +1507,19 @@ typedef struct {
 @interface FBGraphQLInput : NSObject
 - (id)toDictionary;
 @end
+
+// Instagram's audio session owner (FBSharedFramework). Surfaces claim audio by
+// registering an IGAudioSessionClient; the manager merges every active client's
+// options, so an exclusive client drops the mix-with-others option and iOS
+// interrupts other apps. 458 adds activate/deactivate on the client itself.
+@interface IGAudioSessionClient : NSObject
++ (id)newExclusiveClient;
+- (void)activateClientWithCompletion:(id)completion;
+- (void)deactivateClientWithCompletion:(id)completion;
+@end
+
+@interface IGAudioSessionManager : NSObject
++ (id)sharedInstance;
+- (void)_registerAndActivateAudioClient:(id)client completion:(id)completion;
+- (void)unregisterClient:(id)client;
+@end

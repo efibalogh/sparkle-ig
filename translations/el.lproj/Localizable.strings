@@ -1924,6 +1924,8 @@
 "MESSAGES_NOTES_HIDE_NOTES_TRAY_HELP" = "Αφαιρεί τη γραμμή σημειώσεων από την κορυφή των εισερχομένων.";
 "MESSAGES_NOTES_HIDE_NOTES_TRAY_TITLE" = "Απόκρυψη Ταινίας Σημειώσεων";
 "MESSAGES_NOTES_LOCATION_HEADER" = "Σημειώσεις & τοποθεσία";
+"MESSAGES_NOTES_PAUSE_OTHER_AUDIO_HELP" = "Όταν ξεκινά η αναπαραγωγή μιας σημείωσης με τραγούδι, η μουσική ή τα podcast από άλλες εφαρμογές τίθενται σε παύση ώστε να μην παίζουν ταυτόχρονα.";
+"MESSAGES_NOTES_PAUSE_OTHER_AUDIO_TITLE" = "Παύση άλλου ήχου για μουσικές σημειώσεις";
 "MESSAGES_REEL_SEND_TO_THREAD_CONFIRM_GROUP_FORMAT" = "Είστε σίγουρος ότι θέλετε να στείλετε αυτό το reel στο «%@»;";
 "MESSAGES_REEL_SEND_TO_THREAD_CONFIRM_MESSAGE" = "Είστε σίγουρος ότι θέλετε να στείλετε αυτό το reel στη συνομιλία;";
 "MESSAGES_REEL_SEND_TO_THREAD_CONFIRM_TITLE" = "Αποστολή Reel";

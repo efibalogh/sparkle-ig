@@ -1924,6 +1924,8 @@
 "MESSAGES_NOTES_HIDE_NOTES_TRAY_HELP" = "يزيل شريط الملاحظات من أعلى صندوق الوارد.";
 "MESSAGES_NOTES_HIDE_NOTES_TRAY_TITLE" = "إخفاء مقصورة الملاحظات";
 "MESSAGES_NOTES_LOCATION_HEADER" = "الملاحظات والموقع";
+"MESSAGES_NOTES_PAUSE_OTHER_AUDIO_HELP" = "عند بدء تشغيل ملاحظة تحتوي على أغنية، يتم إيقاف الموسيقى أو البودكاست من التطبيقات الأخرى مؤقتًا حتى لا يتداخل الصوتان.";
+"MESSAGES_NOTES_PAUSE_OTHER_AUDIO_TITLE" = "إيقاف الصوت الآخر مؤقتًا للملاحظات الموسيقية";
 "MESSAGES_REEL_SEND_TO_THREAD_CONFIRM_GROUP_FORMAT" = "هل أنت متأكد من أنك تريد إرسال هذا الريل إلى «%@»؟";
 "MESSAGES_REEL_SEND_TO_THREAD_CONFIRM_MESSAGE" = "هل أنت متأكد من أنك تريد إرسال هذا الريل إلى الدردشة؟";
 "MESSAGES_REEL_SEND_TO_THREAD_CONFIRM_TITLE" = "إرسال الريل";

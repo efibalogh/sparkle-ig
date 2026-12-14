@@ -344,6 +344,7 @@ Its own page, reached from a single row on the Messages topic that shows how man
 - **Download Notes Audio**: Long-press a note in the tray to add a "Save audio" row to its menu (Save Audio to Files, Share Audio, Save Audio to Gallery, Play Audio, or Copy Audio Download URL). Only appears on notes that carry audio. **(restart)**
 - **Copy Note Text**: Long-press a note to add a "Copy text" row to its menu. Only appears on text notes. **(restart)**
 - _Note actions are not supported on IG 410.1.0 (yet)._
+- **Pause Other Audio for Music Notes**: When a note with a song starts playing, music or podcasts from other apps pause so the two don't play over each other. The other audio stays paused while you swipe between notes and comes back once you leave them. On by default.
 - **Hide Friends Map**: Removes the Friends Map entry from the inbox, both from the notes tray and from the row of tiles some accounts get instead.
 - **Fake Location**: Opens the page below.
 

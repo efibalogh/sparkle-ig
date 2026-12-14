@@ -1924,6 +1924,8 @@
 "MESSAGES_NOTES_HIDE_NOTES_TRAY_HELP" = "ลบแถบบันทึกออกจากด้านบนของกล่องข้อความ";
 "MESSAGES_NOTES_HIDE_NOTES_TRAY_TITLE" = "ซ่อนแถบบันทึก";
 "MESSAGES_NOTES_LOCATION_HEADER" = "บันทึกและตำแหน่ง";
+"MESSAGES_NOTES_PAUSE_OTHER_AUDIO_HELP" = "เมื่อโน้ตที่มีเพลงเริ่มเล่น เพลงหรือพอดแคสต์จากแอปอื่นจะหยุดชั่วคราวเพื่อไม่ให้เสียงซ้อนกัน";
+"MESSAGES_NOTES_PAUSE_OTHER_AUDIO_TITLE" = "หยุดเสียงอื่นชั่วคราวสำหรับโน้ตเพลง";
 "MESSAGES_REEL_SEND_TO_THREAD_CONFIRM_GROUP_FORMAT" = "คุณแน่ใจหรือไม่ว่าต้องการส่งรีลนี้ไปยัง “%@”?";
 "MESSAGES_REEL_SEND_TO_THREAD_CONFIRM_MESSAGE" = "คุณแน่ใจหรือไม่ว่าต้องการส่งรีลนี้ไปยังแชท?";
 "MESSAGES_REEL_SEND_TO_THREAD_CONFIRM_TITLE" = "ส่งรีล";

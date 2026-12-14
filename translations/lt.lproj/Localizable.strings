@@ -1924,6 +1924,8 @@
 "MESSAGES_NOTES_HIDE_NOTES_TRAY_HELP" = "Pašalina užrašų juostą iš gautųjų viršaus.";
 "MESSAGES_NOTES_HIDE_NOTES_TRAY_TITLE" = "Slėpti užrašų juostą";
 "MESSAGES_NOTES_LOCATION_HEADER" = "Užrašai ir vieta";
+"MESSAGES_NOTES_PAUSE_OTHER_AUDIO_HELP" = "Kai pradedamas leisti užrašas su daina, kitų programų muzika ar tinklalaidės pristabdomos, kad garsai nesutaptų.";
+"MESSAGES_NOTES_PAUSE_OTHER_AUDIO_TITLE" = "Pristabdyti kitą garsą muzikos užrašams";
 "MESSAGES_REEL_SEND_TO_THREAD_CONFIRM_GROUP_FORMAT" = "Ar tikrai norite išsiųsti šį „Reel“ į „%@“?";
 "MESSAGES_REEL_SEND_TO_THREAD_CONFIRM_MESSAGE" = "Ar tikrai norite išsiųsti šį „Reel“ į pokalbį?";
 "MESSAGES_REEL_SEND_TO_THREAD_CONFIRM_TITLE" = "Siųsti „Reel“";
