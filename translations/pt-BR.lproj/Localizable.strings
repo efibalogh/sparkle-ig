@@ -1174,6 +1174,8 @@
 "INTERFACE_EXPLORE_SEARCH_HIDE_EXPLORE_POSTS_GRID_TITLE" = "Ocultar Grid de Posts de Exploração";
 "INTERFACE_EXPLORE_SEARCH_HIDE_RECENT_SEARCHES_HELP" = "Oculta as buscas recentes existentes e para de salvar novas. Requer reiniciar.";
 "INTERFACE_EXPLORE_SEARCH_HIDE_RECENT_SEARCHES_TITLE" = "Ocultar Pesquisas Recentes";
+"INTERFACE_EXPLORE_SEARCH_HIDE_SUGGESTIONS_HELP" = "A busca mostra apenas contas e hashtags enquanto você digita, sem pesquisas sugeridas como lugares ou temas.";
+"INTERFACE_EXPLORE_SEARCH_HIDE_SUGGESTIONS_TITLE" = "Ocultar sugestões";
 "INTERFACE_EXPLORE_SEARCH_HIDE_TRENDING_SEARCHES_HELP" = "Oculta as buscas em alta no campo de busca. Requer reiniciar.";
 "INTERFACE_EXPLORE_SEARCH_HIDE_TRENDING_SEARCHES_TITLE" = "Ocultar Pesquisas em Tendência";
 "INTERFACE_EXPLORE_SEARCH_OPEN_CLIPBOARD_LINK_TITLE" = "Abrir Link da Área de Transferência";

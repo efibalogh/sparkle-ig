@@ -1174,6 +1174,8 @@
 "INTERFACE_EXPLORE_SEARCH_HIDE_EXPLORE_POSTS_GRID_TITLE" = "Ocultar cuadrícula de publicaciones de Explorar";
 "INTERFACE_EXPLORE_SEARCH_HIDE_RECENT_SEARCHES_HELP" = "Oculta las búsquedas recientes existentes y deja de guardar nuevas. Requiere reiniciar.";
 "INTERFACE_EXPLORE_SEARCH_HIDE_RECENT_SEARCHES_TITLE" = "Ocultar búsquedas recientes";
+"INTERFACE_EXPLORE_SEARCH_HIDE_SUGGESTIONS_HELP" = "La búsqueda muestra solo cuentas y hashtags mientras escribes, sin búsquedas sugeridas como lugares o temas.";
+"INTERFACE_EXPLORE_SEARCH_HIDE_SUGGESTIONS_TITLE" = "Ocultar sugerencias";
 "INTERFACE_EXPLORE_SEARCH_HIDE_TRENDING_SEARCHES_HELP" = "Oculta las búsquedas en tendencia en el campo de búsqueda. Requiere reiniciar.";
 "INTERFACE_EXPLORE_SEARCH_HIDE_TRENDING_SEARCHES_TITLE" = "Ocultar búsquedas de tendencias";
 "INTERFACE_EXPLORE_SEARCH_OPEN_CLIPBOARD_LINK_TITLE" = "Abrir enlace del portapapeles";

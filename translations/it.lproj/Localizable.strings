@@ -1174,6 +1174,8 @@
 "INTERFACE_EXPLORE_SEARCH_HIDE_EXPLORE_POSTS_GRID_TITLE" = "Nascondi Griglia Post Esplora";
 "INTERFACE_EXPLORE_SEARCH_HIDE_RECENT_SEARCHES_HELP" = "Nasconde le ricerche recenti esistenti e smette di salvarne di nuove. Richiede un riavvio.";
 "INTERFACE_EXPLORE_SEARCH_HIDE_RECENT_SEARCHES_TITLE" = "Nascondi Ricerche Recenti";
+"INTERFACE_EXPLORE_SEARCH_HIDE_SUGGESTIONS_HELP" = "Durante la digitazione la ricerca mostra solo account e hashtag, senza ricerche suggerite come luoghi o argomenti.";
+"INTERFACE_EXPLORE_SEARCH_HIDE_SUGGESTIONS_TITLE" = "Nascondi suggerimenti";
 "INTERFACE_EXPLORE_SEARCH_HIDE_TRENDING_SEARCHES_HELP" = "Nasconde le ricerche di tendenza nel campo di ricerca. Richiede un riavvio.";
 "INTERFACE_EXPLORE_SEARCH_HIDE_TRENDING_SEARCHES_TITLE" = "Nascondi Ricerche Trending";
 "INTERFACE_EXPLORE_SEARCH_OPEN_CLIPBOARD_LINK_TITLE" = "Apri Link Appunti";

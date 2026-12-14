@@ -1174,6 +1174,8 @@
 "INTERFACE_EXPLORE_SEARCH_HIDE_EXPLORE_POSTS_GRID_TITLE" = "إخفاء شبكة منشورات الاستكشاف";
 "INTERFACE_EXPLORE_SEARCH_HIDE_RECENT_SEARCHES_HELP" = "يخفي عمليات البحث الأخيرة الموجودة ويوقف حفظ الجديدة. يتطلب إعادة تشغيل.";
 "INTERFACE_EXPLORE_SEARCH_HIDE_RECENT_SEARCHES_TITLE" = "إخفاء عمليات البحث الأخيرة";
+"INTERFACE_EXPLORE_SEARCH_HIDE_SUGGESTIONS_HELP" = "يعرض البحث الحسابات والوسوم فقط أثناء الكتابة، دون عمليات البحث المقترحة مثل الأماكن أو المواضيع.";
+"INTERFACE_EXPLORE_SEARCH_HIDE_SUGGESTIONS_TITLE" = "إخفاء الاقتراحات";
 "INTERFACE_EXPLORE_SEARCH_HIDE_TRENDING_SEARCHES_HELP" = "يخفي عمليات البحث الرائجة في حقل البحث. يتطلب إعادة تشغيل.";
 "INTERFACE_EXPLORE_SEARCH_HIDE_TRENDING_SEARCHES_TITLE" = "إخفاء عمليات البحث الرائجة";
 "INTERFACE_EXPLORE_SEARCH_OPEN_CLIPBOARD_LINK_TITLE" = "فتح رابط من الحافظة";

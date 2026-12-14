@@ -1174,6 +1174,8 @@
 "INTERFACE_EXPLORE_SEARCH_HIDE_EXPLORE_POSTS_GRID_TITLE" = "Keşfet Gönderileri Izgarasını Gizle";
 "INTERFACE_EXPLORE_SEARCH_HIDE_RECENT_SEARCHES_HELP" = "Mevcut son aramaları gizler ve yenilerini kaydetmeyi bırakır. Yeniden başlatma gerektirir.";
 "INTERFACE_EXPLORE_SEARCH_HIDE_RECENT_SEARCHES_TITLE" = "Son Aramaları Gizle";
+"INTERFACE_EXPLORE_SEARCH_HIDE_SUGGESTIONS_HELP" = "Arama, yazarken yalnızca hesapları ve hashtag'leri gösterir; yerler veya konular gibi önerilen aramalar gösterilmez.";
+"INTERFACE_EXPLORE_SEARCH_HIDE_SUGGESTIONS_TITLE" = "Önerileri Gizle";
 "INTERFACE_EXPLORE_SEARCH_HIDE_TRENDING_SEARCHES_HELP" = "Arama alanındaki popüler aramaları gizler. Yeniden başlatma gerektirir.";
 "INTERFACE_EXPLORE_SEARCH_HIDE_TRENDING_SEARCHES_TITLE" = "Trend Aramaları Gizle";
 "INTERFACE_EXPLORE_SEARCH_OPEN_CLIPBOARD_LINK_TITLE" = "Pano Bağlantısını Aç";

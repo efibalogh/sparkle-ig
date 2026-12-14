@@ -189,6 +189,10 @@ static NSString *SPKSystemTabBarBlackGlassFooter(void) {
                                                           icon:SPKSettingsIcon(@"user_circle")
                                                    defaultsKey:@"interface_restore_account_search"],
                                SPKL(@"INTERFACE_EXPLORE_SEARCH_RESTORE_ACCOUNT_SEARCH_HELP")), @"v1.7.0"),
+            SPKSettingMarkedNew(SPKSettingWithHelp([SPKSetting switchCellWithTitle:SPKL(@"INTERFACE_EXPLORE_SEARCH_HIDE_SUGGESTIONS_TITLE")
+                                                          icon:SPKSettingsIcon(@"search_gen_ai")
+                                                   defaultsKey:@"interface_hide_search_suggestions"],
+                               SPKL(@"INTERFACE_EXPLORE_SEARCH_HIDE_SUGGESTIONS_HELP")), @"v1.8.0"),
         ],
                         nil),
         SPKTopicSection(SPKL(@"INTERFACE_CAPTURE_HEADER"), @[

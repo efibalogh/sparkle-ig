@@ -40,6 +40,7 @@ FOUNDATION_EXPORT void SPKInstallShareLongPressCopyHooksIfNeeded(void);
 FOUNDATION_EXPORT void SPKInstallShareSheetPinsHooksIfNeeded(void);
 FOUNDATION_EXPORT void SPKInstallSearchPinsHooksIfNeeded(void);
 FOUNDATION_EXPORT void SPKInstallRestoreAccountSearchHooksIfNeeded(void);
+FOUNDATION_EXPORT void SPKInstallHideSearchSuggestionsHooksIfNeeded(void);
 FOUNDATION_EXPORT void SPKInstallHideMetaAIHooksIfEnabled(void);
 FOUNDATION_EXPORT void SPKInstallAccountSwitchHooksIfNeeded(void);
 FOUNDATION_EXPORT void SPKInstallAdBlockingEarlyHooksIfEnabled(void);
@@ -416,6 +417,7 @@ void SPKInstallGeneralUIHooksIfNeeded(void) {
     SPK_INSTALL(SPKInstallShareSheetPinsHooksIfNeeded);
     SPK_INSTALL(SPKInstallSearchPinsHooksIfNeeded);
     SPK_INSTALL(SPKInstallRestoreAccountSearchHooksIfNeeded);
+    SPK_INSTALL(SPKInstallHideSearchSuggestionsHooksIfNeeded);
     SPK_INSTALL(SPKInstallHideMetaAIHooksIfEnabled);
     // Installed regardless of the toggles: both are read at call time.
     SPK_INSTALL(SPKInstallHideMuseHooksIfNeeded);

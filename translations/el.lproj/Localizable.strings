@@ -1174,6 +1174,8 @@
 "INTERFACE_EXPLORE_SEARCH_HIDE_EXPLORE_POSTS_GRID_TITLE" = "Απόκρυψη Πλέγματος Αναρτήσεων Εξερεύνησης";
 "INTERFACE_EXPLORE_SEARCH_HIDE_RECENT_SEARCHES_HELP" = "Κρύβει τις υπάρχουσες πρόσφατες αναζητήσεις και σταματά να αποθηκεύει νέες. Απαιτεί επανεκκίνηση.";
 "INTERFACE_EXPLORE_SEARCH_HIDE_RECENT_SEARCHES_TITLE" = "Απόκρυψη Πρόσφατων Αναζητήσεων";
+"INTERFACE_EXPLORE_SEARCH_HIDE_SUGGESTIONS_HELP" = "Η αναζήτηση εμφανίζει μόνο λογαριασμούς και hashtag καθώς πληκτρολογείτε, χωρίς προτεινόμενες αναζητήσεις όπως τοποθεσίες ή θέματα.";
+"INTERFACE_EXPLORE_SEARCH_HIDE_SUGGESTIONS_TITLE" = "Απόκρυψη προτάσεων";
 "INTERFACE_EXPLORE_SEARCH_HIDE_TRENDING_SEARCHES_HELP" = "Κρύβει τις δημοφιλείς αναζητήσεις στο πεδίο αναζήτησης. Απαιτεί επανεκκίνηση.";
 "INTERFACE_EXPLORE_SEARCH_HIDE_TRENDING_SEARCHES_TITLE" = "Απόκρυψη Αναζητήσεων Τάσης";
 "INTERFACE_EXPLORE_SEARCH_OPEN_CLIPBOARD_LINK_TITLE" = "Άνοιγμα Συνδέσμου Clipboard";

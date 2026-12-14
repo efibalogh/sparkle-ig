@@ -1174,6 +1174,8 @@
 "INTERFACE_EXPLORE_SEARCH_HIDE_EXPLORE_POSTS_GRID_TITLE" = "Ukryj siatkę postów w Explore";
 "INTERFACE_EXPLORE_SEARCH_HIDE_RECENT_SEARCHES_HELP" = "Ukrywa istniejące ostatnie wyszukiwania i przestaje zapisywać nowe. Wymaga restartu.";
 "INTERFACE_EXPLORE_SEARCH_HIDE_RECENT_SEARCHES_TITLE" = "Ukryj ostatnie wyszukiwania";
+"INTERFACE_EXPLORE_SEARCH_HIDE_SUGGESTIONS_HELP" = "Podczas pisania wyszukiwanie pokazuje tylko konta i hashtagi, bez sugerowanych wyszukiwań, takich jak miejsca czy tematy.";
+"INTERFACE_EXPLORE_SEARCH_HIDE_SUGGESTIONS_TITLE" = "Ukryj sugestie";
 "INTERFACE_EXPLORE_SEARCH_HIDE_TRENDING_SEARCHES_HELP" = "Ukrywa popularne wyszukiwania w polu wyszukiwania. Wymaga restartu.";
 "INTERFACE_EXPLORE_SEARCH_HIDE_TRENDING_SEARCHES_TITLE" = "Ukryj popularne wyszukiwania";
 "INTERFACE_EXPLORE_SEARCH_OPEN_CLIPBOARD_LINK_TITLE" = "Otwórz link ze schowka";

@@ -1502,3 +1502,8 @@ typedef struct {
 - (id)initWithTools:(id)tools store:(id)store;
 - (id)initWithTools:(id)tools userSession:(id)session;
 @end
+
+// GraphQL input models (FBSharedFramework); toDictionary is what each input serializes into.
+@interface FBGraphQLInput : NSObject
+- (id)toDictionary;
+@end

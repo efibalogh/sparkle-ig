@@ -1174,6 +1174,8 @@
 "INTERFACE_EXPLORE_SEARCH_HIDE_EXPLORE_POSTS_GRID_TITLE" = "Masquer la grille de publications Explorer";
 "INTERFACE_EXPLORE_SEARCH_HIDE_RECENT_SEARCHES_HELP" = "Masque les recherches récentes existantes et cesse d'en enregistrer de nouvelles. Nécessite un redémarrage.";
 "INTERFACE_EXPLORE_SEARCH_HIDE_RECENT_SEARCHES_TITLE" = "Masquer les recherches récentes";
+"INTERFACE_EXPLORE_SEARCH_HIDE_SUGGESTIONS_HELP" = "Pendant la saisie, la recherche n’affiche que les comptes et les hashtags, sans recherches suggérées comme des lieux ou des sujets.";
+"INTERFACE_EXPLORE_SEARCH_HIDE_SUGGESTIONS_TITLE" = "Masquer les suggestions";
 "INTERFACE_EXPLORE_SEARCH_HIDE_TRENDING_SEARCHES_HELP" = "Masque les recherches tendance dans le champ de recherche. Nécessite un redémarrage.";
 "INTERFACE_EXPLORE_SEARCH_HIDE_TRENDING_SEARCHES_TITLE" = "Masquer les recherches tendance";
 "INTERFACE_EXPLORE_SEARCH_OPEN_CLIPBOARD_LINK_TITLE" = "Ouvrir le lien du presse-papiers";

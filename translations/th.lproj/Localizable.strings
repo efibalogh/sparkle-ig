@@ -1174,6 +1174,8 @@
 "INTERFACE_EXPLORE_SEARCH_HIDE_EXPLORE_POSTS_GRID_TITLE" = "ซ่อนตารางโพสต์ในสำรวจ";
 "INTERFACE_EXPLORE_SEARCH_HIDE_RECENT_SEARCHES_HELP" = "ซ่อนการค้นหาล่าสุดที่มีอยู่และหยุดบันทึกรายการใหม่ ต้องรีสตาร์ท";
 "INTERFACE_EXPLORE_SEARCH_HIDE_RECENT_SEARCHES_TITLE" = "ซ่อนการค้นหาล่าสุด";
+"INTERFACE_EXPLORE_SEARCH_HIDE_SUGGESTIONS_HELP" = "ขณะพิมพ์ การค้นหาจะแสดงเฉพาะบัญชีและแฮชแท็ก โดยไม่มีการค้นหาที่แนะนำ เช่น สถานที่หรือหัวข้อ";
+"INTERFACE_EXPLORE_SEARCH_HIDE_SUGGESTIONS_TITLE" = "ซ่อนคำแนะนำ";
 "INTERFACE_EXPLORE_SEARCH_HIDE_TRENDING_SEARCHES_HELP" = "ซ่อนคำค้นหายอดนิยมในช่องค้นหา ต้องรีสตาร์ท";
 "INTERFACE_EXPLORE_SEARCH_HIDE_TRENDING_SEARCHES_TITLE" = "ซ่อนคำค้นหายอดนิยม";
 "INTERFACE_EXPLORE_SEARCH_OPEN_CLIPBOARD_LINK_TITLE" = "เปิดลิงก์จากคลิปบอร์ด";

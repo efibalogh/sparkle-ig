@@ -1174,6 +1174,8 @@
 "INTERFACE_EXPLORE_SEARCH_HIDE_EXPLORE_POSTS_GRID_TITLE" = "Slėpti „Naršyti“ įrašų tinklelį";
 "INTERFACE_EXPLORE_SEARCH_HIDE_RECENT_SEARCHES_HELP" = "Slėpia esamas naujausias paieškas ir nebeįrašo naujų. Reikia paleisti iš naujo.";
 "INTERFACE_EXPLORE_SEARCH_HIDE_RECENT_SEARCHES_TITLE" = "Slėpti naujausias paieškas";
+"INTERFACE_EXPLORE_SEARCH_HIDE_SUGGESTIONS_HELP" = "Rašant paieška rodo tik paskyras ir grotažymes, be siūlomų paieškų, pavyzdžiui, vietų ar temų.";
+"INTERFACE_EXPLORE_SEARCH_HIDE_SUGGESTIONS_TITLE" = "Slėpti pasiūlymus";
 "INTERFACE_EXPLORE_SEARCH_HIDE_TRENDING_SEARCHES_HELP" = "Slepia populiarias paieškas paieškos lauke. Reikia paleisti iš naujo.";
 "INTERFACE_EXPLORE_SEARCH_HIDE_TRENDING_SEARCHES_TITLE" = "Slėpti populiarias paieškas";
 "INTERFACE_EXPLORE_SEARCH_OPEN_CLIPBOARD_LINK_TITLE" = "Atidaryti mainų srities nuorodą";

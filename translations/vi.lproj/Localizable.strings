@@ -1174,6 +1174,8 @@
 "INTERFACE_EXPLORE_SEARCH_HIDE_EXPLORE_POSTS_GRID_TITLE" = "Ẩn lưới bài viết trên Khám phá";
 "INTERFACE_EXPLORE_SEARCH_HIDE_RECENT_SEARCHES_HELP" = "Ẩn các tìm kiếm gần đây và ngừng lưu các tìm kiếm mới. Yêu cầu khởi động lại ứng dụng.";
 "INTERFACE_EXPLORE_SEARCH_HIDE_RECENT_SEARCHES_TITLE" = "Ẩn tìm kiếm gần đây";
+"INTERFACE_EXPLORE_SEARCH_HIDE_SUGGESTIONS_HELP" = "Khi bạn nhập, tìm kiếm chỉ hiển thị tài khoản và hashtag, không có các tìm kiếm gợi ý như địa điểm hay chủ đề.";
+"INTERFACE_EXPLORE_SEARCH_HIDE_SUGGESTIONS_TITLE" = "Ẩn gợi ý";
 "INTERFACE_EXPLORE_SEARCH_HIDE_TRENDING_SEARCHES_HELP" = "Ẩn tìm kiếm xu hướng trong khung tìm kiếm. Yêu cầu khởi chạy lại ứng dụng.";
 "INTERFACE_EXPLORE_SEARCH_HIDE_TRENDING_SEARCHES_TITLE" = "Ẩn tìm kiếm xu hướng";
 "INTERFACE_EXPLORE_SEARCH_OPEN_CLIPBOARD_LINK_TITLE" = "Mở liên kết trong bộ nhớ tạm";

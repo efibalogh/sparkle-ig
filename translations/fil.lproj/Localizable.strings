@@ -1174,6 +1174,8 @@
 "INTERFACE_EXPLORE_SEARCH_HIDE_EXPLORE_POSTS_GRID_TITLE" = "Itago ang Grid ng mga Post sa Explore";
 "INTERFACE_EXPLORE_SEARCH_HIDE_RECENT_SEARCHES_HELP" = "Itinatago ang mga umiiral na kamakailang paghahanap at itinitigil ang pag-save ng mga bago. Kailangan ng restart.";
 "INTERFACE_EXPLORE_SEARCH_HIDE_RECENT_SEARCHES_TITLE" = "Itago ang Kamakailang Paghahanap";
+"INTERFACE_EXPLORE_SEARCH_HIDE_SUGGESTIONS_HELP" = "Mga account at hashtag lang ang ipinapakita ng paghahanap habang nagta-type ka, nang walang mga iminumungkahing paghahanap gaya ng mga lugar o paksa.";
+"INTERFACE_EXPLORE_SEARCH_HIDE_SUGGESTIONS_TITLE" = "Itago ang mga Mungkahi";
 "INTERFACE_EXPLORE_SEARCH_HIDE_TRENDING_SEARCHES_HELP" = "Itinatago ang mga trending search sa search field. Kailangan ng restart.";
 "INTERFACE_EXPLORE_SEARCH_HIDE_TRENDING_SEARCHES_TITLE" = "Itago ang mga Trending Search";
 "INTERFACE_EXPLORE_SEARCH_OPEN_CLIPBOARD_LINK_TITLE" = "Buksan ang Link sa Clipboard";

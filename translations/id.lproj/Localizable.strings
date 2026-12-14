@@ -1174,6 +1174,8 @@
 "INTERFACE_EXPLORE_SEARCH_HIDE_EXPLORE_POSTS_GRID_TITLE" = "Sembunyikan Grid Postingan Explore";
 "INTERFACE_EXPLORE_SEARCH_HIDE_RECENT_SEARCHES_HELP" = "Menyembunyikan pencarian terbaru yang ada dan berhenti menyimpan yang baru. Memerlukan mulai ulang.";
 "INTERFACE_EXPLORE_SEARCH_HIDE_RECENT_SEARCHES_TITLE" = "Sembunyikan Pencarian Terbaru";
+"INTERFACE_EXPLORE_SEARCH_HIDE_SUGGESTIONS_HELP" = "Pencarian hanya menampilkan akun dan tagar saat Anda mengetik, tanpa saran pencarian seperti tempat atau topik.";
+"INTERFACE_EXPLORE_SEARCH_HIDE_SUGGESTIONS_TITLE" = "Sembunyikan Saran";
 "INTERFACE_EXPLORE_SEARCH_HIDE_TRENDING_SEARCHES_HELP" = "Menyembunyikan pencarian populer di kolom pencarian. Memerlukan mulai ulang.";
 "INTERFACE_EXPLORE_SEARCH_HIDE_TRENDING_SEARCHES_TITLE" = "Sembunyikan Pencarian Populer";
 "INTERFACE_EXPLORE_SEARCH_OPEN_CLIPBOARD_LINK_TITLE" = "Buka Tautan dari Clipboard";

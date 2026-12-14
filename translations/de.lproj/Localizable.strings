@@ -1174,6 +1174,8 @@
 "INTERFACE_EXPLORE_SEARCH_HIDE_EXPLORE_POSTS_GRID_TITLE" = "Erkunden-Beitrags-Gitter ausblenden";
 "INTERFACE_EXPLORE_SEARCH_HIDE_RECENT_SEARCHES_HELP" = "Blendet vorhandene letzte Suchanfragen aus und speichert keine neuen mehr. Erfordert einen Neustart.";
 "INTERFACE_EXPLORE_SEARCH_HIDE_RECENT_SEARCHES_TITLE" = "Letzte Suchen ausblenden";
+"INTERFACE_EXPLORE_SEARCH_HIDE_SUGGESTIONS_HELP" = "Die Suche zeigt beim Tippen nur Konten und Hashtags, ohne Suchvorschläge wie Orte oder Themen.";
+"INTERFACE_EXPLORE_SEARCH_HIDE_SUGGESTIONS_TITLE" = "Vorschläge ausblenden";
 "INTERFACE_EXPLORE_SEARCH_HIDE_TRENDING_SEARCHES_HELP" = "Blendet angesagte Suchanfragen im Suchfeld aus. Erfordert einen Neustart.";
 "INTERFACE_EXPLORE_SEARCH_HIDE_TRENDING_SEARCHES_TITLE" = "Trendingsuchen ausblenden";
 "INTERFACE_EXPLORE_SEARCH_OPEN_CLIPBOARD_LINK_TITLE" = "Link aus Zwischenablage öffnen";

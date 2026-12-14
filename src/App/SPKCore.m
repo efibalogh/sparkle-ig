@@ -112,6 +112,7 @@ static NSDictionary *SPKFeatureDefaults(void) {
         @"general_share_sheet_pinned" : @[],
         @"interface_search_pins" : @(NO),
         @"interface_restore_account_search" : @(NO),
+        @"interface_hide_search_suggestions" : @(NO),
         @"interface_search_pinned" : @[],
         @"interface_search_pins_list_types" : @[],
         @"interface_search_pins_collapsed" : @(NO),

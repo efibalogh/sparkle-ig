@@ -1174,6 +1174,8 @@
 "INTERFACE_EXPLORE_SEARCH_HIDE_EXPLORE_POSTS_GRID_TITLE" = "پنهان‌سازی شبکه پست‌های اکسپلور";
 "INTERFACE_EXPLORE_SEARCH_HIDE_RECENT_SEARCHES_HELP" = "جستجوهای اخیر موجود را پنهان می‌کند و ذخیره جستجوهای جدید را متوقف می‌کند. نیاز به راه‌اندازی مجدد دارد.";
 "INTERFACE_EXPLORE_SEARCH_HIDE_RECENT_SEARCHES_TITLE" = "پنهان‌سازی جستجوهای اخیر";
+"INTERFACE_EXPLORE_SEARCH_HIDE_SUGGESTIONS_HELP" = "جستجو هنگام تایپ فقط حساب‌ها و هشتگ‌ها را نشان می‌دهد، بدون جستجوهای پیشنهادی مانند مکان‌ها یا موضوعات.";
+"INTERFACE_EXPLORE_SEARCH_HIDE_SUGGESTIONS_TITLE" = "پنهان کردن پیشنهادها";
 "INTERFACE_EXPLORE_SEARCH_HIDE_TRENDING_SEARCHES_HELP" = "جستجوهای پرطرفدار را در فیلد جستجو پنهان می‌کند. نیاز به راه‌اندازی مجدد دارد.";
 "INTERFACE_EXPLORE_SEARCH_HIDE_TRENDING_SEARCHES_TITLE" = "پنهان‌سازی جستجوهای پرطرفدار";
 "INTERFACE_EXPLORE_SEARCH_OPEN_CLIPBOARD_LINK_TITLE" = "باز کردن لینک کلیپ‌بورد";

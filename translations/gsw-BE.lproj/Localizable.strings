@@ -1174,6 +1174,8 @@
 "INTERFACE_EXPLORE_SEARCH_HIDE_EXPLORE_POSTS_GRID_TITLE" = "Explore-Posts-Grid Verstecke";
 "INTERFACE_EXPLORE_SEARCH_HIDE_RECENT_SEARCHES_HELP" = "Versteckt bestehendi Chürzlech-Suechi u hört uf, neui z'speichere. Bruucht en Neustart.";
 "INTERFACE_EXPLORE_SEARCH_HIDE_RECENT_SEARCHES_TITLE" = "Chürzlechi Suechi Verstecke";
+"INTERFACE_EXPLORE_SEARCH_HIDE_SUGGESTIONS_HELP" = "D Suechi zeigt bim Tippe nume Konte und Hashtags, ohni vorgschlaageni Suechine wie Ort oder Theme.";
+"INTERFACE_EXPLORE_SEARCH_HIDE_SUGGESTIONS_TITLE" = "Vorschläg uusblände";
 "INTERFACE_EXPLORE_SEARCH_HIDE_TRENDING_SEARCHES_HELP" = "Versteckt Trend-Suechi im Suechfäld. Bruucht en Neustart.";
 "INTERFACE_EXPLORE_SEARCH_HIDE_TRENDING_SEARCHES_TITLE" = "Trend-Suechi Verstecke";
 "INTERFACE_EXPLORE_SEARCH_OPEN_CLIPBOARD_LINK_TITLE" = "Zwüschenablag-Link Ufmache";

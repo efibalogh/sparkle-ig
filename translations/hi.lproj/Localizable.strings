@@ -1174,6 +1174,8 @@
 "INTERFACE_EXPLORE_SEARCH_HIDE_EXPLORE_POSTS_GRID_TITLE" = "Explore पोस्ट ग्रिड छिपाएं";
 "INTERFACE_EXPLORE_SEARCH_HIDE_RECENT_SEARCHES_HELP" = "मौजूदा हाल की सर्च छिपाता है और नई सहेजना बंद कर देता है। रीस्टार्ट आवश्यक है।";
 "INTERFACE_EXPLORE_SEARCH_HIDE_RECENT_SEARCHES_TITLE" = "हाल की खोजें छिपाएं";
+"INTERFACE_EXPLORE_SEARCH_HIDE_SUGGESTIONS_HELP" = "टाइप करते समय खोज में केवल अकाउंट और हैशटैग दिखते हैं, जगहों या विषयों जैसी सुझाई गई खोजों के बिना।";
+"INTERFACE_EXPLORE_SEARCH_HIDE_SUGGESTIONS_TITLE" = "सुझाव छिपाएँ";
 "INTERFACE_EXPLORE_SEARCH_HIDE_TRENDING_SEARCHES_HELP" = "सर्च फ़ील्ड में ट्रेंडिंग सर्च छिपाता है। रीस्टार्ट आवश्यक है।";
 "INTERFACE_EXPLORE_SEARCH_HIDE_TRENDING_SEARCHES_TITLE" = "ट्रेंडिंग सर्च छिपाएं";
 "INTERFACE_EXPLORE_SEARCH_OPEN_CLIPBOARD_LINK_TITLE" = "क्लिपबोर्ड लिंक खोलें";
