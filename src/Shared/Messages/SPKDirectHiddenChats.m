@@ -290,10 +290,11 @@ static void SPKHiddenChatsMuteThreadId(NSString *threadId) {
 }
 
 BOOL SPKDirectHiddenChatsSuppressesNotification(NSString *threadId, NSString *userPK) {
-    // Same switch as the account mute: hiding a chat is a statement about not hearing
-    // from it, and Sparkle announcing that the person is typing would walk straight
-    // through a mute the user set for exactly that reason.
-    if (!SPKHiddenChatsNativeMuteEnabled() || SPKDirectHiddenChatsRevealed())
+    // Hiding a chat is a statement about not hearing from it, so Sparkle's own
+    // activity alerts stay quiet for as long as it is hidden. This deliberately does
+    // not follow the "Mute Notifications" switch or a temporary reveal: those decide
+    // what Instagram itself does, and a revealed chat is still a hidden one.
+    if (!SPKDirectHiddenChatsEnabled())
         return NO;
     if (SPKDirectHiddenChatListContainsThreadId(threadId))
         return YES;

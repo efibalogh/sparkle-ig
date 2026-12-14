@@ -11,6 +11,13 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, assign) BOOL isGroup;
 @property (nonatomic, copy) NSArray<NSDictionary *> *users;
 @property (nonatomic, copy, nullable) NSString *groupPhotoUrl;
+/// Instagram's own message mute for the thread. Only meaningful when
+/// `hasThreadMetadata` is YES; otherwise it was never read and stays NO.
+@property (nonatomic, assign) BOOL isMuted;
+/// YES when the context was built from the thread's IGDirectThreadMetadata, so
+/// `isGroup` and `isMuted` are Instagram's values rather than defaults. Sources
+/// that only carry a thread id (client state, some cache values) leave it NO.
+@property (nonatomic, assign) BOOL hasThreadMetadata;
 @end
 
 #ifdef __cplusplus

@@ -329,6 +329,32 @@ static id SPKDirectFindThreadMetadata(id object, NSUInteger depth, NSMutableSet<
     return nil;
 }
 
+// A metadata candidate is only usable when it is an object that can carry thread
+// fields. Some thread models answer `threadMetadata` with a string (a serialized
+// form), and taking that as the metadata blanked the group flag, title, roster and
+// mute state. Instagram's typed IGDirectThreadMetadata wins whichever accessor
+// produced it; the published thread model exposes it as `metadata`.
+static BOOL SPKDirectIsMetadataLike(id value) {
+    return value && ![value isKindOfClass:[NSString class]] && ![value isKindOfClass:[NSNumber class]] &&
+           ![value isKindOfClass:[NSData class]];
+}
+
+static id SPKDirectThreadMetadataCandidate(id source) {
+    if (!source)
+        return nil;
+    Class metadataClass = NSClassFromString(@"IGDirectThreadMetadata");
+    id threadMetadata = SPKDirectObjectForSelector(source, @"threadMetadata")
+                            ?: [SPKUtils getIvarForObj:source name:"_threadMetadata"];
+    if (metadataClass && [threadMetadata isKindOfClass:metadataClass])
+        return threadMetadata;
+    if (metadataClass) {
+        id metadata = SPKDirectObjectForSelector(source, @"metadata");
+        if ([metadata isKindOfClass:metadataClass])
+            return metadata;
+    }
+    return SPKDirectIsMetadataLike(threadMetadata) ? threadMetadata : nil;
+}
+
 static SPKDirectThreadContext *SPKDirectContextDirectlyFromObject(id object) {
     if (!object)
         return nil;
@@ -360,12 +386,9 @@ static SPKDirectThreadContext *SPKDirectContextDirectlyFromObject(id object) {
         target = provider;
     }
 
-    id metadata = SPKDirectObjectForSelector(target, @"threadMetadata")
-                      ?: [SPKUtils getIvarForObj:target name:"_threadMetadata"];
-    if (!metadata && target != object) {
-        metadata = SPKDirectObjectForSelector(object, @"threadMetadata")
-                       ?: [SPKUtils getIvarForObj:object name:"_threadMetadata"];
-    }
+    id metadata = SPKDirectThreadMetadataCandidate(target);
+    if (!metadata && target != object)
+        metadata = SPKDirectThreadMetadataCandidate(object);
     // Published IGDirectDjangoUIThread values expose only their paging id in
     // dumped headers. Their IGDirectThreadMetadata still lives in the inherited
     // devirtualized field cache, so locate that typed value when direct accessors
@@ -377,6 +400,15 @@ static SPKDirectThreadContext *SPKDirectContextDirectlyFromObject(id object) {
         hiddenMetadataRoot = target;
     else if (djangoThreadClass && target != object && [object isKindOfClass:djangoThreadClass])
         hiddenMetadataRoot = object;
+    // The published thread is a devirtualized value object: it has no ivars to walk,
+    // but it answers KVC for its builder's fields, and the thread metadata is the
+    // `metadata` field. Typed-checked, since the key is generic.
+    Class threadMetadataClass = NSClassFromString(@"IGDirectThreadMetadata");
+    if (!metadata && hiddenMetadataRoot && threadMetadataClass) {
+        id candidate = SPKDirectKVCObject(hiddenMetadataRoot, @"metadata");
+        if ([candidate isKindOfClass:threadMetadataClass])
+            metadata = candidate;
+    }
     if (!metadata && hiddenMetadataRoot)
         metadata = SPKDirectFindThreadMetadata(hiddenMetadataRoot, 6, [NSMutableSet set]);
     if (metadata)
@@ -424,6 +456,24 @@ static SPKDirectThreadContext *SPKDirectContextDirectlyFromObject(id object) {
     if (!isGroupValue && target != object) {
         isGroupValue = SPKDirectFirstNumberForSelectors(object, @[ @"isGroup", @"isGroupThread", @"groupThread" ]);
     }
+    // Some sources expose the roster but no group flag. Instagram's roster leaves
+    // the current user out (some sources keep them in), so two or more *other*
+    // participants can only be a group. Without this a group read through such a
+    // source passed as a 1:1.
+    if (!isGroupValue) {
+        NSString *currentPk = [SPKUtils currentUserPK];
+        NSUInteger others = 0;
+        for (NSDictionary *user in users) {
+            NSString *pk = [user isKindOfClass:[NSDictionary class]] ? SPKDirectStringFromValue(user[@"pk"]) : nil;
+            if (pk.length > 0 && ![pk isEqualToString:currentPk])
+                others++;
+        }
+        if (others >= 2)
+            isGroupValue = @YES;
+    }
+    Class metadataClass = NSClassFromString(@"IGDirectThreadMetadata");
+    BOOL hasThreadMetadata = metadataClass && [target isKindOfClass:metadataClass];
+    NSNumber *isMutedValue = hasThreadMetadata ? SPKDirectFirstNumberForSelectors(target, @[ @"isMuted" ]) : nil;
     if (isGroupValue.boolValue) {
         NSString *customName = SPKDirectGroupCustomNameFromTarget(target)
                                    ?: SPKDirectGroupCustomNameFromTarget(object);
@@ -448,6 +498,8 @@ static SPKDirectThreadContext *SPKDirectContextDirectlyFromObject(id object) {
     context.threadName = threadName ?: @"";
     context.isGroup = [isGroupValue boolValue];
     context.users = users ?: @[];
+    context.hasThreadMetadata = hasThreadMetadata;
+    context.isMuted = [isMutedValue boolValue];
 
     if (context.isGroup) {
         context.groupPhotoUrl = SPKDirectGroupPhotoURLFromTarget(target)
@@ -548,6 +600,10 @@ static SPKDirectThreadContext *SPKDirectContextEnrichedFromActiveContext(SPKDire
         context.groupPhotoUrl = active.groupPhotoUrl;
     if (!context.isGroup)
         context.isGroup = active.isGroup;
+    if (!context.hasThreadMetadata && active.hasThreadMetadata) {
+        context.isMuted = active.isMuted;
+        context.hasThreadMetadata = YES;
+    }
     return context;
 }
 
