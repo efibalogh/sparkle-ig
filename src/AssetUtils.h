@@ -50,6 +50,11 @@ typedef NS_ENUM(NSInteger, SPKResolvedImageSource) {
 // 24pt: a 22pt row next to them reads as a smaller, foreign icon.
 + (nullable UIImage *)menuIconNamed:(NSString *)name pointSize:(CGFloat)pointSize;
 
+// menuIconNamed:, but when the running Instagram build lacks the glyph it returns
+// the SF Symbol fallbackSystemName instead of the placeholder, drawn semibold at the
+// same 22pt size and glyph proportion as the Instagram icons around it.
++ (nullable UIImage *)menuIconNamed:(NSString *)name fallbackSystemName:(NSString *)fallbackSystemName;
+
 // Same 22pt menu sizing as menuIconNamed:, but applied to an already-resolved
 // image — for callers that build the icon themselves (e.g. the action-button
 // menu, which picks reels/toggle variants). Pass an image loaded at its native

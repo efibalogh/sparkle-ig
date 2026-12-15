@@ -1939,7 +1939,8 @@ static CGSize SPKCustomButtonIconDisplaySize(NSString *identifier, SPKActionButt
                    [identifier isEqualToString:kSPKActionDownloadAudio] ||
                    [identifier isEqualToString:kSPKActionDownloadAudioGallery] ||
                    [identifier isEqualToString:kSPKActionPlayAudio] ||
-                   [identifier isEqualToString:kSPKActionCopyCaption]) {
+                   [identifier isEqualToString:kSPKActionCopyCaption] ||
+                   [identifier isEqualToString:kSPKActionExpand]) {
             // Actions without a dedicated 44pt _reels asset render at 28pt.
             width = height = 28.0;
         }

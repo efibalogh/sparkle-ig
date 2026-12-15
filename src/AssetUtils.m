@@ -1,4 +1,5 @@
 #import "AssetUtils.h"
+#import "Utils.h"
 
 #import <math.h>
 #import <objc/message.h>
@@ -163,7 +164,6 @@ static NSDictionary<NSString *, SPKAssetDescriptor *> *SPKAssetOverrides(void) {
             @"error_filled" : @{@"candidates" : @[ @"ig_icon_error_filled_24" ]},
             @"exit" : @{@"candidates" : @[ @"ig_icon_exit_prism_outline_24", @"ig_icon_exit_outline_24" ]},
             @"expand" : @{@"candidates" : @[ @"ig_icon_fit_outline_24" ]},
-            @"expand_reels" : @{@"candidates" : @[ @"ig_icon_fit_outline_44" ]},
             @"external_link" : @{@"candidates" : @[ @"ig_icon_external_link_outline_24" ]},
             @"eye" : @{@"candidates" : @[ @"ig_icon_eye_outline_24" ]},
             @"eye_off" : @{@"candidates" : @[ @"ig_icon_eye_off_outline_24" ]},
@@ -494,7 +494,30 @@ static UIImage *SPKAssetApplyRenderingMode(UIImage *image, UIImageRenderingMode 
     return [image imageWithRenderingMode:renderingMode];
 }
 
-static UIImage *SPKAssetFallbackImage(CGFloat pointSize, UIImageRenderingMode renderingMode) {
+// Logs each name that ends on the placeholder once, so a glyph a given IG
+// build lacks shows up under the "Assets" log category instead of silently
+// rendering the dashed question mark. tools/lint-icons.py finds the same gaps
+// offline for literal names.
+static void SPKAssetReportMissingIcon(NSString *name) {
+    static NSMutableSet<NSString *> *reported;
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        reported = [NSMutableSet set];
+    });
+    NSString *key = name.length > 0 ? name : @"(empty)";
+    @synchronized(reported) {
+        if ([reported containsObject:key]) {
+            return;
+        }
+        [reported addObject:key];
+    }
+    NSString *version = [NSBundle mainBundle].infoDictionary[@"CFBundleShortVersionString"] ?: @"?";
+    SPKWarnLog(@"Assets", @"no Instagram icon for '%@' on IG %@, showing the placeholder", key, version);
+}
+
+static UIImage *SPKAssetFallbackImage(NSString *name, CGFloat pointSize, UIImageRenderingMode renderingMode) {
+    SPKAssetReportMissingIcon(name);
+
     UIImageConfiguration *configuration = nil;
     if (pointSize > 0) {
         configuration = [UIImageSymbolConfiguration configurationWithPointSize:pointSize];
@@ -503,7 +526,12 @@ static UIImage *SPKAssetFallbackImage(CGFloat pointSize, UIImageRenderingMode re
     UIImage *image = configuration
                          ? [UIImage systemImageNamed:kSPKAssetFallbackSystemName withConfiguration:configuration]
                          : [UIImage systemImageNamed:kSPKAssetFallbackSystemName];
+#if SPK_DEV
+    // Dev builds paint the placeholder red so a missing glyph is obvious on device.
+    return [image imageWithTintColor:UIColor.systemRedColor renderingMode:UIImageRenderingModeAlwaysOriginal];
+#else
     return SPKAssetApplyRenderingMode(image, renderingMode);
+#endif
 }
 
 static UIImage *SPKAssetSystemSymbolImage(NSString *name, CGFloat pointSize, UIImageSymbolWeight weight, UIImageRenderingMode renderingMode) {
@@ -522,6 +550,91 @@ static UIImage *SPKAssetSystemSymbolImage(NSString *name, CGFloat pointSize, UII
                          ? [UIImage systemImageNamed:name withConfiguration:configuration]
                          : [UIImage systemImageNamed:name];
     return SPKAssetApplyRenderingMode(image, renderingMode);
+}
+
+// Tight bounds of the visible pixels of a rendered image, in points.
+static CGRect SPKAssetOpaqueBounds(UIImage *image) {
+    CGImageRef cgImage = image.CGImage;
+    if (!cgImage) {
+        return CGRectNull;
+    }
+    size_t width = CGImageGetWidth(cgImage);
+    size_t height = CGImageGetHeight(cgImage);
+    NSMutableData *buffer = [NSMutableData dataWithLength:width * height * 4];
+    CGColorSpaceRef colorSpace = CGColorSpaceCreateDeviceRGB();
+    CGContextRef context = CGBitmapContextCreate(buffer.mutableBytes, width, height, 8, width * 4, colorSpace,
+                                                 (CGBitmapInfo)kCGImageAlphaPremultipliedLast);
+    CGColorSpaceRelease(colorSpace);
+    if (!context) {
+        return CGRectNull;
+    }
+    CGContextDrawImage(context, CGRectMake(0, 0, width, height), cgImage);
+    CGContextRelease(context);
+
+    const uint8_t *pixels = buffer.bytes;
+    NSInteger minX = (NSInteger)width, minY = (NSInteger)height, maxX = -1, maxY = -1;
+    for (size_t y = 0; y < height; y++) {
+        for (size_t x = 0; x < width; x++) {
+            if (pixels[(y * width + x) * 4 + 3] > 24) {
+                minX = MIN(minX, (NSInteger)x);
+                maxX = MAX(maxX, (NSInteger)x);
+                minY = MIN(minY, (NSInteger)y);
+                maxY = MAX(maxY, (NSInteger)y);
+            }
+        }
+    }
+    if (maxX < 0) {
+        return CGRectNull;
+    }
+    CGFloat scale = image.scale;
+    return CGRectMake(minX / scale, minY / scale, (maxX - minX + 1) / scale, (maxY - minY + 1) / scale);
+}
+
+// An SF Symbol laid out like Instagram's glyphs: the glyph fills 20/24 of a square
+// box, the same proportion IG's 24pt icons use, at semibold to match their stroke.
+// UIMenu restyles symbol images to its own smaller text size, so the symbol is
+// redrawn into a plain bitmap the menu shows at its real size, like the IG glyphs
+// beside it. iOS 16's menu renders such redrawn vector glyphs blank, so there the
+// symbol is returned as is and the menu sizes it.
+static UIImage *SPKAssetMenuSymbolImage(NSString *systemName, CGFloat boxSize) {
+    if (systemName.length == 0 || boxSize <= 0) {
+        return nil;
+    }
+    UIImageSymbolConfiguration *configuration = [UIImageSymbolConfiguration configurationWithPointSize:boxSize
+                                                                                                weight:UIImageSymbolWeightSemibold];
+    UIImage *symbol = [UIImage systemImageNamed:systemName withConfiguration:configuration];
+    if (!symbol) {
+        return nil;
+    }
+    if (@available(iOS 17.0, *)) {
+    } else {
+        return [symbol imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate];
+    }
+
+    UIGraphicsImageRendererFormat *format = [UIGraphicsImageRendererFormat preferredFormat];
+    format.opaque = NO;
+    UIImage *tinted = [symbol imageWithTintColor:UIColor.blackColor renderingMode:UIImageRenderingModeAlwaysOriginal];
+    UIImage *raster = [[[UIGraphicsImageRenderer alloc] initWithSize:symbol.size format:format]
+        imageWithActions:^(__unused UIGraphicsImageRendererContext *context) {
+            [tinted drawAtPoint:CGPointZero];
+        }];
+    CGRect glyph = SPKAssetOpaqueBounds(raster);
+    if (CGRectIsNull(glyph) || glyph.size.width <= 0 || glyph.size.height <= 0) {
+        return [symbol imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate];
+    }
+
+    CGFloat glyphSize = boxSize * 20.0 / 24.0;
+    CGFloat fit = glyphSize / MAX(glyph.size.width, glyph.size.height);
+    CGSize drawn = CGSizeMake(glyph.size.width * fit, glyph.size.height * fit);
+    CGRect target = CGRectMake((boxSize - drawn.width) / 2.0, (boxSize - drawn.height) / 2.0, drawn.width, drawn.height);
+    // Draw the whole raster offset and scaled so its glyph lands exactly on target.
+    CGRect source = CGRectMake(target.origin.x - glyph.origin.x * fit, target.origin.y - glyph.origin.y * fit,
+                               raster.size.width * fit, raster.size.height * fit);
+    UIImage *boxed = [[[UIGraphicsImageRenderer alloc] initWithSize:CGSizeMake(boxSize, boxSize) format:format]
+        imageWithActions:^(__unused UIGraphicsImageRendererContext *context) {
+            [raster drawInRect:source];
+        }];
+    return [boxed imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate];
 }
 
 static BOOL SPKAssetHasExplicitOverride(NSString *name) {
@@ -676,7 +789,7 @@ static UIImage *SPKAssetLookupInstagramIcon(NSString *name, CGFloat pointSize, S
     if (image) {
         return image;
     }
-    return SPKAssetFallbackImage(pointSize, renderingMode);
+    return SPKAssetFallbackImage(name, pointSize, renderingMode);
 }
 
 + (UIImage *)menuIconNamed:(NSString *)name {
@@ -693,6 +806,18 @@ static UIImage *SPKAssetLookupInstagramIcon(NSString *name, CGFloat pointSize, S
                                        source:SPKAssetCatalogSourceAutomatic
                                 renderingMode:UIImageRenderingModeAlwaysTemplate];
     return [self menuSizedIcon:image pointSize:pointSize];
+}
+
++ (UIImage *)menuIconNamed:(NSString *)name fallbackSystemName:(NSString *)fallbackSystemName {
+    UIImage *image = SPKAssetLookupInstagramIcon(name, 0, SPKAssetCatalogSourceAutomatic, UIImageRenderingModeAlwaysTemplate);
+    if (image) {
+        return [self menuSizedIcon:image];
+    }
+    UIImage *symbol = SPKAssetMenuSymbolImage(fallbackSystemName, kSPKMenuIconPointSize);
+    if (symbol) {
+        return symbol;
+    }
+    return [self menuSizedIcon:SPKAssetFallbackImage(name, 0, UIImageRenderingModeAlwaysTemplate)];
 }
 
 + (UIImage *)menuSizedIcon:(UIImage *)image {
@@ -791,7 +916,7 @@ static UIImage *SPKAssetLookupInstagramIcon(NSString *name, CGFloat pointSize, S
         return image;
     }
     if (fallbackSystemName.length > 0) {
-        return SPKAssetFallbackImage(pointSize, renderingMode);
+        return SPKAssetFallbackImage(name, pointSize, renderingMode);
     }
     return nil;
 }

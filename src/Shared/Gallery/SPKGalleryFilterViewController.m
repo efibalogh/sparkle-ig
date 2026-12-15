@@ -482,9 +482,17 @@ static CGFloat const kSPKGalleryFilterChipIconPointSize = 14.0;
     [row.heightAnchor constraintEqualToConstant:50].active = YES;
     [row addTarget:self action:@selector(clearFilters) forControlEvents:UIControlEventTouchUpInside];
 
-    UIImage *clearIcon = [SPKAssetUtils instagramIconNamed:@"backspace" pointSize:18.0];
+    // Instagram dropped its backspace glyph in newer builds; delete.left stands in there.
+    UIImage *clearIcon = [SPKAssetUtils resolvedImageNamed:@"backspace"
+                                        fallbackSystemName:@"delete.left"
+                                                 pointSize:18.0
+                                                    weight:UIImageSymbolWeightSemibold
+                                                    source:SPKResolvedImageSourceInstagramIcon
+                                             renderingMode:UIImageRenderingModeAlwaysTemplate];
     UIImageView *icon = [[UIImageView alloc] initWithImage:clearIcon];
     icon.translatesAutoresizingMaskIntoConstraints = NO;
+    icon.contentMode = UIViewContentModeScaleAspectFit;
+    CGFloat clearIconAspect = clearIcon.size.height > 0 ? clearIcon.size.width / clearIcon.size.height : 1.0;
     [row addSubview:icon];
 
     UILabel *label = [[UILabel alloc] init];
@@ -504,7 +512,8 @@ static CGFloat const kSPKGalleryFilterChipIconPointSize = 14.0;
         [icon.leadingAnchor constraintEqualToAnchor:row.leadingAnchor
                                            constant:12],
         [icon.centerYAnchor constraintEqualToAnchor:row.centerYAnchor],
-        [icon.widthAnchor constraintEqualToConstant:18],
+        // 18pt tall; the wider delete.left symbol keeps its own proportions.
+        [icon.widthAnchor constraintEqualToConstant:18.0 * clearIconAspect],
         [icon.heightAnchor constraintEqualToConstant:18],
         [label.leadingAnchor constraintEqualToAnchor:icon.trailingAnchor
                                             constant:10],

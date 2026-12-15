@@ -229,7 +229,16 @@ static NSInteger const kPasscodeLength = 4;
                 [rowStack addArrangedSubview:bio];
             } else if (n == -2) {
                 UIButton *del = [self createKeypadButton:nil tag:-2];
-                UIImage *deleteIcon = [SPKAssetUtils instagramIconNamed:@"backspace" pointSize:24.0];
+                // Instagram dropped its backspace glyph in newer builds; delete.left stands in there,
+                // semibold and a few points smaller to match the padded 24pt IG glyph.
+                UIImage *deleteIcon = [SPKAssetUtils resolvedImageNamed:@"backspace"
+                                                 fallbackSystemName:nil
+                                                          pointSize:24.0
+                                                             weight:UIImageSymbolWeightUnspecified
+                                                             source:SPKResolvedImageSourceInstagramIcon
+                                                      renderingMode:UIImageRenderingModeAlwaysTemplate]
+                    ?: [UIImage systemImageNamed:@"delete.left"
+                               withConfiguration:[UIImageSymbolConfiguration configurationWithPointSize:20.0 weight:UIImageSymbolWeightSemibold]];
                 [del setImage:deleteIcon forState:UIControlStateNormal];
                 [del setTitle:@"" forState:UIControlStateNormal];
                 del.tintColor = [SPKUtils SPKColor_InstagramPrimaryText];
