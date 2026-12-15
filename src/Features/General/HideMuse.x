@@ -208,6 +208,173 @@ static void replaced_badgedButtonLayoutSubviews(UIView *self, SEL _cmd) {
     }
 }
 
+#pragma mark - Profile navigation items
+
+// Where the profile's buttons are navigation bar items (the foldable's vertical
+// bar wraps each in its own container), hiding the button view leaves its empty
+// slot in the glass pill, so the Muse item itself comes out of the navigation
+// item. It is kept, with the item that followed it, to put it back when the
+// setting is turned off and the bar has not been rebuilt in the meantime.
+static NSString *const kSPKHideMuseButtonIdentifier = @"profile-muse-button";
+static const void *kSPKHideMuseRemovedItemKey = &kSPKHideMuseRemovedItemKey;
+static const void *kSPKHideMuseRemovedFollowerKey = &kSPKHideMuseRemovedFollowerKey;
+static const void *kSPKHideMuseRemovedIndexKey = &kSPKHideMuseRemovedIndexKey;
+static const void *kSPKHideMuseRemovedLeftKey = &kSPKHideMuseRemovedLeftKey;
+static const void *kSPKHideMuseAppliedItemsKey = &kSPKHideMuseAppliedItemsKey;
+static const void *kSPKHideMuseCheckedItemsKey = &kSPKHideMuseCheckedItemsKey;
+static BOOL sSPKHideMuseEverRemoved = NO;
+
+static BOOL SPKHideMuseNavigationItemIsMuse(UIBarButtonItem *item) {
+    if (SPKHideMuseBarItemIsMuse(item))
+        return YES;
+    UIView *custom = item.customView;
+    if (!custom)
+        return NO;
+    NSMutableArray<UIView *> *queue = [NSMutableArray arrayWithObject:custom];
+    for (NSUInteger i = 0; i < queue.count && i < 40; i++) {
+        UIView *view = queue[i];
+        // Instagram's automation identifier, not localized copy.
+        if ([view.accessibilityIdentifier isEqualToString:kSPKHideMuseButtonIdentifier] ||
+            [view.accessibilityLabel isEqualToString:kSPKHideMuseButtonIdentifier])
+            return YES;
+        [queue addObjectsFromArray:view.subviews];
+    }
+    return NO;
+}
+
+static NSArray<UIBarButtonItem *> *SPKHideMuseItems(UINavigationItem *navigationItem, BOOL left) {
+    return (left ? navigationItem.leftBarButtonItems : navigationItem.rightBarButtonItems) ?: @[];
+}
+
+static void SPKHideMuseSetItems(UINavigationItem *navigationItem, BOOL left, NSArray<UIBarButtonItem *> *items) {
+    if (left)
+        navigationItem.leftBarButtonItems = items;
+    else
+        navigationItem.rightBarButtonItems = items;
+}
+
+static void SPKHideMuseForgetRemoved(UINavigationItem *navigationItem) {
+    objc_setAssociatedObject(navigationItem, kSPKHideMuseRemovedItemKey, nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+    objc_setAssociatedObject(navigationItem, kSPKHideMuseRemovedFollowerKey, nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+    objc_setAssociatedObject(navigationItem, kSPKHideMuseRemovedIndexKey, nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+    objc_setAssociatedObject(navigationItem, kSPKHideMuseRemovedLeftKey, nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+    objc_setAssociatedObject(navigationItem, kSPKHideMuseAppliedItemsKey, nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+}
+
+static BOOL SPKHideMuseRemoveFromSide(UINavigationItem *navigationItem, BOOL left) {
+    NSArray<UIBarButtonItem *> *items = SPKHideMuseItems(navigationItem, left);
+    NSUInteger index = [items indexOfObjectPassingTest:^BOOL(UIBarButtonItem *item, __unused NSUInteger idx, __unused BOOL *stop) {
+        return SPKHideMuseNavigationItemIsMuse(item);
+    }];
+    if (index == NSNotFound)
+        return NO;
+    NSMutableArray<UIBarButtonItem *> *remaining = [items mutableCopy];
+    [remaining removeObjectAtIndex:index];
+    UIBarButtonItem *follower = index < remaining.count ? remaining[index] : nil;
+    objc_setAssociatedObject(navigationItem, kSPKHideMuseRemovedItemKey, items[index], OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+    objc_setAssociatedObject(navigationItem, kSPKHideMuseRemovedFollowerKey, follower, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+    objc_setAssociatedObject(navigationItem, kSPKHideMuseRemovedIndexKey, @(index), OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+    objc_setAssociatedObject(navigationItem, kSPKHideMuseRemovedLeftKey, @(left), OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+    SPKHideMuseSetItems(navigationItem, left, remaining);
+    // What the item reads back as after the removal, so a later rebuild by
+    // Instagram is recognized and the stale item is not put back into it.
+    objc_setAssociatedObject(navigationItem, kSPKHideMuseAppliedItemsKey, SPKHideMuseItems(navigationItem, left), OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+    sSPKHideMuseEverRemoved = YES;
+    SPKLog(@"General", @"[Sparkle] Hiding muse: profile navigation item (%@)", left ? @"left" : @"right");
+    return YES;
+}
+
+static void SPKHideMuseRestore(UINavigationItem *navigationItem) {
+    UIBarButtonItem *removed = objc_getAssociatedObject(navigationItem, kSPKHideMuseRemovedItemKey);
+    if (!removed)
+        return;
+    BOOL left = [objc_getAssociatedObject(navigationItem, kSPKHideMuseRemovedLeftKey) boolValue];
+    NSUInteger index = [objc_getAssociatedObject(navigationItem, kSPKHideMuseRemovedIndexKey) unsignedIntegerValue];
+    UIBarButtonItem *follower = objc_getAssociatedObject(navigationItem, kSPKHideMuseRemovedFollowerKey);
+    NSArray<UIBarButtonItem *> *applied = objc_getAssociatedObject(navigationItem, kSPKHideMuseAppliedItemsKey);
+    SPKHideMuseForgetRemoved(navigationItem);
+    NSArray<UIBarButtonItem *> *items = SPKHideMuseItems(navigationItem, left);
+    // Rebuilt since the removal (a fold, a reveal): the saved item belongs to the
+    // old layout, and Instagram's own rebuild brings Muse back.
+    if (![items isEqualToArray:applied ?: @[]])
+        return;
+    for (UIBarButtonItem *item in items) {
+        if (SPKHideMuseNavigationItemIsMuse(item))
+            return;
+    }
+    NSMutableArray<UIBarButtonItem *> *restored = [items mutableCopy];
+    // Anchored on its old neighbor, so other hidden buttons coming and going do
+    // not shift it out of order.
+    NSUInteger followerIndex = follower ? [restored indexOfObjectIdenticalTo:follower] : NSNotFound;
+    NSUInteger insertAt = followerIndex != NSNotFound ? followerIndex : (follower ? MIN(index, restored.count) : restored.count);
+    [restored insertObject:removed atIndex:insertAt];
+    SPKHideMuseSetItems(navigationItem, left, restored);
+}
+
+static void SPKHideMuseApplyToNavigationItem(UINavigationItem *navigationItem, BOOL hide) {
+    if (!navigationItem)
+        return;
+    if (!hide) {
+        SPKHideMuseRestore(navigationItem);
+        objc_setAssociatedObject(navigationItem, kSPKHideMuseCheckedItemsKey, nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+        return;
+    }
+    // Layout runs often; only look again once the items have changed.
+    NSArray *current = @[ SPKHideMuseItems(navigationItem, NO), SPKHideMuseItems(navigationItem, YES) ];
+    NSArray *checked = objc_getAssociatedObject(navigationItem, kSPKHideMuseCheckedItemsKey);
+    if ([checked isEqualToArray:current])
+        return;
+    if (!SPKHideMuseRemoveFromSide(navigationItem, NO))
+        SPKHideMuseRemoveFromSide(navigationItem, YES);
+    current = @[ SPKHideMuseItems(navigationItem, NO), SPKHideMuseItems(navigationItem, YES) ];
+    objc_setAssociatedObject(navigationItem, kSPKHideMuseCheckedItemsKey, current, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+}
+
+static void SPKHideMuseApplyToProfile(UIViewController *vc) {
+    if (!vc)
+        return;
+    BOOL hide = SPKHideMuseProfileButtonEnabled();
+    if (!hide && !sSPKHideMuseEverRemoved)
+        return;
+    // The bar can host the items on a container's navigation item, so walk up to
+    // the controller the navigation stack holds, and no further.
+    UINavigationController *stack = vc.navigationController;
+    if (!stack) {
+        SPKHideMuseApplyToNavigationItem(vc.navigationItem, hide);
+        return;
+    }
+    for (UIViewController *current = vc; current && current != stack; current = current.parentViewController) {
+        if ([current isKindOfClass:UITabBarController.class])
+            break;
+        SPKHideMuseApplyToNavigationItem(current.navigationItem, hide);
+        if (current.parentViewController == stack)
+            break;
+    }
+}
+
+static void (*orig_profileViewDidLayoutSubviews)(UIViewController *, SEL) = NULL;
+static void replaced_profileViewDidLayoutSubviews(UIViewController *self, SEL _cmd) {
+    orig_profileViewDidLayoutSubviews(self, _cmd);
+    SPKHideMuseApplyToProfile(self);
+}
+
+static void (*orig_profileViewDidAppear)(UIViewController *, SEL, BOOL) = NULL;
+static void replaced_profileViewDidAppear(UIViewController *self, SEL _cmd, BOOL animated) {
+    orig_profileViewDidAppear(self, _cmd, animated);
+    SPKHideMuseApplyToProfile(self);
+}
+
+// Instagram rebuilds the items here when the delayed Muse reveal lands, which
+// does not always lay out the profile's view again.
+static void (*orig_profileItemsDidChangeLayout)(UIViewController *, SEL, id) = NULL;
+static void replaced_profileItemsDidChangeLayout(UIViewController *self, SEL _cmd, id controller) {
+    orig_profileItemsDidChangeLayout(self, _cmd, controller);
+    __weak UIViewController *weakSelf = self;
+    dispatch_async(dispatch_get_main_queue(), ^{
+        SPKHideMuseApplyToProfile(weakSelf);
+    });
+}
+
 #pragma mark - Install
 
 static void SPKHideMuseHook(Class cls, NSString *selectorName, void *replacement, void **original) {
@@ -229,6 +396,10 @@ void SPKInstallHideMuseHooksIfNeeded(void) {
         if (SPKHideMuseProfileButtonIsAvailable()) {
             SPKHideMuseHook(SPKHideMuseProfileItemsControllerClass(), @"generateBarButtonItems:placement:", (void *)replaced_profileNavGenerateBarButtonItems, (void **)&orig_profileNavGenerateBarButtonItems);
             SPKHideMuseHook(SPKHideMuseBadgedButtonClass(), @"layoutSubviews", (void *)replaced_badgedButtonLayoutSubviews, (void **)&orig_badgedButtonLayoutSubviews);
+            Class profileVC = objc_getClass("IGProfileViewController");
+            SPKHideMuseHook(profileVC, @"viewDidLayoutSubviews", (void *)replaced_profileViewDidLayoutSubviews, (void **)&orig_profileViewDidLayoutSubviews);
+            SPKHideMuseHook(profileVC, @"viewDidAppear:", (void *)replaced_profileViewDidAppear, (void **)&orig_profileViewDidAppear);
+            SPKHideMuseHook(profileVC, @"navigationItemsControllerDidChangeItemsLayout:", (void *)replaced_profileItemsDidChangeLayout, (void **)&orig_profileItemsDidChangeLayout);
         }
     });
 }
