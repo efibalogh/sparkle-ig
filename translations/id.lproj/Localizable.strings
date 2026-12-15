@@ -2119,6 +2119,9 @@
 "PROFILE_PROFILE_ANALYZER_SERVICE_NO_ACTIVE_INSTAGRAM_SESSION_FOUND_TEXT" = "Tidak ditemukan sesi Instagram yang aktif";
 "PROFILE_PROFILE_ANALYZER_SERVICE_TOO_MANY_CONNECTIONS_ANALYZE_TEXT" = "Terlalu banyak koneksi untuk dianalisis";
 "PROFILE_PROFILE_ANALYZER_STARTED_FOLLOWING_TEXT" = "Anda Mulai Mengikuti";
+"PROFILE_PROFILE_ANALYZER_STOP_ANALYSIS_HINT" = "Menghentikan pemindaian yang sedang berjalan.";
+"PROFILE_PROFILE_ANALYZER_STOP_ANALYSIS_MESSAGE" = "Pemindaian yang sedang berjalan akan berakhir tanpa menyimpan hasil.";
+"PROFILE_PROFILE_ANALYZER_STOP_ANALYSIS_TITLE" = "Hentikan Analisis?";
 "PROFILE_PROFILE_ANALYZER_TAP_VIEW_RESULTS_TEXT" = "Ketuk untuk melihat hasil";
 "PROFILE_PROFILE_ANALYZER_TRACK_VISITED_PROFILES_TEXT" = "Lacak Profil yang Dikunjungi";
 "PROFILE_PROFILE_ANALYZER_UNFOLLOWED_TEXT" = "Anda Berhenti Mengikuti";

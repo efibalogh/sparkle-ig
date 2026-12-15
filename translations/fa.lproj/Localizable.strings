@@ -2119,6 +2119,9 @@
 "PROFILE_PROFILE_ANALYZER_SERVICE_NO_ACTIVE_INSTAGRAM_SESSION_FOUND_TEXT" = "هیچ جلسهٔ فعال اینستاگرام یافت نشد";
 "PROFILE_PROFILE_ANALYZER_SERVICE_TOO_MANY_CONNECTIONS_ANALYZE_TEXT" = "تعداد ارتباطات برای تحلیل بیش از حد است";
 "PROFILE_PROFILE_ANALYZER_STARTED_FOLLOWING_TEXT" = "شما فالو کردید";
+"PROFILE_PROFILE_ANALYZER_STOP_ANALYSIS_HINT" = "اسکن در حال انجام را متوقف می‌کند.";
+"PROFILE_PROFILE_ANALYZER_STOP_ANALYSIS_MESSAGE" = "اسکن در حال انجام بدون ذخیرهٔ نتایج پایان می‌یابد.";
+"PROFILE_PROFILE_ANALYZER_STOP_ANALYSIS_TITLE" = "تحلیل متوقف شود؟";
 "PROFILE_PROFILE_ANALYZER_TAP_VIEW_RESULTS_TEXT" = "برای مشاهدهٔ نتایج ضربه بزنید";
 "PROFILE_PROFILE_ANALYZER_TRACK_VISITED_PROFILES_TEXT" = "ردیابی پروفایل‌های بازدیدشده";
 "PROFILE_PROFILE_ANALYZER_UNFOLLOWED_TEXT" = "شما آنفالو کردید";

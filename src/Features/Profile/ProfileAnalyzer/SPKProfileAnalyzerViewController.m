@@ -274,6 +274,11 @@ static NSString *const kSPKPAAutoRefreshBadgeItem = @"profile_analyzer_auto_refr
     [self.headerContainer addSubview:self.header];
     [self.header.scanButton addTarget:self action:@selector(scanTapped) forControlEvents:UIControlEventTouchUpInside];
     [self.header.scanButton setText:SPKL(@"PROFILE_PROFILE_ANALYZER_RUN_ANALYSIS_TEXT")];
+    // Tapping the busy button offers to stop the scan; the glyph says so.
+    self.header.scanButton.busyAccessoryImage = [SPKAssetUtils instagramIconNamed:@"circle_xmark_filled"
+                                                                       pointSize:18.0
+                                                                   renderingMode:UIImageRenderingModeAlwaysTemplate];
+    self.header.scanButton.busyAccessibilityHint = SPKL(@"PROFILE_PROFILE_ANALYZER_STOP_ANALYSIS_HINT");
 
     [NSLayoutConstraint activateConstraints:@[
         [self.header.topAnchor constraintEqualToAnchor:self.headerContainer.topAnchor],
@@ -500,8 +505,11 @@ static NSString *SPKPACompact(NSInteger n) {
 
 - (void)scanTapped {
     SPKProfileAnalyzerService *svc = [SPKProfileAnalyzerService sharedService];
-    if (svc.isRunning)
+    if (svc.isRunning) {
+        // Covers scans with no cancellable pill: auto refresh, or notifications turned off.
+        [self confirmStopScan];
         return;
+    }
     if (!self.selfPK.length)
         self.selfPK = [SPKUtils currentUserPK];
 
@@ -553,6 +561,22 @@ static NSString *SPKPACompact(NSInteger n) {
             [weakSelf loadCachedData];
             [weakSelf paintHeaderIdentity];
         }];
+}
+
+- (void)confirmStopScan {
+    [SPKIGAlertPresenter presentAlertFromViewController:self
+                                                  title:SPKL(@"PROFILE_PROFILE_ANALYZER_STOP_ANALYSIS_TITLE")
+                                                message:SPKL(@"PROFILE_PROFILE_ANALYZER_STOP_ANALYSIS_MESSAGE")
+                                                actions:@[
+                                                    [SPKIGAlertAction actionWithTitle:SPKL(@"ALERT_ACTION_CANCEL") style:SPKIGAlertActionStyleCancel handler:nil],
+                                                    [SPKIGAlertAction actionWithTitle:SPKL(@"ALERT_ACTION_STOP")
+                                                                                style:SPKIGAlertActionStyleDestructive
+                                                                              handler:^{
+                                                                                  SPKProfileAnalyzerService *svc = [SPKProfileAnalyzerService sharedService];
+                                                                                  if (svc.isRunning)
+                                                                                      [svc cancel];
+                                                                              }],
+                                                ]];
 }
 
 - (void)setScanning:(BOOL)scanning {

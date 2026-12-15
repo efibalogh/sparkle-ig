@@ -570,7 +570,7 @@ uploaded. Accounts with more than 13,000 total connections (followers + followin
 can't be analyzed because a single scan would hit Instagram's rate limits.
 
 ### Analyzer
-- **Open Profile Analyzer**: Dashboard with your profile header (avatar, @username, and posts/followers/following — your identity shows even before the first scan), a Scan Now/Again button that intermittently surfaces when you last analyzed, and the insight categories below.
+- **Open Profile Analyzer**: Dashboard with your profile header (avatar, @username, and posts/followers/following — your identity shows even before the first scan), a Scan Now/Again button that intermittently surfaces when you last analyzed (while any scan runs, manual or Auto Refresh, it shows a stop icon; tap it to stop the scan without saving results), and the insight categories below.
 - **Auto Refresh**: Scans again on its own when you open Instagram and your last scan is older than the interval you pick (**Every Day**, **Every 3 Days**, **Every Week**, **Every 2 Weeks**, or **Off**). Set per account under **Options**. It needs one manual scan first, waits until the launch has settled, pauses in Low Power Mode, and waits an hour before retrying a failed scan so it can't hammer Instagram's rate limits.
 - **Insights** (always available after a scan):
   - **Mutual Followers**: accounts you follow that also follow you.

@@ -2119,6 +2119,9 @@
 "PROFILE_PROFILE_ANALYZER_SERVICE_NO_ACTIVE_INSTAGRAM_SESSION_FOUND_TEXT" = "Δεν βρέθηκε ενεργή συνεδρία Instagram";
 "PROFILE_PROFILE_ANALYZER_SERVICE_TOO_MANY_CONNECTIONS_ANALYZE_TEXT" = "Πολλές συνδέσεις προς ανάλυση";
 "PROFILE_PROFILE_ANALYZER_STARTED_FOLLOWING_TEXT" = "Ξεκινήσατε την Παρακολούθηση";
+"PROFILE_PROFILE_ANALYZER_STOP_ANALYSIS_HINT" = "Διακόπτει τη σάρωση σε εξέλιξη.";
+"PROFILE_PROFILE_ANALYZER_STOP_ANALYSIS_MESSAGE" = "Η σάρωση σε εξέλιξη θα τερματιστεί χωρίς αποθήκευση αποτελεσμάτων.";
+"PROFILE_PROFILE_ANALYZER_STOP_ANALYSIS_TITLE" = "Διακοπή ανάλυσης;";
 "PROFILE_PROFILE_ANALYZER_TAP_VIEW_RESULTS_TEXT" = "Αγγίξτε για προβολή αποτελεσμάτων";
 "PROFILE_PROFILE_ANALYZER_TRACK_VISITED_PROFILES_TEXT" = "Παρακολούθηση επισκεπτόμενων προφίλ";
 "PROFILE_PROFILE_ANALYZER_UNFOLLOWED_TEXT" = "Σταματήσατε την Παρακολούθηση";

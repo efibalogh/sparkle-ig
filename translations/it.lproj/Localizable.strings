@@ -2119,6 +2119,9 @@
 "PROFILE_PROFILE_ANALYZER_SERVICE_NO_ACTIVE_INSTAGRAM_SESSION_FOUND_TEXT" = "Nessuna sessione Instagram attiva trovata";
 "PROFILE_PROFILE_ANALYZER_SERVICE_TOO_MANY_CONNECTIONS_ANALYZE_TEXT" = "Troppe connessioni da analizzare";
 "PROFILE_PROFILE_ANALYZER_STARTED_FOLLOWING_TEXT" = "Hai iniziato a seguire";
+"PROFILE_PROFILE_ANALYZER_STOP_ANALYSIS_HINT" = "Interrompe la scansione in corso.";
+"PROFILE_PROFILE_ANALYZER_STOP_ANALYSIS_MESSAGE" = "La scansione in corso terminerà senza salvare i risultati.";
+"PROFILE_PROFILE_ANALYZER_STOP_ANALYSIS_TITLE" = "Interrompere l'analisi?";
 "PROFILE_PROFILE_ANALYZER_TAP_VIEW_RESULTS_TEXT" = "Tocca per visualizzare i risultati";
 "PROFILE_PROFILE_ANALYZER_TRACK_VISITED_PROFILES_TEXT" = "Monitora profili visitati";
 "PROFILE_PROFILE_ANALYZER_UNFOLLOWED_TEXT" = "Hai smesso di seguire";

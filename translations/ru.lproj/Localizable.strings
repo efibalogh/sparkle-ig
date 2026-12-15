@@ -2119,6 +2119,9 @@
 "PROFILE_PROFILE_ANALYZER_SERVICE_NO_ACTIVE_INSTAGRAM_SESSION_FOUND_TEXT" = "Активная сессия Instagram не найдена";
 "PROFILE_PROFILE_ANALYZER_SERVICE_TOO_MANY_CONNECTIONS_ANALYZE_TEXT" = "Слишком много соединений для анализа";
 "PROFILE_PROFILE_ANALYZER_STARTED_FOLLOWING_TEXT" = "Вы начали следить";
+"PROFILE_PROFILE_ANALYZER_STOP_ANALYSIS_HINT" = "Останавливает текущее сканирование.";
+"PROFILE_PROFILE_ANALYZER_STOP_ANALYSIS_MESSAGE" = "Текущее сканирование завершится без сохранения результатов.";
+"PROFILE_PROFILE_ANALYZER_STOP_ANALYSIS_TITLE" = "Остановить анализ?";
 "PROFILE_PROFILE_ANALYZER_TAP_VIEW_RESULTS_TEXT" = "Коснитесь, чтобы просмотреть результаты";
 "PROFILE_PROFILE_ANALYZER_TRACK_VISITED_PROFILES_TEXT" = "Отслеживать посещённые профили";
 "PROFILE_PROFILE_ANALYZER_UNFOLLOWED_TEXT" = "Вы перестали следить";
