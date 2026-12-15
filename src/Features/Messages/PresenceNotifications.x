@@ -197,6 +197,53 @@ static void SPKPresenceHandleTypingStore(id store,
 
 %end
 
+// IG 459 rewrote the service in Swift and dropped the store's setter, so the hook
+// above no longer installs there. Every incoming typing update still enters through
+// these @objc entry points, which the realtime and delta dispatchers call through
+// the runtime. The store is read on the next main-queue turn so an update the
+// service applies asynchronously is already in it. The snapshot handler diffs
+// against the previous snapshot, so reading the same store twice is harmless.
+static void SPKPresenceScheduleTypingStoreRead(IGDirectTypingStatusService *service, NSString *source) {
+    if (!SPKPresenceNotificationsEnabled())
+        return;
+    __weak IGDirectTypingStatusService *weakService = service;
+    dispatch_async(dispatch_get_main_queue(), ^{
+        IGDirectTypingStatusService *strongService = weakService;
+        if (!strongService || ![strongService respondsToSelector:@selector(threadIdToTypingStatuses)])
+            return;
+        SPKPresenceHandleTypingStore(strongService.threadIdToTypingStatuses, nil, nil, source);
+    });
+}
+
+%group SPKPresenceTypingInbound
+
+%hook IGDirectTypingStatusService
+
+- (void)handleRealtimeOperationPayload:(id)payload envelopeData:(id)envelopeData loggingContext:(id)loggingContext {
+    %orig;
+    SPKPresenceScheduleTypingStoreRead(self, @"realtime");
+}
+
+- (void)irisDeltaHandlerDidApplyDelta:(id)delta {
+    %orig;
+    SPKPresenceScheduleTypingStoreRead(self, @"delta");
+}
+
+- (void)receiveMaisaOptimisticTypingStatus:(id)status {
+    %orig;
+    SPKPresenceScheduleTypingStoreRead(self, @"maisa");
+}
+
+- (BOOL)receiveMaisaOptimisticTypingStatus:(id)status waitBinding:(id)binding {
+    BOOL result = %orig;
+    SPKPresenceScheduleTypingStoreRead(self, @"maisa");
+    return result;
+}
+
+%end
+
+%end
+
 // Activity notifications are only posted while Instagram is in the background, so one
 // reaching this delegate means the app came back to the front in the moment between
 // the state check and delivery. Answering with no presentation options drops it: the
@@ -234,8 +281,13 @@ void SPKInstallPresenceNotificationsHooksIfEnabled(void) {
             %init(SPKPresenceUnified);
             SPKLog(@"Presence", @"[Sparkle Presence] Unified realtime path present, hooked");
         }
-        if (!%c(IGDirectTypingStatusService)) {
+        Class typingService = %c(IGDirectTypingStatusService);
+        if (!typingService) {
             SPKLog(@"Presence", @"[Sparkle Presence] IGDirectTypingStatusService unavailable, typing notifications inactive");
+        } else if (!class_getInstanceMethod(typingService, @selector(setThreadIdToTypingStatuses:))) {
+            // Each entry point is hooked only where this build has it.
+            %init(SPKPresenceTypingInbound);
+            SPKLog(@"Presence", @"[Sparkle Presence] Typing store setter gone, hooked inbound entry points");
         }
         SPKPresenceNoteStreamStarted();
         // Foregrounding is followed by IG replaying presence it already knew, which

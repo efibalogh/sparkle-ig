@@ -172,9 +172,9 @@ static inline void SPKLGRecord(SPKLGGate gate, NSInteger instagramValue, NSInteg
 // follow button, unlike swizzling individual getters.
 
 static Class SPKLiquidGlassNavHelperClass(void) {
-    Class c = objc_getClass("_TtC29IGLiquidGlassExperimentHelper39IGLiquidGlassNavigationExperimentHelper");
+    Class c = SPKCachedClass("_TtC29IGLiquidGlassExperimentHelper39IGLiquidGlassNavigationExperimentHelper");
     if (!c)
-        c = NSClassFromString(@"IGLiquidGlassExperimentHelper.IGLiquidGlassNavigationExperimentHelper");
+        c = SPKCachedClass("IGLiquidGlassExperimentHelper.IGLiquidGlassNavigationExperimentHelper");
     return c;
 }
 
@@ -202,9 +202,9 @@ static void SPKLiquidGlassCallOverrideBool(id target, SEL sel, BOOL value) {
 }
 
 static Class SPKLiquidGlassSwizzleToggleClass(void) {
-    Class c = objc_getClass("_TtC20IGLiquidGlassSwizzle26IGLiquidGlassSwizzleToggle");
+    Class c = SPKCachedClass("_TtC20IGLiquidGlassSwizzle26IGLiquidGlassSwizzleToggle");
     if (!c)
-        c = objc_getClass("IGLiquidGlassSwizzle.IGLiquidGlassSwizzleToggle");
+        c = SPKCachedClass("IGLiquidGlassSwizzle.IGLiquidGlassSwizzleToggle");
     return c;
 }
 
@@ -228,15 +228,42 @@ static void SPKLiquidGlassWriteGlobalFlag(BOOL enabled) {
     *flag = enabled;
 }
 
-// One forced write, unless the gate is left to Instagram.
-static void SPKLiquidGlassApplyOverride(SPKLGGate gate, id target, SEL sel, BOOL value) {
-    if (!target || ![target respondsToSelector:sel])
+// Writes a Swift Bool stored property through its ObjC-visible ivar. IG 459
+// dropped the @objc override setters for most navigation sub-gates, but the
+// backing fields stayed and Swift reads them directly.
+static BOOL SPKLiquidGlassWriteStoredBool(id target, const char *field, BOOL value, BOOL *previous) {
+    if (!target || !field)
+        return NO;
+    Ivar ivar = class_getInstanceVariable(object_getClass(target), field);
+    if (!ivar)
+        return NO;
+    uint8_t *storage = (uint8_t *)(__bridge void *)target + ivar_getOffset(ivar);
+    if (previous)
+        *previous = *storage != 0;
+    *storage = value ? 1 : 0;
+    return YES;
+}
+
+// One forced write, unless the gate is left to Instagram. Uses the override
+// setter where the build has it, otherwise the stored field behind it.
+static void SPKLiquidGlassApplyOverride(SPKLGGate gate, id target, SEL sel, const char *field, BOOL value) {
+    if (!target)
+        return;
+    BOOL hasSetter = [target respondsToSelector:sel];
+    BOOL hasField = field && class_getInstanceVariable(object_getClass(target), field) != NULL;
+    if (!hasSetter && !hasField)
         return;
     sSPKLGInstalled[gate] = YES;
     if (SPKLGIsSkipped(gate))
         return;
-    SPKLiquidGlassCallOverrideBool(target, sel, value);
-    SPKLGRecord(gate, -1, value);
+    if (hasSetter) {
+        SPKLiquidGlassCallOverrideBool(target, sel, value);
+        SPKLGRecord(gate, -1, value);
+        return;
+    }
+    BOOL previous = NO;
+    if (SPKLiquidGlassWriteStoredBool(target, field, value, &previous))
+        SPKLGRecord(gate, previous, value);
 }
 
 // Writes the forced state into every place Instagram keeps it: the global flag,
@@ -255,13 +282,13 @@ extern "C" void SPKApplyLiquidGlassExperimentOverridesIfEnabled(void) {
     }
     BOOL on = mode == SPKLiquidGlassModeOn;
     SPKLiquidGlassWriteGlobalFlag(on);
-    SPKLiquidGlassApplyOverride(SPKLGGateToggleSetIsEnabled, SPKLiquidGlassSharedSingleton(SPKLiquidGlassSwizzleToggleClass()), @selector(setIsEnabled:), on);
-    SPKLiquidGlassApplyOverride(SPKLGGateNavOverrideIsEnabled, nav, @selector(overrideIsEnabled:), on);
-    SPKLiquidGlassApplyOverride(SPKLGGateNavOverrideRenderingOptimization, nav, @selector(overrideIsGlassRenderingOptimizationEnabled:), on);
-    SPKLiquidGlassApplyOverride(SPKLGGateNavOverrideLegibilityBlur, nav, @selector(overrideIsLegibilityBlurEnabled:), on);
-    SPKLiquidGlassApplyOverride(SPKLGGateNavOverrideSegmentedTabsGlassDisabled, nav, @selector(overrideIsProfileSegmentedTabsGlassDisabled:), !on);
-    SPKLiquidGlassApplyOverride(SPKLGGateNavOverrideBrowserChromeGlassDisabled, nav, @selector(overrideIsBrowserChromeGlassDisabled:), !on);
-    SPKLiquidGlassApplyOverride(SPKLGGateNavOverrideOtherNavBarHeight, nav, @selector(overrideIsProfileOtherNavBarHeightMatchSelf:), on);
+    SPKLiquidGlassApplyOverride(SPKLGGateToggleSetIsEnabled, SPKLiquidGlassSharedSingleton(SPKLiquidGlassSwizzleToggleClass()), @selector(setIsEnabled:), NULL, on);
+    SPKLiquidGlassApplyOverride(SPKLGGateNavOverrideIsEnabled, nav, @selector(overrideIsEnabled:), "enabled", on);
+    SPKLiquidGlassApplyOverride(SPKLGGateNavOverrideRenderingOptimization, nav, @selector(overrideIsGlassRenderingOptimizationEnabled:), "glassRenderingOptimizationEnabled", on);
+    SPKLiquidGlassApplyOverride(SPKLGGateNavOverrideLegibilityBlur, nav, @selector(overrideIsLegibilityBlurEnabled:), "legibilityBlurEnabled", on);
+    SPKLiquidGlassApplyOverride(SPKLGGateNavOverrideSegmentedTabsGlassDisabled, nav, @selector(overrideIsProfileSegmentedTabsGlassDisabled:), "profileSegmentedTabsGlassDisabled", !on);
+    SPKLiquidGlassApplyOverride(SPKLGGateNavOverrideBrowserChromeGlassDisabled, nav, @selector(overrideIsBrowserChromeGlassDisabled:), "browserChromeGlassDisabled", !on);
+    SPKLiquidGlassApplyOverride(SPKLGGateNavOverrideOtherNavBarHeight, nav, @selector(overrideIsProfileOtherNavBarHeightMatchSelf:), "profileOtherNavBarHeightMatchSelf", on);
     SPKLog(@"LiquidGlass", @"Applied forced Liquid Glass state on=%d", on);
 }
 

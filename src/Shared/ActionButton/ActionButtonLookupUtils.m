@@ -1029,6 +1029,10 @@ id SPKDirectCurrentMessageFromController(UIViewController *controller) {
         dataSource = SPKKVCObject(controller, @"dataSource");
 
     id message = [SPKUtils getIvarForObj:dataSource name:"_currentMessage"];
+    // The Swift data sources (view-mode-aware on 458, paged on 459) store it
+    // without the underscore and have no getter for KVC to find.
+    if (!message)
+        message = [SPKUtils getIvarForObj:dataSource name:"currentMessage"];
     if (!message)
         message = SPKKVCObject(dataSource, @"currentMessage");
 
