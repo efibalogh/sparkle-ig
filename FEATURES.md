@@ -555,7 +555,7 @@ Every surface has the same **Filter Mode**: `All` saves everything except what y
 
 ### Audio
 - **Audio Downloads**: Adds audio actions (save/share/copy download URL) to supported media.
-- **Audio Page Button**: Adds an action button to the music/audio page.
+- **Audio Page Button**: Adds an action button to the music/audio page. On the redesigned page it is a glass circle beside the bookmark and more buttons, shows the default action's icon, and hides with them when the header collapses.
 - **Audio Page Default Action**: Default tap action for the audio page button: `Save Audio to Files`, `Share Audio`, `Save Audio to Gallery`, `Play Audio`, `Copy Audio Download URL`, or `None`.
 
 ---
