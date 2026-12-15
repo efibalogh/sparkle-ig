@@ -215,13 +215,21 @@ static void SPKInstallStoriesActionButton(UIView *overlayView) {
     }
 
     CGFloat size = 44.0;
-    CGRect expectedFrame = SPKStoryFloatingButtonFrame(overlayView, size);
+    CGRect expectedFrame;
+    {
+        SPK_PERF_SCOPE(@"StoriesActionButton.frame");
+        expectedFrame = SPKStoryFloatingButtonFrame(overlayView, size);
+    }
     if (CGRectIsEmpty(expectedFrame)) {
         [button removeFromSuperview];
         return;
     }
 
-    id currentMedia = SPKStoryMediaFromOverlay(overlayView);
+    id currentMedia;
+    {
+        SPK_PERF_SCOPE(@"StoriesActionButton.media");
+        currentMedia = SPKStoryMediaFromOverlay(overlayView);
+    }
     id lastMedia = button ? objc_getAssociatedObject(button, kSPKStoriesActionButtonMediaKey) : nil;
 
     // CRITICAL (iOS 26 menu morph): while the menu opens or closes UIKit hides the
@@ -235,11 +243,12 @@ static void SPKInstallStoriesActionButton(UIView *overlayView) {
         // rebuilds the comments and footer area (returning to a story with
         // comments), which then draws over the button and darkens it. Stay on
         // top on every pass, like the other story buttons, except mid-morph.
-        if (!button.hidden && button.alpha > 0.01 && overlayView.subviews.lastObject != button)
-            [overlayView bringSubviewToFront:button];
+        if (!button.hidden && button.alpha > 0.01)
+            SPKStoryKeepButtonAboveInstagramViews(overlayView, button);
         return;
     }
 
+    SPK_PERF_SCOPE(@"StoriesActionButton.reconfigure");
     button = SPKActionButtonWithTag(overlayView, kSPKStoriesActionButtonTag);
     button.translatesAutoresizingMaskIntoConstraints = YES;
     SPKConfigureActionButton(button, SPKStoriesActionContext(overlayView));

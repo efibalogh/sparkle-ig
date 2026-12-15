@@ -73,6 +73,13 @@ FOUNDATION_EXPORT Class _Nullable SPKStoryViewerItemSeenReporterClass(void);
 /// to it via `%init(Group, BareName = SPKResolveIGClass(@"Module.Class", @"BareName"))`.
 FOUNDATION_EXPORT Class _Nullable SPKResolveIGClass(NSString *qualified, NSString *_Nullable legacy);
 
+/// objc_getClass with the answer cached for the life of the process, misses
+/// included. A runtime name that is not registered (a Swift `_TtC...` name a newer
+/// IG build dropped, or a `Module.Class` spelling) makes the runtime fall back to a
+/// Swift metadata search that costs milliseconds and is never cached, so any lookup
+/// that can run from layout, scrolling or menu building must go through this.
+FOUNDATION_EXPORT Class _Nullable SPKCachedClass(const char *name);
+
 /// The Swift DM inbox view controller: IGDirectInboxSwiftViewController on IG 439-451,
 /// renamed to the IGDirectInboxViewController module on 452, where it replaced the
 /// ObjC class outright.

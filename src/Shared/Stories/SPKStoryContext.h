@@ -23,6 +23,10 @@ extern "C" {
 void SPKStorySetActiveOverlay(UIView *_Nullable overlayView);
 UIView *_Nullable SPKStoryActiveOverlay(void);
 SPKStoryContext *_Nullable SPKStoryContextFromOverlay(UIView *_Nullable overlayView);
+/// Wraps the overlay's -layoutSubviews so every Sparkle hook in one layout pass
+/// shares a single story context. Install after all other overlay layout hooks so
+/// it is the outermost one; hooks installed later simply build their own context.
+void SPKInstallStoryOverlayLayoutPassScope(void);
 SPKStoryContext *_Nullable SPKStoryContextFromView(UIView *_Nullable view);
 SPKStoryContext *_Nullable SPKStoryContextFromMedia(id _Nullable media);
 BOOL SPKStoryMarkContextAsSeen(SPKStoryContext *_Nullable context);

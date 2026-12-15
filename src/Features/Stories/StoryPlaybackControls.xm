@@ -441,7 +441,7 @@ static void SPKStoryPlaybackInstallButton(UIView *overlayView) {
     SPKApplyButtonStyle(button, SPKActionButtonSourceDirect);
     SPKStoryApplyDynamicRangeToButton(button);
     SPKStoryPlaybackUpdateButtonContent(button, videoView);
-    [overlayView bringSubviewToFront:button];
+    SPKStoryKeepButtonAboveInstagramViews(overlayView, button);
 
     SPKStoryPlaybackFooterObserver *observer = objc_getAssociatedObject(overlayView, kSPKStoryPlaybackFooterObserverAssocKey);
     if (!observer) {

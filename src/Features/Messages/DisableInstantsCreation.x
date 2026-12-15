@@ -117,7 +117,7 @@ static BOOL SPKQuickSnapSkipCameraAfterViewingEnabled(void) {
 static UIView *SPKQuickSnapFindCaptureButton(UIView *root);
 
 static BOOL SPKQuickSnapViewIsModernControlView(UIView *view) {
-    Class controlClass = NSClassFromString(@"_TtC34IGQuickSnapCameraControlController28IGQuickSnapCameraControlView");
+    Class controlClass = SPKCachedClass("_TtC34IGQuickSnapCameraControlController28IGQuickSnapCameraControlView");
     if (!controlClass)
         return NO;
     for (UIView *candidate = view; candidate; candidate = candidate.superview) {

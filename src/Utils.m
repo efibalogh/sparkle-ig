@@ -16,6 +16,7 @@
 #import "Networking/SPKInstagramAPI.h"
 #import "Shared/UI/SPKNotificationCenter.h"
 #import <objc/message.h>
+#import <os/lock.h>
 #import <objc/runtime.h>
 
 NSString *const kSPKPrefPerAccountSettings = @"general_per_account_settings";
@@ -410,15 +411,46 @@ static BOOL SPKPagerWantsRightwardDrag(UIView *root, CGPoint point) {
 
 @end
 
+Class SPKCachedClass(const char *name) {
+    if (!name || !name[0])
+        return Nil;
+    static NSMutableDictionary<NSString *, id> *cache;
+    static os_unfair_lock lock = OS_UNFAIR_LOCK_INIT;
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        cache = [NSMutableDictionary dictionary];
+    });
+    NSString *key = @(name);
+    if (!key)
+        return Nil;
+    os_unfair_lock_lock(&lock);
+    id cached = cache[key];
+    os_unfair_lock_unlock(&lock);
+    if (cached)
+        return cached == (id)[NSNull null] ? Nil : (Class)cached;
+
+    // Looked up outside the lock: a Swift metadata search can call back into the
+    // runtime, and two threads racing here just store the same answer.
+    Class cls = objc_getClass(name);
+    // A Swift "Module.Class" spelling resolves through NSClassFromString, which
+    // mangles it first; keep that path so callers resolve exactly what it did.
+    if (!cls && strchr(name, '.'))
+        cls = NSClassFromString(key);
+    os_unfair_lock_lock(&lock);
+    cache[key] = cls ?: (id)[NSNull null];
+    os_unfair_lock_unlock(&lock);
+    return cls;
+}
+
 Class SPKReelsVerticalUFIClass(void) {
     // IG 436+ : Swift-mangled name (module + class both "IGSundialViewerVerticalUFI").
-    Class cls = objc_getClass("_TtC26IGSundialViewerVerticalUFI26IGSundialViewerVerticalUFI");
+    Class cls = SPKCachedClass("_TtC26IGSundialViewerVerticalUFI26IGSundialViewerVerticalUFI");
     // IG <=435 : class exposed to ObjC under its plain name.
     if (!cls)
-        cls = objc_getClass("IGSundialViewerVerticalUFI");
+        cls = SPKCachedClass("IGSundialViewerVerticalUFI");
     // Defensive: demangled "Module.Class" form some runtimes report.
     if (!cls)
-        cls = objc_getClass("IGSundialViewerVerticalUFI.IGSundialViewerVerticalUFI");
+        cls = SPKCachedClass("IGSundialViewerVerticalUFI.IGSundialViewerVerticalUFI");
     return cls;
 }
 
@@ -435,8 +467,8 @@ Class SPKStoryViewerItemSeenReporterClass(void) {
 Class SPKResolveIGClass(NSString *qualified, NSString *legacy) {
     Class c = Nil;
     if (qualified.length) {
-        // NSClassFromString demangles a Swift "Module.Class" spelling (IG 436+).
-        c = NSClassFromString(qualified);
+        // The runtime demangles a Swift "Module.Class" spelling (IG 436+).
+        c = SPKCachedClass(qualified.UTF8String);
         if (!c) {
             // Fall back to building the mangled _TtC<len><Module><len><Class> symbol.
             NSArray<NSString *> *p = [qualified componentsSeparatedByString:@"."];
@@ -444,13 +476,13 @@ Class SPKResolveIGClass(NSString *qualified, NSString *legacy) {
                 NSString *m = p[0], *n = p[1];
                 NSString *mangled = [NSString stringWithFormat:@"_TtC%lu%@%lu%@",
                                                                (unsigned long)m.length, m, (unsigned long)n.length, n];
-                c = objc_getClass(mangled.UTF8String);
+                c = SPKCachedClass(mangled.UTF8String);
             }
         }
     }
     // IG <=435 : plain ObjC name.
     if (!c && legacy.length)
-        c = NSClassFromString(legacy);
+        c = SPKCachedClass(legacy.UTF8String);
     return c;
 }
 

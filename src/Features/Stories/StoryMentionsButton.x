@@ -4,6 +4,7 @@
 
 #import "../../AssetUtils.h"
 #import "../../InstagramHeaders.h"
+#import "../../Shared/Stories/SPKStoryButtonPlacement.h"
 #import "../../Shared/Stories/SPKStoryDynamicRange.h"
 #import "../../Shared/Stories/SPKStoryMentions.h"
 #import "../../Shared/UI/SPKChrome.h"
@@ -219,7 +220,7 @@ void SPKUpdateStoryMentionsButton(UIView *overlayView, CGFloat x, CGFloat y, CGF
     mentionsButton.accessibilityValue = SPKStoryMentionsLocalizedNumber(mentionCount);
 
     mentionsButton.frame = CGRectMake(x, y, size, size);
-    [overlayView bringSubviewToFront:mentionsButton];
+    SPKStoryKeepButtonAboveInstagramViews(overlayView, mentionsButton);
 }
 
 %group SPKStoryMentionsButtonHooks

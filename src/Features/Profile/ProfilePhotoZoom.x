@@ -100,7 +100,7 @@ static NSURL *SPKImageURLFromViewHierarchy(UIView *view) {
 
 // Demangled: IGProfileStoryViewerPresenter.IGProfileStoryPresenter
 static Class SPKProfileStoryPresenterClass(void) {
-    return objc_getClass("_TtC29IGProfileStoryViewerPresenter23IGProfileStoryPresenter");
+    return SPKCachedClass("_TtC29IGProfileStoryViewerPresenter23IGProfileStoryPresenter");
 }
 
 // Zoom only applies to the profile page header. Avatars elsewhere (explore,

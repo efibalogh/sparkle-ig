@@ -114,12 +114,12 @@ static inline BOOL SPKUnlockStoryPreviewEnabled(void) {
 // wrapped Swift enum is not readable from Obj-C, so upsell and first-run
 // education are not told apart; both become the real peek.
 static Class SPKStoryPeekModeClass(void) {
-    return objc_getClass("_TtC31IGConsumerSubsStoryPeekManaging31IGConsumerSubsStoryPeekModeObjc");
+    return SPKCachedClass("_TtC31IGConsumerSubsStoryPeekManaging31IGConsumerSubsStoryPeekModeObjc");
 }
 
 // Demangled: IGConsumerSubsStoryPeekManaging.IGConsumerSubsStoryPeekEligibilityDecision
 static Class SPKStoryPeekDecisionClass(void) {
-    Class cls = objc_getClass("_TtC31IGConsumerSubsStoryPeekManaging42IGConsumerSubsStoryPeekEligibilityDecision");
+    Class cls = SPKCachedClass("_TtC31IGConsumerSubsStoryPeekManaging42IGConsumerSubsStoryPeekEligibilityDecision");
     return [cls instancesRespondToSelector:@selector(initWithIsPeekEligible:isUpsellEligible:)] ? cls : Nil;
 }
 

@@ -256,7 +256,7 @@ static UICollectionViewCell *SPKReelsOwnEnclosingCell(UIView *view) {
     Class videoCellClass = NSClassFromString(@"IGSundialViewerVideoCell");
     Class photoCellClass = NSClassFromString(@"IGSundialViewerPhotoCell");
     // Server-gated Swift twin of the photo cell; it does not subclass the ObjC one.
-    Class swiftPhotoCellClass = NSClassFromString(@"_TtC24IGSundialViewerPhotoCell29IGSundialViewerPhotoCellSwift");
+    Class swiftPhotoCellClass = SPKCachedClass("_TtC24IGSundialViewerPhotoCell29IGSundialViewerPhotoCellSwift");
     UIView *current = view;
     for (NSInteger depth = 0; current && depth < 25; depth++) {
         if ((carouselClass && [current isKindOfClass:carouselClass]) ||

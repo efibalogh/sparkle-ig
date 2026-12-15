@@ -3,6 +3,7 @@
 
 #import <objc/message.h>
 #import <objc/runtime.h>
+#import <substrate.h>
 
 #import "../../Networking/SPKInstagramAPI.h"
 #import "../../Shared/UI/SPKMediaChrome.h"
@@ -279,9 +280,56 @@ static id SPKStoryItemSeenReporter(id sectionController, id viewerController) {
     return [reporter respondsToSelector:reportSelector] ? reporter : nil;
 }
 
+#pragma mark - Overlay layout pass memo
+
+// Every Sparkle story button hooks the overlay's -layoutSubviews and each one
+// needs the story context, and Instagram lays the overlay out many times a second
+// while a story plays. The pass scope below wraps all of those hooks: Instagram's
+// own layout runs first, innermost, and after it only Sparkle code runs on the same
+// stack, so the story on screen cannot change mid-pass and one context serves every
+// hook. Outside a pass (taps, menus, async work) contexts are always built fresh.
+static NSUInteger sSPKStoryOverlayLayoutDepth = 0;
+static NSMutableDictionary<NSValue *, id> *sSPKStoryOverlayPassContexts;
+
+static SPKStoryContext *SPKStoryContextBuildFromOverlay(UIView *overlayView);
+
 SPKStoryContext *SPKStoryContextFromOverlay(UIView *overlayView) {
     if (!overlayView)
         return nil;
+    if (sSPKStoryOverlayLayoutDepth == 0 || ![NSThread isMainThread])
+        return SPKStoryContextBuildFromOverlay(overlayView);
+
+    NSValue *key = [NSValue valueWithNonretainedObject:overlayView];
+    id memo = sSPKStoryOverlayPassContexts[key];
+    if (memo)
+        return memo == (id)NSNull.null ? nil : memo;
+    SPKStoryContext *context = SPKStoryContextBuildFromOverlay(overlayView);
+    if (!sSPKStoryOverlayPassContexts)
+        sSPKStoryOverlayPassContexts = [NSMutableDictionary dictionary];
+    sSPKStoryOverlayPassContexts[key] = context ?: (id)NSNull.null;
+    return context;
+}
+
+static void (*orig_SPKStoryOverlayLayoutSubviews)(UIView *, SEL);
+static void hook_SPKStoryOverlayLayoutSubviews(UIView *self, SEL _cmd) {
+    sSPKStoryOverlayLayoutDepth++;
+    orig_SPKStoryOverlayLayoutSubviews(self, _cmd);
+    if (--sSPKStoryOverlayLayoutDepth == 0)
+        [sSPKStoryOverlayPassContexts removeAllObjects];
+}
+
+void SPKInstallStoryOverlayLayoutPassScope(void) {
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        Class overlayClass = objc_getClass("IGStoryFullscreenOverlayView");
+        if (!overlayClass || !class_getInstanceMethod(overlayClass, @selector(layoutSubviews)))
+            return;
+        MSHookMessageEx(overlayClass, @selector(layoutSubviews), (IMP)hook_SPKStoryOverlayLayoutSubviews,
+                        (IMP *)&orig_SPKStoryOverlayLayoutSubviews);
+    });
+}
+
+static SPKStoryContext *SPKStoryContextBuildFromOverlay(UIView *overlayView) {
     SPKStoryContext *context = [[SPKStoryContext alloc] init];
     context.overlayView = overlayView;
     context.viewerController = SPKStoryViewerControllerFromOverlay(overlayView);
@@ -799,13 +847,16 @@ BOOL SPKStoryEyeButtonTogglesSeenReceipts(void) {
 }
 
 Class SPKStorySwiftViewerControllerClass(void) {
-    return objc_getClass("_TtC32IGStoryViewerViewControllerSwift32IGStoryViewerViewControllerSwift");
+    // Cached: this runs for every responder walked from an overlay during layout,
+    // and on 459+ (where the twin is gone and the viewer itself is Swift) an
+    // uncached miss is a full Swift metadata search each time.
+    return SPKCachedClass("_TtC32IGStoryViewerViewControllerSwift32IGStoryViewerViewControllerSwift");
 }
 
 BOOL SPKStoryObjectIsViewerController(id object) {
     if (!object)
         return NO;
-    Class viewerClass = objc_getClass("IGStoryViewerViewController");
+    Class viewerClass = SPKCachedClass("IGStoryViewerViewController");
     if (viewerClass && [object isKindOfClass:viewerClass])
         return YES;
     Class swiftViewerClass = SPKStorySwiftViewerControllerClass();

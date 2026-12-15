@@ -22,6 +22,7 @@ FOUNDATION_EXPORT void SPKInstallStoryPlaybackControlsHooksIfEnabled(void);
 FOUNDATION_EXPORT void SPKInstallHideAudioUnavailableToastHooksIfEnabled(void);
 FOUNDATION_EXPORT void SPKInstallHideMetaAIStoryCameraHooksIfNeeded(void);
 FOUNDATION_EXPORT void SPKInstallStoryAutoSaveHooksIfEnabled(void);
+FOUNDATION_EXPORT void SPKInstallStoryOverlayLayoutPassScope(void);
 FOUNDATION_EXPORT void SPKInstallDirectAutoSaveHooksIfEnabled(void);
 FOUNDATION_EXPORT void SPKInstallMessagesActionButtonHooksIfEnabled(void);
 FOUNDATION_EXPORT void SPKInstallAggregatedMediaActionButtonHooksIfEnabled(void);
@@ -287,6 +288,8 @@ void SPKInstallStorySurfaceHooksIfNeeded(void) {
     SPK_INSTALL(SPKInstallHideViewerPlusButtonHooksIfEnabled);
     SPK_INSTALL(SPKInstallSearchStoryViewersHooksIfEnabled);
     SPK_INSTALL(SPKInstallStoryVideoStickerHooksIfEnabled);
+    // Last, so it wraps every overlay layout hook installed above.
+    SPK_INSTALL(SPKInstallStoryOverlayLayoutPassScope);
 }
 
 void SPKInstallReelsSurfaceHooksIfNeeded(void) {

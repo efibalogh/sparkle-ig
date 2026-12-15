@@ -412,7 +412,7 @@ UIView *SPKActiveStoryOverlayForInteractions(void) {
 
     if (showSeenButton && seenButton) {
         seenButton.frame = CGRectMake(nextX, y, size, size);
-        [overlayView bringSubviewToFront:seenButton];
+        SPKStoryKeepButtonAboveInstagramViews(overlayView, seenButton);
         nextX -= (size - spacingReduction);
     } else if (seenButton) {
         [seenButton removeFromSuperview];

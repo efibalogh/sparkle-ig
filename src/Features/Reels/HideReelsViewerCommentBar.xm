@@ -55,7 +55,7 @@ static CGFloat SPKCommentContentViewTabBarInset(UIView *view) {
 }
 
 static BOOL SPKModernReelsViewerBarIsCommentBar(_TtC19IGSundialFeedFooter24IGSundialViewerBottomBar *bar) {
-    Class commentConfigClass = NSClassFromString(@"_TtC19IGSundialFeedFooter37IGSundialViewerBottomBarCommentConfig");
+    Class commentConfigClass = SPKCachedClass("_TtC19IGSundialFeedFooter37IGSundialViewerBottomBarCommentConfig");
     return commentConfigClass && [bar.config isKindOfClass:commentConfigClass];
 }
 
