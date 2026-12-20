@@ -134,6 +134,12 @@ static id SPKDirectInboxMenuViewModelForIndexPath(id controller, id indexPath) {
     return viewModel;
 }
 
+static SPKDirectInboxPreviewFallback SPKDirectInboxMenuPreviewFallback;
+
+void SPKDirectInboxMenuSetPreviewFallback(SPKDirectInboxPreviewFallback fallback) {
+    SPKDirectInboxMenuPreviewFallback = [fallback copy];
+}
+
 static id SPKDirectInboxMenuWrapConfigurationForViewModel(id viewModel, id configuration) {
     if (SPKDirectInboxMenuEntries.count == 0 && SPKDirectInboxMenuTransformerEntries.count == 0)
         return configuration;
@@ -223,8 +229,18 @@ static id SPKDirectInboxMenuWrapConfigurationForViewModel(id viewModel, id confi
         return [baseMenu menuByReplacingChildren:children];
     };
 
+    SPKDirectInboxPreviewFallback previewFallback = SPKDirectInboxMenuPreviewFallback;
+    UIContextMenuContentPreviewProvider wrappedPreview = originalPreview;
+    if (previewFallback) {
+        // Instagram always passes a provider and decides inside it, so the fallback
+        // has to wait for its answer rather than look for a missing block.
+        wrappedPreview = ^UIViewController * {
+            return (originalPreview ? originalPreview() : nil) ?: previewFallback(context);
+        };
+    }
+
     return [UIContextMenuConfiguration configurationWithIdentifier:originalIdentifier
-                                                  previewProvider:originalPreview
+                                                  previewProvider:wrappedPreview
                                                    actionProvider:wrappedProvider];
 }
 

@@ -11,6 +11,9 @@ NS_ASSUME_NONNULL_BEGIN
 typedef NSArray<UIMenuElement *> *_Nullable (^SPKDirectInboxMenuProvider)(SPKDirectThreadContext *context, id viewModel);
 typedef UIMenu *_Nullable (^SPKDirectInboxMenuTransformer)(SPKDirectThreadContext *context, id viewModel, UIMenu *menu);
 
+/// Builds the preview shown above a thread's long-press menu, or nil for none.
+typedef UIViewController *_Nullable (^SPKDirectInboxPreviewFallback)(SPKDirectThreadContext *context);
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -32,6 +35,10 @@ void SPKDirectInboxMenuRegisterProvider(NSString *identifier, NSInteger order, S
 /// before Sparkle's own sections are inserted. Returning nil or an invalid menu
 /// leaves the previous menu untouched.
 void SPKDirectInboxMenuRegisterTransformer(NSString *identifier, NSInteger order, SPKDirectInboxMenuTransformer transformer);
+
+/// Registers the preview used when Instagram's own menu comes without one. It runs
+/// only after Instagram's preview provider returned nil. A later call replaces it.
+void SPKDirectInboxMenuSetPreviewFallback(SPKDirectInboxPreviewFallback fallback);
 
 /// Installs the shared hook. Idempotent, and safe to call before any provider is
 /// registered: with no providers the menu is returned untouched.

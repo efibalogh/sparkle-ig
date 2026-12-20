@@ -1,6 +1,7 @@
 #import "../../InstagramHeaders.h"
 #import "../../Utils.h"
 #import "../../Shared/Messages/SPKDirectInboxMenu.h"
+#import "../../Shared/MobileConfig/SPKMobileConfigOverrides.h"
 #import <objc/runtime.h>
 
 // "Message Preview" (peek a DM thread from the inbox without sending read receipts)
@@ -195,6 +196,18 @@ static id SPKMessagePreviewController(id threadId, id session) {
 
 %end
 
+// The inbox builds a thread's context menu only when tab swiping is on or config
+// 70689 param 0 is true. With both off it returns no configuration: the old action
+// sheet appears, there is nothing to attach a preview to, and lifting the finger
+// counts as a tap that opens the chat. Read on every long press, so the preference
+// applies live.
+static void SPKMessagePreviewForceInboxContextMenu(void) {
+    SPKMobileConfigParamSpec spec = {0, SPKMobileConfigParamTypeBool};
+    unsigned long long param = 0;
+    if (SPKMobileConfigResolveParams(70689, &spec, 1, &param))
+        SPKMobileConfigOverrideBool(param, @"msgs_unlock_preview", YES);
+}
+
 void SPKInstallUnlockMessagePreviewHooksIfEnabled(void) {
     // Check if the eligibility class exists in the current Instagram runtime
     if (NSClassFromString(@"_TtC29IGConsumerSubsDirectChatPeeks39IGConsumerSubsDirectChatPeekEligibility") == nil) {
@@ -210,6 +223,13 @@ void SPKInstallUnlockMessagePreviewHooksIfEnabled(void) {
             (void)viewModel;
             return SPKUnlockMessagePreviewEnabled() ? SPKMessagePreviewMenuByRemovingUpsell(menu) : menu;
         });
+        // Instagram checks the subscription and the upsell before it asks for a preview
+        // controller, in Swift calls no hook reaches. An account offered neither gets
+        // nil without the hooks above ever running.
+        SPKDirectInboxMenuSetPreviewFallback(^UIViewController *(SPKDirectThreadContext *context) {
+            return SPKMessagePreviewController(context.threadId, [SPKUtils activeUserSession]);
+        });
+        SPKMessagePreviewForceInboxContextMenu();
         SPKDirectInboxMenuInstallHooksIfNeeded();
     });
 }
