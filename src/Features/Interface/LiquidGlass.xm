@@ -44,12 +44,9 @@ typedef NS_ENUM(NSInteger, SPKLGGate) {
     SPKLGGateToggleIsEnabled,
     SPKLGGateNavIsEnabled,
     SPKLGGateNavIsHomeFeedHeaderEnabled,
-    SPKLGGateNavRenderingOptimization,
-    SPKLGGateNavLegibilityBlur,
     SPKLGGateNavBrowserChromeGlass,
     SPKLGGateNavSegmentedTabsGlassDisabled,
     SPKLGGateNavOtherNavBarHeight,
-    SPKLGGateLauncherContentStylePinning,
     SPKLGGateLauncherEaseInOutBlur,
     SPKLGGateLauncherCGContextBlur,
     SPKLGGateLauncherSystemDefaultGlass,
@@ -60,7 +57,6 @@ typedef NS_ENUM(NSInteger, SPKLGGate) {
     SPKLGGateAlertActionEnableGlass,
     SPKLGGateFloatingTabBar,
     SPKLGGateTabBarDynamicSizing,
-    SPKLGGateTabBarEnhancedDynamicSizing,
     SPKLGGateTabBarViewPointFix,
     SPKLGGateTabBarStyle,
     SPKLGGateCount
@@ -80,12 +76,9 @@ static const char *const kSPKLGGateNames[SPKLGGateCount][2] = {
     {"Navigation", "SwizzleToggle isEnabled"},
     {"Navigation", "Nav isEnabled"},
     {"Navigation", "Nav isHomeFeedHeaderEnabled"},
-    {"Navigation", "Nav isGlassRenderingOptimizationEnabled"},
-    {"Navigation", "Nav isLegibilityBlurEnabled"},
     {"Navigation", "Nav isBrowserChromeGlassEnabled"},
     {"Navigation", "Nav isProfileSegmentedTabsGlassDisabled"},
     {"Navigation", "Nav isProfileOtherNavBarHeightMatchSelf"},
-    {"Launcher config", "isLiquidGlassNavigationContentStylePinningEnabled"},
     {"Launcher config", "isLiquidGlassEaseInOutBlurEnabled"},
     {"Launcher config", "isLiquidGlassCGContextBlurEnabled"},
     {"Launcher config", "isSystemDefaultGlassEnabled"},
@@ -96,7 +89,6 @@ static const char *const kSPKLGGateNames[SPKLGGateCount][2] = {
     {"Components", "IGDSAlertDialogActionButton enableLiquidGlass"},
     {"Tab bar", "IGFloatingTabBarEnabled"},
     {"Tab bar", "IGTabBarDynamicSizingEnabled"},
-    {"Tab bar", "IGTabBarEnhancedDynamicSizingEnabled"},
     {"Tab bar", "IGTabBarViewPointFixEnabled"},
     {"Tab bar", "IGTabBarStyleForLauncherSet"},
 };
@@ -327,8 +319,6 @@ static void hook_alertActionButton_enableLiquidGlass(id self, SEL _cmd) {
 // same state the writes above store.
 static void SPKInstallLiquidGlassForcedGetterHooks(BOOL on) {
     Class nav = SPKLiquidGlassNavHelperClass();
-    SPKLiquidGlassForceBoolGetter(SPKLGGateNavRenderingOptimization, nav, @selector(isGlassRenderingOptimizationEnabled), on);
-    SPKLiquidGlassForceBoolGetter(SPKLGGateNavLegibilityBlur, nav, @selector(isLegibilityBlurEnabled), on);
     SPKLiquidGlassForceBoolGetter(SPKLGGateNavBrowserChromeGlass, nav, @selector(isBrowserChromeGlassEnabled), on);
     SPKLiquidGlassForceBoolGetter(SPKLGGateNavSegmentedTabsGlassDisabled, nav, @selector(isProfileSegmentedTabsGlassDisabled), !on);
     SPKLiquidGlassForceBoolGetter(SPKLGGateNavOtherNavBarHeight, nav, @selector(isProfileOtherNavBarHeightMatchSelf), on);
@@ -336,7 +326,6 @@ static void SPKInstallLiquidGlassForcedGetterHooks(BOOL on) {
     // Rendering and styling gates of the shared component config. Their exact
     // effect is still being verified on device.
     Class launcher = objc_getClass("IGDSLauncherConfig");
-    SPKLiquidGlassForceBoolGetter(SPKLGGateLauncherContentStylePinning, launcher, @selector(isLiquidGlassNavigationContentStylePinningEnabled), on);
     SPKLiquidGlassForceBoolGetter(SPKLGGateLauncherEaseInOutBlur, launcher, @selector(isLiquidGlassEaseInOutBlurEnabled), on);
     SPKLiquidGlassForceBoolGetter(SPKLGGateLauncherCGContextBlur, launcher, @selector(isLiquidGlassCGContextBlurEnabled), on);
     SPKLiquidGlassForceBoolGetter(SPKLGGateLauncherSystemDefaultGlass, launcher, @selector(isSystemDefaultGlassEnabled), on);
@@ -398,7 +387,6 @@ static BOOL hook_navigationExperiment_isHomeFeedHeaderEnabled(id self, SEL _cmd)
 // calls them itself: an invented argument crashes inside Instagram.
 static BOOL (*orig_IGFloatingTabBarEnabled)(void *config);
 static BOOL (*orig_IGTabBarDynamicSizingEnabled)(void *config);
-static BOOL (*orig_IGTabBarEnhancedDynamicSizingEnabled)(void *config);
 static BOOL (*orig_IGTabBarViewPointFixEnabled)(void *config);
 static NSInteger (*orig_IGTabBarStyleForLauncherSet)(void *config);
 
@@ -409,7 +397,6 @@ static NSInteger (*orig_IGTabBarStyleForLauncherSet)(void *config);
 
 SPK_LIQUID_GLASS_BOOL_FISHHOOK(IGFloatingTabBarEnabled, SPKLGGateFloatingTabBar)
 SPK_LIQUID_GLASS_BOOL_FISHHOOK(IGTabBarDynamicSizingEnabled, SPKLGGateTabBarDynamicSizing)
-SPK_LIQUID_GLASS_BOOL_FISHHOOK(IGTabBarEnhancedDynamicSizingEnabled, SPKLGGateTabBarEnhancedDynamicSizing)
 SPK_LIQUID_GLASS_BOOL_FISHHOOK(IGTabBarViewPointFixEnabled, SPKLGGateTabBarViewPointFix)
 
 // The last tab bar style Instagram chose on its own, recorded in Follow mode.
@@ -555,14 +542,16 @@ extern "C" void SPKInstallLiquidGlassHooksIfEnabled(void) {
         int result = rebind_symbols((struct rebinding[]){
                                         {"IGFloatingTabBarEnabled", (void *)hook_IGFloatingTabBarEnabled, (void **)&orig_IGFloatingTabBarEnabled},
                                         {"IGTabBarDynamicSizingEnabled", (void *)hook_IGTabBarDynamicSizingEnabled, (void **)&orig_IGTabBarDynamicSizingEnabled},
-                                        {"IGTabBarEnhancedDynamicSizingEnabled", (void *)hook_IGTabBarEnhancedDynamicSizingEnabled, (void **)&orig_IGTabBarEnhancedDynamicSizingEnabled},
                                         {"IGTabBarViewPointFixEnabled", (void *)hook_IGTabBarViewPointFixEnabled, (void **)&orig_IGTabBarViewPointFixEnabled},
                                         {"IGTabBarStyleForLauncherSet", (void *)hook_IGTabBarStyleForLauncherSet, (void **)&orig_IGTabBarStyleForLauncherSet},
                                     },
-                                    5);
+                                    4);
         SPKLog(@"LiquidGlass", @"Surface fishhook result=%d mode=%ld", result, (long)mode);
-        for (NSInteger gate = SPKLGGateFloatingTabBar; gate <= SPKLGGateTabBarStyle; gate++)
-            sSPKLGInstalled[gate] = result == 0;
+        // A build without the symbol binds nothing and leaves its original empty.
+        sSPKLGInstalled[SPKLGGateFloatingTabBar] = orig_IGFloatingTabBarEnabled != NULL;
+        sSPKLGInstalled[SPKLGGateTabBarDynamicSizing] = orig_IGTabBarDynamicSizingEnabled != NULL;
+        sSPKLGInstalled[SPKLGGateTabBarViewPointFix] = orig_IGTabBarViewPointFixEnabled != NULL;
+        sSPKLGInstalled[SPKLGGateTabBarStyle] = orig_IGTabBarStyleForLauncherSet != NULL;
 
         // The remaining hooks force IG's Liquid Glass *material* onto the nav
         // chrome — back / Follow buttons, profile tab chips, feed header, DM

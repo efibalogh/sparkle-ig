@@ -394,7 +394,6 @@
 "DEV_LG_GATES_NAME_ALERT_BUTTONS" = "Clear alert buttons";
 "DEV_LG_GATES_NAME_ALERT_GLASS" = "Glass alerts";
 "DEV_LG_GATES_NAME_BROWSER_GLASS" = "Browser bar glass";
-"DEV_LG_GATES_NAME_CONTENT_STYLE_PINNING" = "Content style pinning";
 "DEV_LG_GATES_NAME_DRAWN_BLUR" = "Drawn blur";
 "DEV_LG_GATES_NAME_EASE_IN_OUT_BLUR" = "Ease-in-out blur";
 "DEV_LG_GATES_NAME_FLOATING_TAB_BAR" = "Floating tab bar";
@@ -407,7 +406,6 @@
 "DEV_LG_GATES_NAME_PROFILE_TABS_NO_GLASS" = "Profile tabs without glass";
 "DEV_LG_GATES_NAME_RENDERING_OPTIMIZATION" = "Glass rendering optimization";
 "DEV_LG_GATES_NAME_SYSTEM_GLASS" = "System glass";
-"DEV_LG_GATES_NAME_TAB_BAR_ENHANCED_SIZING" = "Tab bar enhanced sizing";
 "DEV_LG_GATES_NAME_TAB_BAR_SIZING" = "Tab bar dynamic sizing";
 "DEV_LG_GATES_NAME_TAB_BAR_STYLE" = "Tab bar style";
 "DEV_LG_GATES_NAME_TAB_BAR_VIEWPOINT_FIX" = "Tab bar viewpoint fix";
