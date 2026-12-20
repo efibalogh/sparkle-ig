@@ -857,8 +857,11 @@ static UIView *SPKNotificationDirectComposer(UIView *root) {
         if (controller.isViewLoaded && controller.view.window == window) {
             UIView *view = controller.view;
             // A scroll view's bounds follow its content, so its safe area edge is not a
-            // screen position.
-            if (![view isKindOfClass:UIScrollView.class]) {
+            // screen position. A view that stops short of the screen's bottom (a centered
+            // alert, a popover) says nothing about the bottom chrome either: its bottom
+            // edge would read as chrome half the screen tall.
+            CGFloat viewBottom = CGRectGetMaxY([view convertRect:view.bounds toView:nil]);
+            if (![view isKindOfClass:UIScrollView.class] && viewBottom >= screenHeight - 1.0) {
                 CGFloat edge = [view convertPoint:CGPointMake(0.0, CGRectGetHeight(view.bounds) - view.safeAreaInsets.bottom) toView:nil].y;
                 CGFloat chrome = screenHeight - edge;
                 if (chrome >= 0.0 && chrome < screenHeight / 2.0)
