@@ -58,6 +58,19 @@ static id spk_feedAutoplayInit5(id self, SEL _cmd, BOOL shouldDisable, BOOL shou
     return orig_feedAutoplayInit5(self, _cmd, shouldDisable, shouldClearStale, bypassForVoiceover, overrideThresholds, config);
 }
 
+// IG 459 appended a blocksAutomaticPlayback: block, which asks Instagram's own
+// account-level autoplay policy at resolve time. The home feed calls this
+// initializer directly and the shorter ones forward to it. The block is passed
+// through untouched: shouldDisableAutoplay still decides isAutoplayEnabled.
+static id (*orig_feedAutoplayInit6)(id, SEL, BOOL, BOOL, BOOL, BOOL, id, id);
+static id spk_feedAutoplayInit6(id self, SEL _cmd, BOOL shouldDisable, BOOL shouldClearStale, BOOL bypassForVoiceover, BOOL overrideThresholds, id config, id blocksAutomaticPlayback) {
+    if ([SPKUtils getBoolPref:@"feed_disable_autoplay"]) {
+        shouldDisable = YES;
+        shouldClearStale = NO;
+    }
+    return orig_feedAutoplayInit6(self, _cmd, shouldDisable, shouldClearStale, bypassForVoiceover, overrideThresholds, config, blocksAutomaticPlayback);
+}
+
 // Carousel tap-to-play: the modern feed video cell receives single-taps via
 // this delegate callback, but the Swift implementation skips resume when the
 // cell sits inside a carousel. Force retryStartPlayback after orig.
@@ -102,6 +115,10 @@ static void SPKHookFeedPlaybackStrategy(void) {
     SEL s3 = @selector(initWithShouldDisableAutoplay:shouldClearStaleReservation:shouldBypassDisabledAutoplayForVoiceover:);
     if (class_getInstanceMethod(cls, s3)) {
         MSHookMessageEx(cls, s3, (IMP)spk_feedAutoplayInit3, (IMP *)&orig_feedAutoplayInit3);
+    }
+    SEL s6 = NSSelectorFromString(@"initWithShouldDisableAutoplay:shouldClearStaleReservation:shouldBypassDisabledAutoplayForVoiceover:shouldOverrideDefaultThresholds:mobileConfig:blocksAutomaticPlayback:");
+    if (class_getInstanceMethod(cls, s6)) {
+        MSHookMessageEx(cls, s6, (IMP)spk_feedAutoplayInit6, (IMP *)&orig_feedAutoplayInit6);
     }
     // IG 448 renamed the trailing launcherSet: argument to mobileConfig: with the same shape.
     for (NSString *name in @[ @"initWithShouldDisableAutoplay:shouldClearStaleReservation:shouldBypassDisabledAutoplayForVoiceover:shouldOverrideDefaultThresholds:mobileConfig:",
