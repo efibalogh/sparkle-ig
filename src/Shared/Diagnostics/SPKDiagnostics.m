@@ -246,6 +246,78 @@ NSString *SPKDiagnosticsScreenReport(__unused BOOL includeText) {
 
 // MARK: - Hierarchy report
 
+static id SPKDiagnosticsLayerValue(CALayer *layer, NSString *key) {
+    // Private layer keys: an unknown one throws instead of returning nil.
+    @try {
+        return [layer valueForKey:key];
+    } @catch (__unused NSException *exception) {
+        return nil;
+    }
+}
+
+static void SPKDiagnosticsAppendLayerTree(NSMutableString *out, CALayer *layer, NSString *indent, NSUInteger depth) {
+    if (!layer || depth > 12)
+        return;
+    NSMutableString *line = [NSMutableString stringWithFormat:@"%@~ %@ %@ opacity=%.2f", indent, NSStringFromClass(layer.class),
+                                                              SPKDiagnosticsRect([layer convertRect:layer.bounds toLayer:nil]), layer.opacity];
+    if (layer.hidden)
+        [line appendString:@" hidden"];
+    if (layer.masksToBounds)
+        [line appendString:@" clips"];
+    if (layer.backgroundColor)
+        [line appendFormat:@" bgAlpha=%.2f", CGColorGetAlpha(layer.backgroundColor)];
+    NSMutableArray<NSString *> *filters = [NSMutableArray array];
+    for (id filter in layer.filters ?: @[])
+        [filters addObject:[filter respondsToSelector:@selector(type)] ? [NSString stringWithFormat:@"%@", [filter valueForKey:@"type"]] : NSStringFromClass([filter class])];
+    if (filters.count)
+        [line appendFormat:@" filters=%@", [filters componentsJoinedByString:@","]];
+    if (layer.compositingFilter)
+        [line appendFormat:@" compositing=%@", layer.compositingFilter];
+    if (layer.animationKeys.count)
+        [line appendFormat:@" animations=%@", [layer.animationKeys componentsJoinedByString:@","]];
+    if ([layer isKindOfClass:CAGradientLayer.class]) {
+        CAGradientLayer *gradient = (CAGradientLayer *)layer;
+        NSMutableArray<NSString *> *alphas = [NSMutableArray array];
+        for (id color in gradient.colors)
+            [alphas addObject:[NSString stringWithFormat:@"%.2f", CGColorGetAlpha((__bridge CGColorRef)color)]];
+        [line appendFormat:@" gradient=%.3f>%.3f alphas=%@", gradient.startPoint.y, gradient.endPoint.y, [alphas componentsJoinedByString:@","]];
+    }
+    if ([NSStringFromClass(layer.class) containsString:@"Backdrop"]) {
+        [line appendFormat:@" group=%@ captureOnly=%@ enabled=%@", SPKDiagnosticsLayerValue(layer, @"groupName"),
+                           SPKDiagnosticsLayerValue(layer, @"captureOnly"), SPKDiagnosticsLayerValue(layer, @"enabled")];
+    }
+    [out appendFormat:@"%@\n", line];
+    NSString *childIndent = [indent stringByAppendingString:@" "];
+    if (layer.mask) {
+        [out appendFormat:@"%@mask:\n", childIndent];
+        SPKDiagnosticsAppendLayerTree(out, layer.mask, childIndent, depth + 1);
+    }
+    for (CALayer *sublayer in layer.sublayers)
+        SPKDiagnosticsAppendLayerTree(out, sublayer, childIndent, depth + 1);
+}
+
+// Bar blurs and scroll edge effects draw through bare layers, so the view tree
+// alone cannot tell which part of them reaches the screen.
+static BOOL SPKDiagnosticsDrawsThroughLayers(UIView *view) {
+    NSString *name = NSStringFromClass(view.class);
+    return [name containsString:@"ScrollEdgeEffect"] || [name containsString:@"NavigationBarBlurView"];
+}
+
+static void SPKDiagnosticsAppendTopEdge(NSMutableString *out, UIScrollView *scrollView, NSString *indent) {
+    if (@available(iOS 26.0, *)) {
+        id effect = [scrollView valueForKey:@"topEdgeEffect"];
+        Class styleClass = NSClassFromString(@"UIScrollEdgeEffectStyle");
+        id style = [effect valueForKey:@"style"];
+        NSString *styleName = @"other";
+        for (NSString *name in @[ @"automaticStyle", @"softStyle", @"hardStyle" ]) {
+            if ([style isEqual:[styleClass valueForKey:name]])
+                styleName = name;
+        }
+        [out appendFormat:@"%@~ topEdge style=%@ hidden=%@ offset=%.1f inset=%.1f\n", indent, styleName, [effect valueForKey:@"hidden"],
+                          scrollView.contentOffset.y, scrollView.adjustedContentInset.top];
+    }
+}
+
 NSString *SPKDiagnosticsHierarchyReport(BOOL includeText) {
     NSMutableString *out = [NSMutableString stringWithString:SPKDiagnosticsHeader(@"View hierarchy")];
     for (UIWindow *window in SPKDiagnosticsInspectableWindows()) {
@@ -253,6 +325,11 @@ NSString *SPKDiagnosticsHierarchyReport(BOOL includeText) {
         SPKDiagnosticsWalk(window, ^(UIView *view, NSUInteger depth) {
             NSString *indent = [@"" stringByPaddingToLength:MIN(depth, (NSUInteger)60) withString:@" " startingAtIndex:0];
             [out appendFormat:@"%@%@\n", indent, SPKDiagnosticsDescribeView(view, includeText)];
+            NSString *layerIndent = [indent stringByAppendingString:@" "];
+            if ([view isKindOfClass:UIScrollView.class])
+                SPKDiagnosticsAppendTopEdge(out, (UIScrollView *)view, layerIndent);
+            if (SPKDiagnosticsDrawsThroughLayers(view))
+                SPKDiagnosticsAppendLayerTree(out, view.layer, layerIndent, 0);
         });
     }
     return out;
