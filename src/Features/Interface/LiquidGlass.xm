@@ -843,12 +843,18 @@ static void SPKReapplyScrollEdgeModeEverywhere(void) {
         %orig;
 }
 
+// Instagram routes the system hidden accessors through these two, so Sparkle's
+// own hides arrive here as well and have to pass.
 - (BOOL)ig_isHidden {
-    return sSPKScrollEdgeMode == SPKScrollEdgeModeOff ? %orig : NO;
+    if (sSPKScrollEdgeMode == SPKScrollEdgeModeOff)
+        return %orig;
+    return objc_getAssociatedObject(self, &kSPKScrollEdgeSparkleHiddenKey) != nil;
 }
 
 - (void)ig_setIsHidden:(BOOL)hidden {
-    %orig(sSPKScrollEdgeMode == SPKScrollEdgeModeOff ? hidden : NO);
+    if (sSPKScrollEdgeMode != SPKScrollEdgeModeOff)
+        hidden = objc_getAssociatedObject(self, &kSPKScrollEdgeSparkleHiddenKey) != nil;
+    %orig(hidden);
 }
 
 // UIKit writes the automatic style again while navigation chrome changes, and
@@ -892,6 +898,26 @@ static void SPKReapplyScrollEdgeModeEverywhere(void) {
 
 %end
 
+// The soft style fades its tint out with a gradient layer of the same size. On a
+// post list the effect is first laid out too short and grows to its full height.
+// When a profile was opened from a story, it grows during the opening animation,
+// and on iOS 27 its layers can end up back at their old position: the unfaded end
+// of the tint then shows as a flat band under the bar. Laid out without
+// animations, they have no old position to return to.
+%group SPKScrollEdgeViewHooks
+%hook SPKScrollEdgeEffectView
+- (void)layoutSubviews {
+    if (sSPKScrollEdgeMode != SPKScrollEdgeModeSoft) {
+        %orig;
+        return;
+    }
+    [UIView performWithoutAnimation:^{
+        %orig;
+    }];
+}
+%end
+%end
+
 extern "C" void SPKInstallProgressiveBlurHooksIfEnabled(void) {
     static dispatch_once_t onceToken;
     dispatch_once(&onceToken, ^{
@@ -902,6 +928,12 @@ extern "C" void SPKInstallProgressiveBlurHooksIfEnabled(void) {
         NSString *preference = [SPKUtils getStringPref:kSPKPrefInterfaceScrollEdgeStyle];
         sSPKScrollEdgeMode = SPKScrollEdgeModeForPreference(preference);
         %init(SPKScrollEdgeHooks);
+        Class effectViewClass = objc_getClass("UIKit.ScrollEdgeEffectView");
+        // Only an override of its own: hooking an inherited one would touch every view.
+        if (effectViewClass && class_getInstanceMethod(effectViewClass, @selector(layoutSubviews)) != class_getInstanceMethod(class_getSuperclass(effectViewClass), @selector(layoutSubviews)))
+            %init(SPKScrollEdgeViewHooks, SPKScrollEdgeEffectView = effectViewClass);
+        else
+            SPKLog(@"LiquidGlass", @"Scroll edge effect view not found, its layout stays animated.");
         [[NSNotificationCenter defaultCenter] addObserverForName:SPKScrollEdgeStyleDidChangeNotification
                                                           object:nil
                                                            queue:NSOperationQueue.mainQueue
