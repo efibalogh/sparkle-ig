@@ -759,6 +759,7 @@
 
 @interface IGListAdapter : NSObject
 @property (nonatomic, readonly) UICollectionView *collectionView;
+- (NSInteger)sectionForSectionController:(id)controller;
 - (void)performUpdatesAnimated:(BOOL)animated completion:(void (^)(BOOL finished))completion;
 @end
 
@@ -1012,6 +1013,45 @@
 - (id)evaluateEligibilityWithReelViewModel:(id)model userSession:(id)session;
 @end
 
+// What a closed story peek reports: the server request and the analytics event.
+@interface IGStoriesMarkPeekedMutationBuilder : NSObject
++ (id)builderWithMediaIds:(id)ids;
+@end
+
+@interface FBAnalyticsEvent : NSObject
+@property (readonly, nonatomic) NSString *eventName;
+@end
+
+@interface FBAnalyticsCoreLogger : NSObject
+- (void)_captureAnalyticsEvent:(id)event;
+@end
+
+// IGConsumerSubsStoryPeek.IGConsumerSubsStoryPeekCoordinator — IG 447+ owner of one
+// story tray's peek. `below` returns the ring the peek grows out of, `gesture` is 1
+// for a long press, and the handler runs when the peek could not be shown.
+@interface _TtC23IGConsumerSubsStoryPeek34IGConsumerSubsStoryPeekCoordinator : NSObject
+@property (nonatomic, weak) id delegate;
+@property (nonatomic) BOOL isPeekActive;
++ (instancetype)forStoryTrayWithUserSession:(id)session dataController:(id)controller entryPoint:(long long)point prefetcherDataSource:(id)source;
+- (void)launchPeekViewControllerBelow:(UIView * (^)(void))below viewModel:(id)model story:(id)story peekMode:(id)mode pogPosition:(long long)position from:(UIViewController *)from gesture:(long long)gesture abortedPeekHandler:(void (^)(void))handler;
+@end
+
+@interface IGStoryMap : NSObject
+- (id)storyReelWithPK:(NSString *)pk;
+@end
+
+@interface IGStoryTrayControllerContext : NSObject
+- (id)storyPeekPrefetcherDataSource;
+@end
+
+// IGStoryTrayControllerSwift.IGStoryTrayController_swift — Swift twin of the story
+// tray controller, picked over IGStoryTrayController_objc by a server experiment.
+@interface _TtC26IGStoryTrayControllerSwift27IGStoryTrayController_swift : NSObject
+@property (nonatomic, readonly) IGListAdapter *listAdapter;
+- (UIView *)storyCellForReelPK:(NSString *)pk;
+- (void)traySectionController:(id)controller didLongPressCell:(id)cell;
+@end
+
 @interface IGUFIInteractionCountsView : UIView
 @end
 
@@ -1110,6 +1150,7 @@
 @interface IGStoryTrayViewModel : NSObject
 @property (nonatomic, readonly) NSString *pk;
 @property (nonatomic, readonly) BOOL isUnseenNux;
+@property (nonatomic, readonly) BOOL isCurrentUserReel;
 - (id)diffIdentifier;
 @end
 

@@ -224,7 +224,7 @@ One page for the whole tab bar, with a live preview of the bar you are building:
 - **Confirm Mark as Seen**: Asks before the eye button marks a story as seen (and advances, if enabled). In Toggle mode, asks only when turning receipts on.
 
 ### Instagram Plus (not available in v410.1.0)
-- **Unlock Story Preview**: Unlocks the Instagram Plus "Story Preview" — long-pressing a story shows the real preview (photo, video, auto-advance) instead of the blurred upgrade upsell, without appearing on the viewer list. Also removes the "Try Instagram Plus" row from the long-press menu. Works from the feed story tray, feed posts and reels, profiles, and DMs.
+- **Unlock Story Preview**: Unlocks the Instagram Plus "Story Preview" — long-pressing a story shows the real preview (photo, video, auto-advance) instead of the blurred upgrade upsell, without appearing on the viewer list. It also works for accounts Instagram offers no upsell to, where a long-press would otherwise open the old action sheet or do nothing. Also removes the "Try Instagram Plus" row from the long-press menu. Works from the feed story tray, feed posts and reels, profiles, comments, search, activity, and DMs (chats list and chat header). Instagram's own report of which stories you previewed, and the matching analytics event, are not sent.
 - **Hide Viewer List Plus Button**: Hides the Instagram Plus button in your story's viewer list.
 
 ### Creation

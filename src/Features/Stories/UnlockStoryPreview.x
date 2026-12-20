@@ -1,5 +1,6 @@
 #import "../../InstagramHeaders.h"
 #import "../../Utils.h"
+#import "../../Shared/MobileConfig/SPKMobileConfigOverrides.h"
 
 // "Story Preview" (peek a story from the long-press menu without appearing on
 // the viewer list) is an Instagram Plus feature. The real story media is already
@@ -137,6 +138,137 @@ static id SPKRealStoryPeekMode(id mode, NSString *site) {
     return real;
 }
 
+// Whether a tray ring is one Instagram itself would peek: somebody else's ordinary
+// story. The kinds (0 and 4) are the ones its own eligibility check accepts; live,
+// suggested and resurfaced rings have other kinds. Anything unreadable is refused,
+// which leaves Instagram's regular long-press menu in place.
+static BOOL SPKStoryTrayItemSupportsPeek(id model) {
+    NSString *refusal = nil;
+    Class modelClass = objc_getClass("IGStoryTrayViewModel");
+    if (!modelClass || ![model isKindOfClass:modelClass]) {
+        refusal = [NSString stringWithFormat:@"unexpected model %@", NSStringFromClass([model class])];
+    } else {
+        @try {
+            IGStoryTrayViewModel *item = model;
+            // "type" is resolved dynamically rather than declared, hence KVC.
+            NSNumber *type = [model valueForKey:@"type"];
+            NSString *pk = item.pk;
+            if (![item respondsToSelector:@selector(isCurrentUserReel)] || item.isCurrentUserReel)
+                refusal = @"own story";
+            else if (![pk isKindOfClass:[NSString class]] || pk.length == 0 || [pk hasPrefix:@"highlight"])
+                refusal = @"not a user's story";
+            else if (![type isKindOfClass:[NSNumber class]] || (type.integerValue != 0 && type.integerValue != 4))
+                refusal = [NSString stringWithFormat:@"ring kind %@", type];
+        } @catch (NSException *exception) {
+            refusal = [NSString stringWithFormat:@"unreadable (%@)", exception.reason];
+        }
+    }
+    if (refusal)
+        SPKLog(@"Peek", @"[Sparkle] keeping the regular menu: %@", refusal);
+    return refusal == nil;
+}
+
+typedef _TtC26IGStoryTrayControllerSwift27IGStoryTrayController_swift SPKSwiftStoryTray;
+typedef _TtC23IGConsumerSubsStoryPeek34IGConsumerSubsStoryPeekCoordinator SPKStoryPeekCoordinator;
+
+// The tray's own peek coordinator, created the way the tray creates it on first use.
+// It is stored back in the tray, which is its delegate and answers its menu actions.
+static SPKStoryPeekCoordinator *SPKSwiftTrayPeekCoordinator(SPKSwiftStoryTray *tray, id dataController) {
+    static const char *const kCoordinatorIvar = "storyPeekCoordinator";
+    Class coordinatorClass = objc_getClass("_TtC23IGConsumerSubsStoryPeek34IGConsumerSubsStoryPeekCoordinator");
+    if (!coordinatorClass || !class_getInstanceVariable(object_getClass(tray), kCoordinatorIvar))
+        return nil;
+
+    id existing = [SPKUtils getIvarForObj:tray name:kCoordinatorIvar];
+    if (existing)
+        return [existing isKindOfClass:coordinatorClass] ? existing : nil;
+
+    Ivar entryPointIvar = class_getInstanceVariable(object_getClass(tray), "entryPoint");
+    id session = [SPKUtils getIvarForObj:tray name:"userSession"];
+    if (!entryPointIvar || !session ||
+        ![coordinatorClass respondsToSelector:@selector(forStoryTrayWithUserSession:dataController:entryPoint:prefetcherDataSource:)])
+        return nil;
+    long long entryPoint = *(long long *)((uint8_t *)(__bridge void *)tray + ivar_getOffset(entryPointIvar));
+
+    // Only lets the peek reuse stories the tray already prefetched; optional.
+    id context = [SPKUtils getIvarForObj:tray name:"$__lazy_storage_$_controllerContext"];
+    id prefetched = [context respondsToSelector:@selector(storyPeekPrefetcherDataSource)] ? [context storyPeekPrefetcherDataSource] : nil;
+
+    SPKStoryPeekCoordinator *coordinator = [coordinatorClass forStoryTrayWithUserSession:session
+                                                                          dataController:dataController
+                                                                              entryPoint:entryPoint
+                                                                    prefetcherDataSource:prefetched];
+    if (!coordinator)
+        return nil;
+    coordinator.delegate = tray;
+    [SPKUtils setIvarForObj:tray name:kCoordinatorIvar value:coordinator];
+    SPKLog(@"Peek", @"[Sparkle] created the tray's peek coordinator (entry point %lld, prefetch source %d)", entryPoint, prefetched != nil);
+    return coordinator;
+}
+
+// Set while a peek that could not be shown hands the long press back to Instagram.
+static BOOL sSPKStoryPeekFallingBack = NO;
+
+static BOOL SPKPresentSwiftTrayPeek(SPKSwiftStoryTray *tray, id sectionController, UIView *cell) {
+    id model = [cell respondsToSelector:@selector(model)] ? [(id)cell performSelector:@selector(model)] : nil;
+    if (!SPKStoryTrayItemSupportsPeek(model))
+        return NO;
+
+    Class modeClass = SPKStoryPeekModeClass();
+    id mode = [modeClass respondsToSelector:@selector(peek)] ? [modeClass peek] : nil;
+    UIViewController *presenter = [SPKUtils nearestViewControllerForView:cell];
+    id dataController = [SPKUtils getIvarForObj:tray name:"dataController"];
+    SPKStoryPeekCoordinator *coordinator = dataController ? SPKSwiftTrayPeekCoordinator(tray, dataController) : nil;
+    SEL launch = @selector(launchPeekViewControllerBelow:viewModel:story:peekMode:pogPosition:from:gesture:abortedPeekHandler:);
+    if (!mode || !presenter || ![coordinator respondsToSelector:launch]) {
+        SPKLog(@"Peek", @"[Sparkle] cannot peek from the tray: mode %d, presenter %d, data %d, coordinator %d",
+               mode != nil, presenter != nil, dataController != nil, coordinator != nil);
+        return NO;
+    }
+    if (coordinator.isPeekActive)
+        return YES;
+
+    NSString *pk = [((IGStoryTrayViewModel *)model).pk copy];
+    id session = [SPKUtils getIvarForObj:tray name:"userSession"];
+    IGStoryMap *storyMap = [session respondsToSelector:@selector(storyMap)] ? [session performSelector:@selector(storyMap)] : nil;
+    id story = [storyMap respondsToSelector:@selector(storyReelWithPK:)] ? [storyMap storyReelWithPK:pk] : nil;
+    if (!story) {
+        SPKLog(@"Peek", @"[Sparkle] keeping the regular menu: story not loaded (story map %d)", storyMap != nil);
+        return NO;
+    }
+    IGListAdapter *adapter = [tray respondsToSelector:@selector(listAdapter)] ? tray.listAdapter : nil;
+    long long position = [adapter respondsToSelector:@selector(sectionForSectionController:)] ? [adapter sectionForSectionController:sectionController] : 0;
+
+    __weak SPKSwiftStoryTray *weakTray = tray;
+    __weak id weakSection = sectionController;
+    __weak UIView *weakCell = cell;
+    SPKLog(@"Peek", @"[Sparkle] showing the real peek from the tray (position %lld)", position);
+    [coordinator launchPeekViewControllerBelow:^UIView * {
+        // The tray can reload under the peek, so find the ring again every time.
+        SPKSwiftStoryTray *strongTray = weakTray;
+        UIView *ring = [strongTray respondsToSelector:@selector(storyCellForReelPK:)] ? [strongTray storyCellForReelPK:pk] : nil;
+        return ring ?: weakCell;
+    }
+                                     viewModel:model
+                                         story:story
+                                      peekMode:mode
+                                   pogPosition:position
+                                          from:presenter
+                                       gesture:1
+                            abortedPeekHandler:^{
+                                SPKSwiftStoryTray *strongTray = weakTray;
+                                id strongSection = weakSection;
+                                UIView *strongCell = weakCell;
+                                SPKLog(@"Peek", @"[Sparkle] peek could not be shown, opening the regular menu");
+                                if (!strongTray || !strongSection || !strongCell)
+                                    return;
+                                sSPKStoryPeekFallingBack = YES;
+                                [strongTray traySectionController:strongSection didLongPressCell:strongCell];
+                                sSPKStoryPeekFallingBack = NO;
+                            }];
+    return YES;
+}
+
 %group SPKUnlockStoryPreviewObjectModeHooks
 
 // Demangled: IGConsumerSubsStoryPeekPlugin.IGConsumerSubsStoryPeekManager
@@ -153,12 +285,21 @@ static id SPKRealStoryPeekMode(id mode, NSString *site) {
 %end
 
 // Demangled: IGConsumerSubsStoryPeek.IGConsumerSubsStoryPeekModeResolver
-// Feed story tray. A nil result means IG will not peek at all for this gesture,
-// so only an existing mode is upgraded; a tap is never turned into a peek.
+// Feed story tray. A nil result means IG will not peek at all for this gesture. A
+// long press gets nil as soon as the account is neither subscribed nor offered the
+// upsell (a server decision), and the tray then falls back to its old action sheet,
+// so an eligible ring is given the real peek there. A tap is never turned into one.
 %hook _TtC23IGConsumerSubsStoryPeek35IGConsumerSubsStoryPeekModeResolver
 
 + (id)longPressModeForEntryPoint:(long long)point viewModel:(id)model userSession:(id)session {
-    return SPKRealStoryPeekMode(%orig, @"resolver long press");
+    id mode = %orig;
+    if (mode || !SPKUnlockStoryPreviewEnabled() || !SPKStoryTrayItemSupportsPeek(model))
+        return SPKRealStoryPeekMode(mode, @"resolver long press");
+    Class modeClass = SPKStoryPeekModeClass();
+    if (![modeClass respondsToSelector:@selector(peek)])
+        return nil;
+    SPKLog(@"Peek", @"[Sparkle] no peek offered at entry point %lld, showing the real one", point);
+    return [modeClass peek];
 }
 
 + (id)tapModeForEntryPoint:(long long)point viewModel:(id)model userSession:(id)session {
@@ -168,6 +309,22 @@ static id SPKRealStoryPeekMode(id mode, NSString *site) {
 // IG 448 added the tray position to the tap resolver.
 + (id)tapModeForEntryPoint:(long long)point viewModel:(id)model pogPosition:(long long)position userSession:(id)session {
     return SPKRealStoryPeekMode(%orig, @"resolver tap");
+}
+
+%end
+
+// Demangled: IGStoryTrayControllerSwift.IGStoryTrayController_swift
+// Swift twin of the story tray, handed to some accounts by a server experiment. It
+// asks the mode resolver and launches the coordinator through direct Swift calls, so
+// none of the hooks around here see it. The long press itself still arrives through
+// Obj-C: show the real peek from there and skip Instagram's own decision.
+%hook _TtC26IGStoryTrayControllerSwift27IGStoryTrayController_swift
+
+- (void)traySectionController:(id)controller didLongPressCell:(id)cell {
+    if (!sSPKStoryPeekFallingBack && SPKUnlockStoryPreviewEnabled() && [cell isKindOfClass:[UIView class]] &&
+        SPKPresentSwiftTrayPeek((SPKSwiftStoryTray *)self, controller, cell))
+        return;
+    %orig;
 }
 
 %end
@@ -206,16 +363,144 @@ static id SPKRealStoryPeekMode(id mode, NSString *site) {
 
 %end
 
-void SPKInstallUnlockStoryPreviewHooksIfEnabled(void) {
-    if (!SPKUnlockStoryPreviewEnabled())
+// MARK: - Keeping the peek private
+
+// Closing a real peek tells the server which items were looked at, and each item also
+// produces an analytics event. Both are tied to the account, so either one shows a
+// peek on an account without the subscription.
+%group SPKStoryPeekReportingHooks
+
+// Only the peek screen builds this request. Every later step is a message to the
+// returned builder, so with nil nothing is sent.
+%hook IGStoriesMarkPeekedMutationBuilder
+
++ (id)builderWithMediaIds:(id)ids {
+    if (SPKUnlockStoryPreviewEnabled()) {
+        SPKLog(@"Peek", @"[Sparkle] peek not reported to the server");
+        return nil;
+    }
+    return %orig;
+}
+
+%end
+
+// Every analytics event passes through here, so compare the name before anything else.
+%hook FBAnalyticsCoreLogger
+
+- (void)_captureAnalyticsEvent:(id)event {
+    if ([event respondsToSelector:@selector(eventName)] &&
+        [[(FBAnalyticsEvent *)event eventName] isEqualToString:@"instagram_media_peek_thumbnail_impression"] &&
+        SPKUnlockStoryPreviewEnabled()) {
+        SPKLog(@"Peek", @"[Sparkle] peek analytics event dropped");
         return;
+    }
+    %orig;
+}
+
+%end
+
+%end
+
+// MARK: - Offering the peek everywhere
+
+typedef struct {
+    uint32_t index;
+    SPKMobileConfigParamType type;
+    long long value;
+} SPKStoryPeekFlag;
+
+static NSUInteger SPKStoryPeekForceFlags(uint32_t config, const SPKStoryPeekFlag *flags, size_t count) {
+    SPKMobileConfigParamSpec specs[count];
+    unsigned long long params[count];
+    for (size_t i = 0; i < count; i++)
+        specs[i] = (SPKMobileConfigParamSpec){flags[i].index, flags[i].type};
+    NSUInteger found = SPKMobileConfigResolveAvailableParams(config, specs, count, params);
+    for (size_t i = 0; i < count; i++) {
+        if (flags[i].type == SPKMobileConfigParamTypeInt)
+            SPKMobileConfigOverrideInt(params[i], @"stories_unlock_preview", flags[i].value);
+        else
+            SPKMobileConfigOverrideBool(params[i], @"stories_unlock_preview", flags[i].value != 0);
+    }
+    return found;
+}
+
+// Profiles, posts, reels, comments, search, activity, chats and viewer lists all
+// decide in Swift whether to peek, out of reach of the hooks above. An account with
+// neither the subscription nor the upsell is turned away there and nothing appears.
+// That decision is made of flags, read again on every long press: answer them so the
+// upsell is always offered, and the mode hooks turn it into the real peek.
+static void SPKStoryPeekOfferEverywhere(void) {
+    const SPKMobileConfigParamType kBool = SPKMobileConfigParamTypeBool;
+    const SPKMobileConfigParamType kInt = SPKMobileConfigParamTypeInt;
+
+    // Surfaces marked as migrated ask Instagram's server whether to offer the upsell.
+    // Unmarked, they fall back to the local switches below.
+    const SPKStoryPeekFlag migrated[] = {
+        {12, kBool, NO}, // chats list
+        {14, kBool, NO}, // profile
+        {15, kBool, NO}, // story tray
+        {26, kBool, NO}, // comments
+        {27, kBool, NO}, // post header
+        {28, kBool, NO}, // reels
+        {29, kBool, NO}, // search
+        {30, kBool, NO}, // viewer list
+        {34, kBool, NO}, // chat header
+    };
+    const SPKStoryPeekFlag surfaces[] = {
+        {16, kBool, YES}, // upsell allowed at all
+        {21, kBool, YES}, // profile
+        {23, kBool, YES}, // chats list, peek
+        {24, kBool, YES}, // chats list, upsell
+        {28, kBool, YES}, // reels
+        {30, kBool, YES}, // search
+        {32, kBool, YES}, // post header
+        {34, kBool, YES}, // comments
+        {36, kBool, YES}, // viewer list
+        {38, kBool, YES}, // chat header
+        {39, kBool, YES}, // activity, peek
+        {40, kBool, YES}, // activity, upsell
+        // Offers made on a tap would come out as a peek where the story should open.
+        {48, kBool, NO}, // one-tap upsell
+        {56, kBool, NO}, // free peek introduction
+        // How often the upsell may appear; 0 is no limit.
+        {20, kInt, 0}, // profile, total
+        {22, kInt, 0}, // chats list, total
+        {57, kInt, 0}, // profile, cooldown
+    };
+    // Switches that turn the upsell off again per surface (IG 458).
+    const SPKStoryPeekFlag pacing[] = {
+        {0, kBool, NO}, // comments
+        {1, kBool, NO}, // chat header
+        {2, kBool, NO}, // post header
+        {3, kBool, NO}, // reels
+    };
+
+    NSUInteger migratedFound = SPKStoryPeekForceFlags(127366, migrated, sizeof(migrated) / sizeof(migrated[0]));
+    NSUInteger surfacesFound = SPKStoryPeekForceFlags(106699, surfaces, sizeof(surfaces) / sizeof(surfaces[0]));
+    NSUInteger pacingFound = SPKStoryPeekForceFlags(164006, pacing, sizeof(pacing) / sizeof(pacing[0]));
+    SPKLog(@"Peek", @"[Sparkle] peek flags forced: %lu server, %lu surface, %lu pacing", (unsigned long)migratedFound,
+           (unsigned long)surfacesFound, (unsigned long)pacingFound);
+}
+
+void SPKInstallUnlockStoryPreviewHooksIfEnabled(void) {
+    if (!SPKUnlockStoryPreviewEnabled()) {
+        SPKLog(@"Peek", @"[Sparkle] story peek hooks not installed: the setting is off at launch");
+        return;
+    }
 
     static dispatch_once_t onceToken;
     dispatch_once(&onceToken, ^{
         %init(SPKUnlockStoryPreviewHooks);
+        // The peek screen itself; absent on builds without Instagram Plus.
+        if (objc_getClass("_TtC23IGConsumerSubsStoryPeek37IGConsumerSubsStoryPeekViewController"))
+            %init(SPKStoryPeekReportingHooks);
         // The mode wrapper class only exists once `peekMode` became an object.
         if (SPKStoryPeekModeClass()) {
             %init(SPKUnlockStoryPreviewObjectModeHooks);
+            // Only with the hooks that turn an upsell into the real peek in place.
+            SPKStoryPeekOfferEverywhere();
+            SPKLog(@"Peek", @"[Sparkle] story peek hooks installed, swift tray %d",
+                   objc_getClass("_TtC26IGStoryTrayControllerSwift27IGStoryTrayController_swift") != Nil);
         } else {
             %init(SPKUnlockStoryPreviewIntegerModeHooks);
         }

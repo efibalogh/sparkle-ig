@@ -34,10 +34,17 @@ extern "C" {
 BOOL SPKMobileConfigResolveParams(uint32_t config, const SPKMobileConfigParamSpec *specs, size_t count,
                                   unsigned long long *outParams);
 
+// Same table scan, but resolves whatever this build has: a missing parameter is
+// left 0 (which the override functions ignore) and the rest are still written.
+// For features whose parameters are useful on their own. Returns how many were found.
+NSUInteger SPKMobileConfigResolveAvailableParams(uint32_t config, const SPKMobileConfigParamSpec *specs, size_t count,
+                                                 unsigned long long *outParams);
+
 // Registers an override. The value is returned for the parameter on every read
 // while `prefKey` is on, read at call time so the toggle needs no restart for
 // gates Instagram re-reads. The first registration wraps the getters.
 void SPKMobileConfigOverrideBool(unsigned long long param, NSString *prefKey, BOOL value);
+void SPKMobileConfigOverrideInt(unsigned long long param, NSString *prefKey, long long value);
 void SPKMobileConfigOverrideDouble(unsigned long long param, NSString *prefKey, double value);
 
 // Same, for a menu preference: the value is returned while the string
