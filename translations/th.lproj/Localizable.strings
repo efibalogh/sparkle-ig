@@ -536,6 +536,10 @@
 "DOWNLOADS_SCHEDULER_DOWNLOAD_CANCELLED_ERROR" = "ยกเลิกการดาวน์โหลดแล้ว";
 "DOWNLOAD_ERROR_MERGE_FAILED" = "ไม่สามารถรวมวิดีโอและเสียงเข้าด้วยกันได้";
 "DOWNLOAD_PROGRESS_MERGING" = "กำลังรวมวิดีโอและเสียง";
+"EXPLORE_CAROUSEL_BADGE_HELP" = "แสดงไอคอนเล็กๆ ที่มุมของโพสต์แบบภาพสไลด์ เพื่อให้แยกจากรูปภาพเดี่ยวได้";
+"EXPLORE_CAROUSEL_BADGE_TITLE" = "แสดงป้ายภาพสไลด์";
+"EXPLORE_DISABLE_VIDEO_AUTOPLAY_HELP" = "วิดีโอในตารางสำรวจจะไม่เล่นจนกว่าคุณจะเปิด";
+"EXPLORE_DISABLE_VIDEO_AUTOPLAY_TITLE" = "ปิดใช้งานการเล่นวิดีโออัตโนมัติ";
 "EXPLORE_GRID_HEADER" = "ตาราง";
 "EXPLORE_HIDE_GRID_HELP" = "ซ่อนตารางโพสต์ที่แนะนำในแท็บสำรวจ";
 "EXPLORE_HIDE_GRID_TITLE" = "ซ่อนตารางโพสต์ในสำรวจ";

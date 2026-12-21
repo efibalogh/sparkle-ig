@@ -536,6 +536,10 @@
 "DOWNLOADS_SCHEDULER_DOWNLOAD_CANCELLED_ERROR" = "Download annullato.";
 "DOWNLOAD_ERROR_MERGE_FAILED" = "Impossibile unire video e audio";
 "DOWNLOAD_PROGRESS_MERGING" = "Unione video e audio";
+"EXPLORE_CAROUSEL_BADGE_HELP" = "Contrassegna i post carosello con una piccola icona nell'angolo, per distinguerli dalle foto singole.";
+"EXPLORE_CAROUSEL_BADGE_TITLE" = "Mostra badge carosello";
+"EXPLORE_DISABLE_VIDEO_AUTOPLAY_HELP" = "I video nella griglia Esplora restano fermi finché non li apri.";
+"EXPLORE_DISABLE_VIDEO_AUTOPLAY_TITLE" = "Disabilita Riproduzione Automatica Video";
 "EXPLORE_GRID_HEADER" = "Griglia";
 "EXPLORE_HIDE_GRID_HELP" = "Nasconde la griglia di post suggeriti nella scheda Esplora.";
 "EXPLORE_HIDE_GRID_TITLE" = "Nascondi Griglia Post Esplora";

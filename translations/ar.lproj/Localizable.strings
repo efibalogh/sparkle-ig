@@ -536,6 +536,10 @@
 "DOWNLOADS_SCHEDULER_DOWNLOAD_CANCELLED_ERROR" = "تم إلغاء التنزيل.";
 "DOWNLOAD_ERROR_MERGE_FAILED" = "تعذر دمج الفيديو والصوت";
 "DOWNLOAD_PROGRESS_MERGING" = "دمج الفيديو والصوت";
+"EXPLORE_CAROUSEL_BADGE_HELP" = "تضع أيقونة صغيرة في زاوية المنشورات الدوّارة لتمييزها عن الصور المفردة.";
+"EXPLORE_CAROUSEL_BADGE_TITLE" = "إظهار شارة المنشور الدوّار";
+"EXPLORE_DISABLE_VIDEO_AUTOPLAY_HELP" = "تبقى الفيديوهات في شبكة الاستكشاف متوقفة حتى تفتحها.";
+"EXPLORE_DISABLE_VIDEO_AUTOPLAY_TITLE" = "تعطيل التشغيل التلقائي للفيديو";
 "EXPLORE_GRID_HEADER" = "الشبكة";
 "EXPLORE_HIDE_GRID_HELP" = "يخفي شبكة المنشورات المقترحة في تبويب الاستكشاف.";
 "EXPLORE_HIDE_GRID_TITLE" = "إخفاء شبكة منشورات الاستكشاف";

@@ -536,6 +536,10 @@
 "DOWNLOADS_SCHEDULER_DOWNLOAD_CANCELLED_ERROR" = "Đã hủy tải xuống.";
 "DOWNLOAD_ERROR_MERGE_FAILED" = "Không thể hợp nhất video và âm thanh";
 "DOWNLOAD_PROGRESS_MERGING" = "Đang ghép video và âm thanh";
+"EXPLORE_CAROUSEL_BADGE_HELP" = "Đánh dấu bài viết dạng băng chuyền bằng một biểu tượng nhỏ ở góc để phân biệt với ảnh đơn.";
+"EXPLORE_CAROUSEL_BADGE_TITLE" = "Hiện huy hiệu băng chuyền";
+"EXPLORE_DISABLE_VIDEO_AUTOPLAY_HELP" = "Video trong lưới Khám phá sẽ không phát cho đến khi bạn mở chúng.";
+"EXPLORE_DISABLE_VIDEO_AUTOPLAY_TITLE" = "Tắt tự động phát video";
 "EXPLORE_GRID_HEADER" = "Lưới";
 "EXPLORE_HIDE_GRID_HELP" = "Ẩn lưới các bài viết gợi ý trong thẻ Khám phá.";
 "EXPLORE_HIDE_GRID_TITLE" = "Ẩn lưới bài viết trên Khám phá";

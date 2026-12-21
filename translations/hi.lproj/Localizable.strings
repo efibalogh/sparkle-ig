@@ -536,6 +536,10 @@
 "DOWNLOADS_SCHEDULER_DOWNLOAD_CANCELLED_ERROR" = "डाउनलोड रद्द किया गया।";
 "DOWNLOAD_ERROR_MERGE_FAILED" = "वीडियो और ऑडियो को मर्ज करने में विफल";
 "DOWNLOAD_PROGRESS_MERGING" = "वीडियो और ऑडियो को मर्ज किया जा रहा है";
+"EXPLORE_CAROUSEL_BADGE_HELP" = "कैरोसेल पोस्ट के कोने में एक छोटा आइकन दिखाता है, ताकि वे एकल फ़ोटो से अलग दिखें।";
+"EXPLORE_CAROUSEL_BADGE_TITLE" = "कैरोसेल बैज दिखाएँ";
+"EXPLORE_DISABLE_VIDEO_AUTOPLAY_HELP" = "एक्सप्लोर ग्रिड के वीडियो तब तक नहीं चलते जब तक आप उन्हें खोलते नहीं।";
+"EXPLORE_DISABLE_VIDEO_AUTOPLAY_TITLE" = "वीडियो ऑटोप्ले अक्षम करें";
 "EXPLORE_GRID_HEADER" = "ग्रिड";
 "EXPLORE_HIDE_GRID_HELP" = "Explore टैब पर सुझाई गई पोस्ट का ग्रिड छिपाता है।";
 "EXPLORE_HIDE_GRID_TITLE" = "Explore पोस्ट ग्रिड छिपाएं";

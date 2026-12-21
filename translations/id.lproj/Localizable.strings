@@ -536,6 +536,10 @@
 "DOWNLOADS_SCHEDULER_DOWNLOAD_CANCELLED_ERROR" = "Unduhan dibatalkan.";
 "DOWNLOAD_ERROR_MERGE_FAILED" = "Tidak dapat menggabungkan video dan audio";
 "DOWNLOAD_PROGRESS_MERGING" = "Menggabungkan video dan audio";
+"EXPLORE_CAROUSEL_BADGE_HELP" = "Menandai postingan carousel dengan ikon kecil di sudut agar berbeda dari foto tunggal.";
+"EXPLORE_CAROUSEL_BADGE_TITLE" = "Tampilkan Lencana Carousel";
+"EXPLORE_DISABLE_VIDEO_AUTOPLAY_HELP" = "Video di kisi Jelajahi tetap diam sampai Anda membukanya.";
+"EXPLORE_DISABLE_VIDEO_AUTOPLAY_TITLE" = "Nonaktifkan Putar Otomatis Video";
 "EXPLORE_GRID_HEADER" = "Kisi";
 "EXPLORE_HIDE_GRID_HELP" = "Menyembunyikan grid postingan yang disarankan di tab Explore.";
 "EXPLORE_HIDE_GRID_TITLE" = "Sembunyikan Grid Postingan Explore";

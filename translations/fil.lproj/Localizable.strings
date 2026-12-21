@@ -536,6 +536,10 @@
 "DOWNLOADS_SCHEDULER_DOWNLOAD_CANCELLED_ERROR" = "Nakansela ang pag-download.";
 "DOWNLOAD_ERROR_MERGE_FAILED" = "Hindi maisama ang video at audio";
 "DOWNLOAD_PROGRESS_MERGING" = "Isinasama ang video at audio";
+"EXPLORE_CAROUSEL_BADGE_HELP" = "Minamarkahan ng maliit na icon sa sulok ang mga carousel post para maiba ang mga ito sa mga iisang larawan.";
+"EXPLORE_CAROUSEL_BADGE_TITLE" = "Ipakita ang Carousel Badge";
+"EXPLORE_DISABLE_VIDEO_AUTOPLAY_HELP" = "Hindi magpe-play ang mga video sa grid ng Explore hangga't hindi mo binubuksan.";
+"EXPLORE_DISABLE_VIDEO_AUTOPLAY_TITLE" = "I-disable ang Autoplay ng Video";
 "EXPLORE_GRID_HEADER" = "Grid";
 "EXPLORE_HIDE_GRID_HELP" = "Itinatago ang grid ng mga iminumungkahing post sa Explore tab.";
 "EXPLORE_HIDE_GRID_TITLE" = "Itago ang Grid ng mga Post sa Explore";

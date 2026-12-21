@@ -536,6 +536,10 @@
 "DOWNLOADS_SCHEDULER_DOWNLOAD_CANCELLED_ERROR" = "Atsisiuntimas atšauktas.";
 "DOWNLOAD_ERROR_MERGE_FAILED" = "Nepavyko sujungti vaizdo ir garso";
 "DOWNLOAD_PROGRESS_MERGING" = "Sujungiamas vaizdo įrašas ir garsas";
+"EXPLORE_CAROUSEL_BADGE_HELP" = "Pažymi karuselės įrašus maža ikona kampe, kad jie išsiskirtų iš pavienių nuotraukų.";
+"EXPLORE_CAROUSEL_BADGE_TITLE" = "Rodyti karuselės ženklelį";
+"EXPLORE_DISABLE_VIDEO_AUTOPLAY_HELP" = "Naršymo tinklelio vaizdo įrašai neleidžiami, kol jų neatidarote.";
+"EXPLORE_DISABLE_VIDEO_AUTOPLAY_TITLE" = "Išjungti automatinį vaizdo leidimą";
 "EXPLORE_GRID_HEADER" = "Tinklelis";
 "EXPLORE_HIDE_GRID_HELP" = "Slepia siūlomų įrašų tinklelį skirtuke „Naršyti“.";
 "EXPLORE_HIDE_GRID_TITLE" = "Slėpti „Naršyti“ įrašų tinklelį";

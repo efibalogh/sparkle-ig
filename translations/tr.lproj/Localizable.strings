@@ -536,6 +536,10 @@
 "DOWNLOADS_SCHEDULER_DOWNLOAD_CANCELLED_ERROR" = "İndirme iptal edildi.";
 "DOWNLOAD_ERROR_MERGE_FAILED" = "Video ve ses birleştirilemedi";
 "DOWNLOAD_PROGRESS_MERGING" = "Video ve ses birleştiriliyor";
+"EXPLORE_CAROUSEL_BADGE_HELP" = "Kaydırmalı gönderileri tek fotoğraflardan ayırt edilebilmeleri için köşede küçük bir simgeyle işaretler.";
+"EXPLORE_CAROUSEL_BADGE_TITLE" = "Kaydırmalı gönderi rozetini göster";
+"EXPLORE_DISABLE_VIDEO_AUTOPLAY_HELP" = "Keşfet ızgarasındaki videolar siz açana kadar oynatılmaz.";
+"EXPLORE_DISABLE_VIDEO_AUTOPLAY_TITLE" = "Video Otomatik Oynatmayı Devre Dışı Bırak";
 "EXPLORE_GRID_HEADER" = "Izgara";
 "EXPLORE_HIDE_GRID_HELP" = "Keşfet sekmesindeki önerilen gönderi ızgarasını gizler.";
 "EXPLORE_HIDE_GRID_TITLE" = "Keşfet Gönderileri Izgarasını Gizle";

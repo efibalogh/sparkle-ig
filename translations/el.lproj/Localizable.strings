@@ -536,6 +536,10 @@
 "DOWNLOADS_SCHEDULER_DOWNLOAD_CANCELLED_ERROR" = "Η λήψη ακυρώθηκε.";
 "DOWNLOAD_ERROR_MERGE_FAILED" = "Δεν ήταν δυνατή η συγχώνευση του βίντεο και του ήχου";
 "DOWNLOAD_PROGRESS_MERGING" = "Συγχώνευση βίντεο και ήχου";
+"EXPLORE_CAROUSEL_BADGE_HELP" = "Σημαίνει τις αναρτήσεις καρουζέλ με ένα μικρό εικονίδιο στη γωνία, ώστε να ξεχωρίζουν από τις μεμονωμένες φωτογραφίες.";
+"EXPLORE_CAROUSEL_BADGE_TITLE" = "Εμφάνιση σήματος καρουζέλ";
+"EXPLORE_DISABLE_VIDEO_AUTOPLAY_HELP" = "Τα βίντεο στο πλέγμα της Εξερεύνησης μένουν ακίνητα μέχρι να τα ανοίξεις.";
+"EXPLORE_DISABLE_VIDEO_AUTOPLAY_TITLE" = "Απενεργοποίηση Αυτόματης Αναπαραγωγής Βίντεο";
 "EXPLORE_GRID_HEADER" = "Πλέγμα";
 "EXPLORE_HIDE_GRID_HELP" = "Κρύβει το πλέγμα προτεινόμενων δημοσιεύσεων στην καρτέλα Εξερεύνηση.";
 "EXPLORE_HIDE_GRID_TITLE" = "Απόκρυψη Πλέγματος Αναρτήσεων Εξερεύνησης";

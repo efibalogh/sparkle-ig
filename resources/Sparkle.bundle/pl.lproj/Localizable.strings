@@ -536,6 +536,10 @@
 "DOWNLOADS_SCHEDULER_DOWNLOAD_CANCELLED_ERROR" = "Pobieranie anulowane.";
 "DOWNLOAD_ERROR_MERGE_FAILED" = "Nie można scalić filmu z audio";
 "DOWNLOAD_PROGRESS_MERGING" = "Scalanie filmu i dźwięku";
+"EXPLORE_CAROUSEL_BADGE_HELP" = "Oznacza posty karuzelowe małą ikoną w rogu, aby odróżniały się od pojedynczych zdjęć.";
+"EXPLORE_CAROUSEL_BADGE_TITLE" = "Pokazuj oznaczenie karuzeli";
+"EXPLORE_DISABLE_VIDEO_AUTOPLAY_HELP" = "Wideo w siatce Eksploruj nie odtwarzają się, dopóki ich nie otworzysz.";
+"EXPLORE_DISABLE_VIDEO_AUTOPLAY_TITLE" = "Wyłącz automatyczne odtwarzanie wideo";
 "EXPLORE_GRID_HEADER" = "Siatka";
 "EXPLORE_HIDE_GRID_HELP" = "Ukrywa siatkę sugerowanych postów na karcie Explore.";
 "EXPLORE_HIDE_GRID_TITLE" = "Ukryj siatkę postów w Explore";

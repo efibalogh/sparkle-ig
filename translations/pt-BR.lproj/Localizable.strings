@@ -536,6 +536,10 @@
 "DOWNLOADS_SCHEDULER_DOWNLOAD_CANCELLED_ERROR" = "Download cancelado.";
 "DOWNLOAD_ERROR_MERGE_FAILED" = "Não foi possível mesclar vídeo e áudio";
 "DOWNLOAD_PROGRESS_MERGING" = "Mesclando vídeo e áudio";
+"EXPLORE_CAROUSEL_BADGE_HELP" = "Marca as publicações em carrossel com um pequeno ícone no canto, para diferenciá-las das fotos únicas.";
+"EXPLORE_CAROUSEL_BADGE_TITLE" = "Mostrar selo de carrossel";
+"EXPLORE_DISABLE_VIDEO_AUTOPLAY_HELP" = "Os vídeos da grade do Explorar ficam parados até você abri-los.";
+"EXPLORE_DISABLE_VIDEO_AUTOPLAY_TITLE" = "Desabilitar Reprodução Automática de Vídeo";
 "EXPLORE_GRID_HEADER" = "Grade";
 "EXPLORE_HIDE_GRID_HELP" = "Oculta a grade de publicações sugeridas na aba Explorar.";
 "EXPLORE_HIDE_GRID_TITLE" = "Ocultar Grid de Posts de Exploração";

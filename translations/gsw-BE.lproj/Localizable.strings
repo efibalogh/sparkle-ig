@@ -536,6 +536,10 @@
 "DOWNLOADS_SCHEDULER_DOWNLOAD_CANCELLED_ERROR" = "Download abbroche.";
 "DOWNLOAD_ERROR_MERGE_FAILED" = "Video und Audio hei nid chönne zämegfüegt wärde";
 "DOWNLOAD_PROGRESS_MERGING" = "Am Video und Audio zämefüege";
+"EXPLORE_CAROUSEL_BADGE_HELP" = "Markiert Karussell-Biiträg mit emene chliine Symbol im Egge, dass sie sich vo einzelne Fotos abhebe.";
+"EXPLORE_CAROUSEL_BADGE_TITLE" = "Karussell-Symbol zeige";
+"EXPLORE_DISABLE_VIDEO_AUTOPLAY_HELP" = "Video im Explore-Raster bliibe still, bis du sie uufmachsch.";
+"EXPLORE_DISABLE_VIDEO_AUTOPLAY_TITLE" = "Video-Autoplay usschaute";
 "EXPLORE_GRID_HEADER" = "Grid";
 "EXPLORE_HIDE_GRID_HELP" = "Versteckt s'Grid mit vorgschlagene Posts im Explore-Tab.";
 "EXPLORE_HIDE_GRID_TITLE" = "Explore-Posts-Grid Verstecke";

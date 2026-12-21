@@ -536,6 +536,10 @@
 "DOWNLOADS_SCHEDULER_DOWNLOAD_CANCELLED_ERROR" = "Descarga cancelada.";
 "DOWNLOAD_ERROR_MERGE_FAILED" = "No se puede combinar vídeo y audio";
 "DOWNLOAD_PROGRESS_MERGING" = "Combinando vídeo y audio";
+"EXPLORE_CAROUSEL_BADGE_HELP" = "Marca las publicaciones en carrusel con un pequeño icono en la esquina para distinguirlas de las fotos individuales.";
+"EXPLORE_CAROUSEL_BADGE_TITLE" = "Mostrar insignia de carrusel";
+"EXPLORE_DISABLE_VIDEO_AUTOPLAY_HELP" = "Los vídeos de la cuadrícula de Explorar no se reproducen hasta que los abras.";
+"EXPLORE_DISABLE_VIDEO_AUTOPLAY_TITLE" = "Desactivar reproducción automática de vídeo";
 "EXPLORE_GRID_HEADER" = "Cuadrícula";
 "EXPLORE_HIDE_GRID_HELP" = "Oculta la cuadrícula de publicaciones sugeridas en la pestaña Explorar.";
 "EXPLORE_HIDE_GRID_TITLE" = "Ocultar cuadrícula de publicaciones de Explorar";

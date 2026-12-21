@@ -536,6 +536,10 @@
 "DOWNLOADS_SCHEDULER_DOWNLOAD_CANCELLED_ERROR" = "Download abgebrochen.";
 "DOWNLOAD_ERROR_MERGE_FAILED" = "Video und Audio konnten nicht kombiniert werden";
 "DOWNLOAD_PROGRESS_MERGING" = "Video und Audio werden kombiniert";
+"EXPLORE_CAROUSEL_BADGE_HELP" = "Markiert Karussell-Beiträge mit einem kleinen Symbol in der Ecke, damit sie sich von einzelnen Fotos abheben.";
+"EXPLORE_CAROUSEL_BADGE_TITLE" = "Karussell-Symbol anzeigen";
+"EXPLORE_DISABLE_VIDEO_AUTOPLAY_HELP" = "Videos im Erkunden-Raster bleiben still, bis du sie öffnest.";
+"EXPLORE_DISABLE_VIDEO_AUTOPLAY_TITLE" = "Automatische Videowiedergabe deaktivieren";
 "EXPLORE_GRID_HEADER" = "Raster";
 "EXPLORE_HIDE_GRID_HELP" = "Blendet das Raster vorgeschlagener Beiträge im Erkunden-Tab aus.";
 "EXPLORE_HIDE_GRID_TITLE" = "Erkunden-Beitrags-Gitter ausblenden";

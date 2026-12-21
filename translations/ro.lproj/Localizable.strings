@@ -536,6 +536,10 @@
 "DOWNLOADS_SCHEDULER_DOWNLOAD_CANCELLED_ERROR" = "Descărcare anulată.";
 "DOWNLOAD_ERROR_MERGE_FAILED" = "Nu se poate fuziona video și audio";
 "DOWNLOAD_PROGRESS_MERGING" = "Se fuzionează video și audio";
+"EXPLORE_CAROUSEL_BADGE_HELP" = "Marchează postările carusel cu o pictogramă mică în colț, ca să se deosebească de fotografiile individuale.";
+"EXPLORE_CAROUSEL_BADGE_TITLE" = "Afișează insigna de carusel";
+"EXPLORE_DISABLE_VIDEO_AUTOPLAY_HELP" = "Clipurile din grila Explorează nu pornesc până nu le deschizi.";
+"EXPLORE_DISABLE_VIDEO_AUTOPLAY_TITLE" = "Dezactivare redare automată video";
 "EXPLORE_GRID_HEADER" = "Grilă";
 "EXPLORE_HIDE_GRID_HELP" = "Ascunde grila de postări sugerate din fila Explorează.";
 "EXPLORE_HIDE_GRID_TITLE" = "Ascunde grilă postări explorare";

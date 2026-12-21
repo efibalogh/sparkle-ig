@@ -536,6 +536,10 @@
 "DOWNLOADS_SCHEDULER_DOWNLOAD_CANCELLED_ERROR" = "ダウンロードをキャンセルしました。";
 "DOWNLOAD_ERROR_MERGE_FAILED" = "ビデオとオーディオを結合できません";
 "DOWNLOAD_PROGRESS_MERGING" = "ビデオとオーディオを結合中";
+"EXPLORE_CAROUSEL_BADGE_HELP" = "カルーセル投稿の隅に小さなアイコンを表示し、単一の写真と区別できるようにします。";
+"EXPLORE_CAROUSEL_BADGE_TITLE" = "カルーセルバッジを表示";
+"EXPLORE_DISABLE_VIDEO_AUTOPLAY_HELP" = "発見タブのグリッドの動画は、開くまで再生されません。";
+"EXPLORE_DISABLE_VIDEO_AUTOPLAY_TITLE" = "動画自動再生を無効化";
 "EXPLORE_GRID_HEADER" = "グリッド";
 "EXPLORE_HIDE_GRID_HELP" = "発見タブのおすすめ投稿グリッドを非表示にします。";
 "EXPLORE_HIDE_GRID_TITLE" = "探索投稿グリッドを非表示";

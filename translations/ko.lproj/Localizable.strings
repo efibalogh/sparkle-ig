@@ -536,6 +536,10 @@
 "DOWNLOADS_SCHEDULER_DOWNLOAD_CANCELLED_ERROR" = "다운로드가 취소되었습니다.";
 "DOWNLOAD_ERROR_MERGE_FAILED" = "비디오 및 오디오를 병합할 수 없습니다.";
 "DOWNLOAD_PROGRESS_MERGING" = "비디오 및 오디오 병합 중";
+"EXPLORE_CAROUSEL_BADGE_HELP" = "캐러셀 게시물 모서리에 작은 아이콘을 표시해 단일 사진과 구분합니다.";
+"EXPLORE_CAROUSEL_BADGE_TITLE" = "캐러셀 배지 표시";
+"EXPLORE_DISABLE_VIDEO_AUTOPLAY_HELP" = "탐색 그리드의 동영상은 열기 전까지 재생되지 않습니다.";
+"EXPLORE_DISABLE_VIDEO_AUTOPLAY_TITLE" = "비디오 자동재생 비활성화";
 "EXPLORE_GRID_HEADER" = "그리드";
 "EXPLORE_HIDE_GRID_HELP" = "탐색 탭의 추천 게시물 그리드를 숨깁니다.";
 "EXPLORE_HIDE_GRID_TITLE" = "탐색 게시물 그리드 숨기기";

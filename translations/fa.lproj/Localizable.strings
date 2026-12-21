@@ -536,6 +536,10 @@
 "DOWNLOADS_SCHEDULER_DOWNLOAD_CANCELLED_ERROR" = "دانلود لغو شد.";
 "DOWNLOAD_ERROR_MERGE_FAILED" = "ادغام ویدیو و صدا ممکن نشد";
 "DOWNLOAD_PROGRESS_MERGING" = "در حال ادغام ویدیو و صدا";
+"EXPLORE_CAROUSEL_BADGE_HELP" = "پست‌های چرخ‌فلک را با یک نماد کوچک در گوشه مشخص می‌کند تا از عکس‌های تکی متمایز شوند.";
+"EXPLORE_CAROUSEL_BADGE_TITLE" = "نمایش نشان چرخ‌فلک";
+"EXPLORE_DISABLE_VIDEO_AUTOPLAY_HELP" = "ویدیوهای شبکهٔ کاوش تا وقتی بازشان نکنید پخش نمی‌شوند.";
+"EXPLORE_DISABLE_VIDEO_AUTOPLAY_TITLE" = "غیرفعال کردن پخش خودکار ویدیو";
 "EXPLORE_GRID_HEADER" = "شبکه";
 "EXPLORE_HIDE_GRID_HELP" = "شبکه پست‌های پیشنهادی را در تب اکسپلور پنهان می‌کند.";
 "EXPLORE_HIDE_GRID_TITLE" = "پنهان‌سازی شبکه پست‌های اکسپلور";

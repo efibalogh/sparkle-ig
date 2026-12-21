@@ -30,6 +30,8 @@ static NSDictionary *SPKBootstrapDefaults(void) {
         @"interface_hide_msgs_tab" : @(NO),
         @"interface_hide_explore_tab" : @(NO),
         @"explore_square_grid" : @(NO),
+        @"explore_disable_autoplay" : @(NO),
+        @"explore_carousel_badge" : @(YES),
         @"interface_hide_create_tab" : @(NO),
         @"interface_hide_profile_tab" : @(NO),
         @"interface_hide_tab_bar_in_messages_only" : @(NO),

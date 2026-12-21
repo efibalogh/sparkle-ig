@@ -7,6 +7,7 @@
 #import "../SPKTopicSettingsSupport.h"
 
 static NSString *const kSPKExploreHideGridKey = @"explore_hide_grid";
+static NSString *const kSPKExploreDisableAutoplayKey = @"explore_disable_autoplay";
 
 @implementation SPKExploreSettingsProvider
 
@@ -28,6 +29,25 @@ static NSString *const kSPKExploreHideGridKey = @"explore_hide_grid";
                                                           icon:SPKSettingsIcon(@"grid_square")
                                                    defaultsKey:@"explore_square_grid"],
                                SPKL(@"EXPLORE_SQUARE_GRID_HELP")),
+            ({
+                SPKSetting *autoplay = SPKSettingWithHelp([SPKSetting switchCellWithTitle:SPKL(@"EXPLORE_DISABLE_VIDEO_AUTOPLAY_TITLE")
+                                                                                     icon:SPKSettingsIcon(@"autoplay_off")
+                                                                              defaultsKey:kSPKExploreDisableAutoplayKey],
+                                                          SPKL(@"EXPLORE_DISABLE_VIDEO_AUTOPLAY_HELP"));
+                // Shows or hides the Carousel Badge row below.
+                autoplay.reloadsTableOnSwitchChange = YES;
+                SPKSettingMarkedNew(autoplay, @"v1.8.0");
+            }),
+            ({
+                SPKSetting *badge = SPKSettingWithHelp([SPKSetting switchCellWithTitle:SPKL(@"EXPLORE_CAROUSEL_BADGE_TITLE")
+                                                                                  icon:SPKSettingsIcon(@"carousel")
+                                                                           defaultsKey:@"explore_carousel_badge"],
+                                                       SPKL(@"EXPLORE_CAROUSEL_BADGE_HELP"));
+                badge.hiddenProvider = ^BOOL {
+                    return ![SPKUtils getBoolPref:kSPKExploreDisableAutoplayKey];
+                };
+                SPKSettingMarkedNew(badge, @"v1.8.0");
+            }),
         ],
                         nil),
         SPKTopicSection(SPKL(@"EXPLORE_SEARCH_HEADER"), @[

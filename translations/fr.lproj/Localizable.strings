@@ -536,6 +536,10 @@
 "DOWNLOADS_SCHEDULER_DOWNLOAD_CANCELLED_ERROR" = "Téléchargement annulé.";
 "DOWNLOAD_ERROR_MERGE_FAILED" = "Impossible de fusionner la vidéo et l'audio";
 "DOWNLOAD_PROGRESS_MERGING" = "Fusion de la vidéo et de l'audio";
+"EXPLORE_CAROUSEL_BADGE_HELP" = "Signale les publications carrousel par une petite icône dans le coin, pour les distinguer des photos uniques.";
+"EXPLORE_CAROUSEL_BADGE_TITLE" = "Afficher le badge carrousel";
+"EXPLORE_DISABLE_VIDEO_AUTOPLAY_HELP" = "Les vidéos de la grille Explorer restent immobiles jusqu'à ce que vous les ouvriez.";
+"EXPLORE_DISABLE_VIDEO_AUTOPLAY_TITLE" = "Désactiver la lecture automatique vidéo";
 "EXPLORE_GRID_HEADER" = "Grille";
 "EXPLORE_HIDE_GRID_HELP" = "Masque la grille de publications suggérées de l'onglet Explorer.";
 "EXPLORE_HIDE_GRID_TITLE" = "Masquer la grille de publications Explorer";

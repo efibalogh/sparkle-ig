@@ -536,6 +536,10 @@
 "DOWNLOADS_SCHEDULER_DOWNLOAD_CANCELLED_ERROR" = "Завантаження скасовано.";
 "DOWNLOAD_ERROR_MERGE_FAILED" = "Не вдалося об'єднати відео та аудіо";
 "DOWNLOAD_PROGRESS_MERGING" = "Об'єднання відео та аудіо";
+"EXPLORE_CAROUSEL_BADGE_HELP" = "Позначає дописи-каруселі маленьким значком у куті, щоб їх можна було відрізнити від окремих фото.";
+"EXPLORE_CAROUSEL_BADGE_TITLE" = "Показувати значок каруселі";
+"EXPLORE_DISABLE_VIDEO_AUTOPLAY_HELP" = "Відео в сітці розділу «Дослідити» не відтворюються, доки ви їх не відкриєте.";
+"EXPLORE_DISABLE_VIDEO_AUTOPLAY_TITLE" = "Відключити автозапуск відео";
 "EXPLORE_GRID_HEADER" = "Сітка";
 "EXPLORE_HIDE_GRID_HELP" = "Приховує сітку рекомендованих дописів на вкладці Цікаве.";
 "EXPLORE_HIDE_GRID_TITLE" = "Приховати сітку постів Explore";

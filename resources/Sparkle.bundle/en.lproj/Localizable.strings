@@ -599,6 +599,10 @@
 "DOWNLOADS_SCHEDULER_DOWNLOAD_CANCELLED_ERROR" = "Download cancelled.";
 "DOWNLOAD_ERROR_MERGE_FAILED" = "Unable to merge video and audio";
 "DOWNLOAD_PROGRESS_MERGING" = "Merging video and audio";
+"EXPLORE_CAROUSEL_BADGE_HELP" = "Marks carousel posts with a small icon in the corner, so they stand apart from single photos.";
+"EXPLORE_CAROUSEL_BADGE_TITLE" = "Show Carousel Badge";
+"EXPLORE_DISABLE_VIDEO_AUTOPLAY_HELP" = "Videos in the Explore grid stay still until you open them.";
+"EXPLORE_DISABLE_VIDEO_AUTOPLAY_TITLE" = "Disable Video Autoplay";
 "EXPLORE_GRID_HEADER" = "Grid";
 "EXPLORE_HIDE_GRID_HELP" = "Hides the grid of suggested posts on the Explore tab.";
 "EXPLORE_HIDE_GRID_TITLE" = "Hide Explore Posts Grid";

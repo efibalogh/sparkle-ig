@@ -536,6 +536,10 @@
 "DOWNLOADS_SCHEDULER_DOWNLOAD_CANCELLED_ERROR" = "Загрузка отменена.";
 "DOWNLOAD_ERROR_MERGE_FAILED" = "Не удалось объединить видео и аудио";
 "DOWNLOAD_PROGRESS_MERGING" = "Объединение видео и аудио";
+"EXPLORE_CAROUSEL_BADGE_HELP" = "Отмечает посты-карусели маленьким значком в углу, чтобы их можно было отличить от одиночных фото.";
+"EXPLORE_CAROUSEL_BADGE_TITLE" = "Показывать значок карусели";
+"EXPLORE_DISABLE_VIDEO_AUTOPLAY_HELP" = "Видео в сетке раздела «Исследование» не воспроизводятся, пока вы их не откроете.";
+"EXPLORE_DISABLE_VIDEO_AUTOPLAY_TITLE" = "Отключить автоматическое воспроизведение видео";
 "EXPLORE_GRID_HEADER" = "Сетка";
 "EXPLORE_HIDE_GRID_HELP" = "Скрывает сетку рекомендованных публикаций на вкладке Интересное.";
 "EXPLORE_HIDE_GRID_TITLE" = "Скрыть сетку постов Explore";
