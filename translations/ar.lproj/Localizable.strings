@@ -538,6 +538,10 @@
 "DOWNLOAD_PROGRESS_MERGING" = "دمج الفيديو والصوت";
 "EXPLORE_CAROUSEL_BADGE_HELP" = "تضع أيقونة صغيرة في زاوية المنشورات الدوّارة لتمييزها عن الصور المفردة.";
 "EXPLORE_CAROUSEL_BADGE_TITLE" = "إظهار شارة المنشور الدوّار";
+"EXPLORE_DEFAULT_FEED_HELP" = "الخلاصة التي يُفتح بها الاستكشاف. لك هي الإعداد الافتراضي في Instagram. يمنع خيارا غير مخصص وتذكّر الأخير أيضًا Instagram من العودة إلى لك بعد عشر دقائق من الابتعاد. فقط حيث يوفّر Instagram خيار غير مخصص.";
+"EXPLORE_DEFAULT_FEED_NOT_PERSONALIZED_OPTION" = "غير مخصص";
+"EXPLORE_DEFAULT_FEED_REMEMBER_LAST_OPTION" = "تذكّر الأخير";
+"EXPLORE_DEFAULT_FEED_TITLE" = "الخلاصة الافتراضية";
 "EXPLORE_DISABLE_VIDEO_AUTOPLAY_HELP" = "تبقى الفيديوهات في شبكة الاستكشاف متوقفة حتى تفتحها.";
 "EXPLORE_DISABLE_VIDEO_AUTOPLAY_TITLE" = "تعطيل التشغيل التلقائي للفيديو";
 "EXPLORE_GRID_HEADER" = "الشبكة";

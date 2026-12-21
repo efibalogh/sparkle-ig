@@ -538,6 +538,10 @@
 "DOWNLOAD_PROGRESS_MERGING" = "Fusion de la vidéo et de l'audio";
 "EXPLORE_CAROUSEL_BADGE_HELP" = "Signale les publications carrousel par une petite icône dans le coin, pour les distinguer des photos uniques.";
 "EXPLORE_CAROUSEL_BADGE_TITLE" = "Afficher le badge carrousel";
+"EXPLORE_DEFAULT_FEED_HELP" = "Le fil dans lequel s'ouvre Explorer. Pour vous est le réglage par défaut d'Instagram. Non personnalisé et Mémoriser le dernier empêchent aussi Instagram de revenir à Pour vous après dix minutes d'absence. Uniquement là où Instagram propose Non personnalisé.";
+"EXPLORE_DEFAULT_FEED_NOT_PERSONALIZED_OPTION" = "Non personnalisé";
+"EXPLORE_DEFAULT_FEED_REMEMBER_LAST_OPTION" = "Mémoriser le dernier";
+"EXPLORE_DEFAULT_FEED_TITLE" = "Fil par défaut";
 "EXPLORE_DISABLE_VIDEO_AUTOPLAY_HELP" = "Les vidéos de la grille Explorer restent immobiles jusqu'à ce que vous les ouvriez.";
 "EXPLORE_DISABLE_VIDEO_AUTOPLAY_TITLE" = "Désactiver la lecture automatique vidéo";
 "EXPLORE_GRID_HEADER" = "Grille";

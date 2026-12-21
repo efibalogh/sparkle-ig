@@ -32,6 +32,7 @@ UIMenu *SPKProfileGridFilterModeMenu(void);
 /// "Keep Speed For" choices for a playback controls scope key (`stories_playback_speed_scope`, ...).
 UIMenu *SPKPlaybackSpeedScopeMenu(NSString *defaultsKey);
 UIMenu *SPKMainFeedModeMenu(void);
+UIMenu *SPKExploreFeedModeMenu(void);
 UIMenu *SPKSeenButtonPositionMenu(void);
 UIMenu *SPKHiddenChatsRevealResetMenu(void);
 UIMenu *SPKLastActiveFormatMenu(void);

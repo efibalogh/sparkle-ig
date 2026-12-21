@@ -538,6 +538,10 @@
 "DOWNLOAD_PROGRESS_MERGING" = "Merging video and audio";
 "EXPLORE_CAROUSEL_BADGE_HELP" = "Marks carousel posts with a small icon in the corner, so they stand apart from single photos.";
 "EXPLORE_CAROUSEL_BADGE_TITLE" = "Show Carousel Badge";
+"EXPLORE_DEFAULT_FEED_HELP" = "The feed Explore opens in. For You is Instagram's default. Not Personalized and Remember Last also keep Instagram from switching back to For You after ten minutes away. Only where Instagram offers Not Personalized.";
+"EXPLORE_DEFAULT_FEED_NOT_PERSONALIZED_OPTION" = "Not Personalized";
+"EXPLORE_DEFAULT_FEED_REMEMBER_LAST_OPTION" = "Remember Last";
+"EXPLORE_DEFAULT_FEED_TITLE" = "Default Feed";
 "EXPLORE_DISABLE_VIDEO_AUTOPLAY_HELP" = "Videos in the Explore grid stay still until you open them.";
 "EXPLORE_DISABLE_VIDEO_AUTOPLAY_TITLE" = "Disable Video Autoplay";
 "EXPLORE_GRID_HEADER" = "Grid";

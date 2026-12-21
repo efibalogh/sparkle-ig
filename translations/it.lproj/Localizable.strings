@@ -538,6 +538,10 @@
 "DOWNLOAD_PROGRESS_MERGING" = "Unione video e audio";
 "EXPLORE_CAROUSEL_BADGE_HELP" = "Contrassegna i post carosello con una piccola icona nell'angolo, per distinguerli dalle foto singole.";
 "EXPLORE_CAROUSEL_BADGE_TITLE" = "Mostra badge carosello";
+"EXPLORE_DEFAULT_FEED_HELP" = "Il feed in cui si apre Esplora. Per te è l'impostazione predefinita di Instagram. Non personalizzato e Ricorda l'ultimo impediscono anche a Instagram di tornare a Per te dopo dieci minuti di assenza. Solo dove Instagram offre Non personalizzato.";
+"EXPLORE_DEFAULT_FEED_NOT_PERSONALIZED_OPTION" = "Non personalizzato";
+"EXPLORE_DEFAULT_FEED_REMEMBER_LAST_OPTION" = "Ricorda l'ultimo";
+"EXPLORE_DEFAULT_FEED_TITLE" = "Feed predefinito";
 "EXPLORE_DISABLE_VIDEO_AUTOPLAY_HELP" = "I video nella griglia Esplora restano fermi finché non li apri.";
 "EXPLORE_DISABLE_VIDEO_AUTOPLAY_TITLE" = "Disabilita Riproduzione Automatica Video";
 "EXPLORE_GRID_HEADER" = "Griglia";

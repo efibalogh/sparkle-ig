@@ -30,6 +30,15 @@ static NSString *const kSPKExploreDisableAutoplayKey = @"explore_disable_autopla
                                                    defaultsKey:@"explore_square_grid"],
                                SPKL(@"EXPLORE_SQUARE_GRID_HELP")),
             ({
+                SPKSetting *feed = SPKSettingWithHelp(SPKSettingApplySelectedMenuIcon([SPKSetting menuCellWithTitle:SPKL(@"EXPLORE_DEFAULT_FEED_TITLE")
+                                                                                                                 icon:SPKSettingsIcon(@"user_circle")
+                                                                                                                 menu:SPKExploreFeedModeMenu()],
+                                                                                      SPKSettingsIcon(@"globe")),
+                                                      SPKL(@"EXPLORE_DEFAULT_FEED_HELP"));
+                feed.defaultsKey = @"explore_feed_mode";
+                SPKSettingMarkedNew(feed, @"v1.8.0");
+            }),
+            ({
                 SPKSetting *autoplay = SPKSettingWithHelp([SPKSetting switchCellWithTitle:SPKL(@"EXPLORE_DISABLE_VIDEO_AUTOPLAY_TITLE")
                                                                                      icon:SPKSettingsIcon(@"autoplay_off")
                                                                               defaultsKey:kSPKExploreDisableAutoplayKey],

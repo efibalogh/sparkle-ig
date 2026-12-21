@@ -538,6 +538,10 @@
 "DOWNLOAD_PROGRESS_MERGING" = "در حال ادغام ویدیو و صدا";
 "EXPLORE_CAROUSEL_BADGE_HELP" = "پست‌های چرخ‌فلک را با یک نماد کوچک در گوشه مشخص می‌کند تا از عکس‌های تکی متمایز شوند.";
 "EXPLORE_CAROUSEL_BADGE_TITLE" = "نمایش نشان چرخ‌فلک";
+"EXPLORE_DEFAULT_FEED_HELP" = "فیدی که کاوش با آن باز می‌شود. برای شما پیش‌فرض Instagram است. غیرشخصی‌سازی‌شده و به خاطر سپردن آخرین همچنین مانع می‌شوند Instagram پس از ده دقیقه دوری به برای شما برگردد. فقط جایی که Instagram گزینهٔ غیرشخصی‌سازی‌شده را ارائه می‌دهد.";
+"EXPLORE_DEFAULT_FEED_NOT_PERSONALIZED_OPTION" = "غیرشخصی‌سازی‌شده";
+"EXPLORE_DEFAULT_FEED_REMEMBER_LAST_OPTION" = "به خاطر سپردن آخرین";
+"EXPLORE_DEFAULT_FEED_TITLE" = "فید پیش‌فرض";
 "EXPLORE_DISABLE_VIDEO_AUTOPLAY_HELP" = "ویدیوهای شبکهٔ کاوش تا وقتی بازشان نکنید پخش نمی‌شوند.";
 "EXPLORE_DISABLE_VIDEO_AUTOPLAY_TITLE" = "غیرفعال کردن پخش خودکار ویدیو";
 "EXPLORE_GRID_HEADER" = "شبکه";

@@ -538,6 +538,10 @@
 "DOWNLOAD_PROGRESS_MERGING" = "वीडियो और ऑडियो को मर्ज किया जा रहा है";
 "EXPLORE_CAROUSEL_BADGE_HELP" = "कैरोसेल पोस्ट के कोने में एक छोटा आइकन दिखाता है, ताकि वे एकल फ़ोटो से अलग दिखें।";
 "EXPLORE_CAROUSEL_BADGE_TITLE" = "कैरोसेल बैज दिखाएँ";
+"EXPLORE_DEFAULT_FEED_HELP" = "वह फ़ीड जिसमें एक्सप्लोर खुलता है। आपके लिए Instagram का डिफ़ॉल्ट है। गैर-वैयक्तिकृत और पिछला याद रखें Instagram को दस मिनट दूर रहने के बाद आपके लिए पर लौटने से भी रोकते हैं। केवल वहीं जहाँ Instagram गैर-वैयक्तिकृत देता है।";
+"EXPLORE_DEFAULT_FEED_NOT_PERSONALIZED_OPTION" = "गैर-वैयक्तिकृत";
+"EXPLORE_DEFAULT_FEED_REMEMBER_LAST_OPTION" = "पिछला याद रखें";
+"EXPLORE_DEFAULT_FEED_TITLE" = "डिफ़ॉल्ट फ़ीड";
 "EXPLORE_DISABLE_VIDEO_AUTOPLAY_HELP" = "एक्सप्लोर ग्रिड के वीडियो तब तक नहीं चलते जब तक आप उन्हें खोलते नहीं।";
 "EXPLORE_DISABLE_VIDEO_AUTOPLAY_TITLE" = "वीडियो ऑटोप्ले अक्षम करें";
 "EXPLORE_GRID_HEADER" = "ग्रिड";

@@ -538,6 +538,10 @@
 "DOWNLOAD_PROGRESS_MERGING" = "ビデオとオーディオを結合中";
 "EXPLORE_CAROUSEL_BADGE_HELP" = "カルーセル投稿の隅に小さなアイコンを表示し、単一の写真と区別できるようにします。";
 "EXPLORE_CAROUSEL_BADGE_TITLE" = "カルーセルバッジを表示";
+"EXPLORE_DEFAULT_FEED_HELP" = "発見タブを開いたときのフィードです。おすすめはInstagramのデフォルトです。パーソナライズなしと前回の選択を記憶では、10分離れた後におすすめに戻ることもなくなります。Instagramがパーソナライズなしを提供している場合のみ。";
+"EXPLORE_DEFAULT_FEED_NOT_PERSONALIZED_OPTION" = "パーソナライズなし";
+"EXPLORE_DEFAULT_FEED_REMEMBER_LAST_OPTION" = "前回の選択を記憶";
+"EXPLORE_DEFAULT_FEED_TITLE" = "デフォルトのフィード";
 "EXPLORE_DISABLE_VIDEO_AUTOPLAY_HELP" = "発見タブのグリッドの動画は、開くまで再生されません。";
 "EXPLORE_DISABLE_VIDEO_AUTOPLAY_TITLE" = "動画自動再生を無効化";
 "EXPLORE_GRID_HEADER" = "グリッド";

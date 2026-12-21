@@ -538,6 +538,10 @@
 "DOWNLOAD_PROGRESS_MERGING" = "正在合併影片與音訊";
 "EXPLORE_CAROUSEL_BADGE_HELP" = "在輪播貼文的角落顯示一個小圖示，以便與單張相片區分。";
 "EXPLORE_CAROUSEL_BADGE_TITLE" = "顯示輪播標記";
+"EXPLORE_DEFAULT_FEED_HELP" = "探索開啟時顯示的動態。為你推薦是 Instagram 的預設設定。非個人化和記住上次也會防止 Instagram 在離開十分鐘後切回為你推薦。僅在 Instagram 提供非個人化時適用。";
+"EXPLORE_DEFAULT_FEED_NOT_PERSONALIZED_OPTION" = "非個人化";
+"EXPLORE_DEFAULT_FEED_REMEMBER_LAST_OPTION" = "記住上次";
+"EXPLORE_DEFAULT_FEED_TITLE" = "預設動態";
 "EXPLORE_DISABLE_VIDEO_AUTOPLAY_HELP" = "探索格狀檢視中的影片在你開啟之前不會播放。";
 "EXPLORE_DISABLE_VIDEO_AUTOPLAY_TITLE" = "停用影片自動播放";
 "EXPLORE_GRID_HEADER" = "格狀檢視";

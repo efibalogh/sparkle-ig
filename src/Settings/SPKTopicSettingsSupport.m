@@ -298,6 +298,20 @@ UIMenu *SPKMainFeedModeMenu(void) {
     ]];
 }
 
+UIMenu *SPKExploreFeedModeMenu(void) {
+    return [UIMenu menuWithChildren:@[
+        SPKMenuCommand(SPKL(@"MENU_FOR_YOU"), @"user_circle", nil, @"explore_feed_mode", @"default", NO),
+        SPKMenuCommand(SPKL(@"EXPLORE_DEFAULT_FEED_NOT_PERSONALIZED_OPTION"), @"globe", nil, @"explore_feed_mode", @"non_personalized", NO),
+        [UIMenu menuWithTitle:@""
+                        image:nil
+                   identifier:nil
+                      options:UIMenuOptionsDisplayInline
+                     children:@[
+                         SPKMenuCommand(SPKL(@"EXPLORE_DEFAULT_FEED_REMEMBER_LAST_OPTION"), @"history", nil, @"explore_feed_mode", @"remember", NO)
+                     ]]
+    ]];
+}
+
 UIMenu *SPKLinkOpeningModeMenu(void) {
     return [UIMenu menuWithChildren:@[
         SPKMenuCommand(SPKL(@"MENU_DEFAULT"), nil, nil, @"general_link_opening_mode", @"default", NO),

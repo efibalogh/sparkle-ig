@@ -538,6 +538,10 @@
 "DOWNLOAD_PROGRESS_MERGING" = "Video und Audio werden kombiniert";
 "EXPLORE_CAROUSEL_BADGE_HELP" = "Markiert Karussell-Beiträge mit einem kleinen Symbol in der Ecke, damit sie sich von einzelnen Fotos abheben.";
 "EXPLORE_CAROUSEL_BADGE_TITLE" = "Karussell-Symbol anzeigen";
+"EXPLORE_DEFAULT_FEED_HELP" = "Der Feed, in dem sich Erkunden öffnet. Für dich ist Instagrams Standard. Nicht personalisiert und Zuletzt gewählt verhindern außerdem, dass Instagram nach zehn Minuten Abwesenheit zurück zu Für dich wechselt. Nur wo Instagram Nicht personalisiert anbietet.";
+"EXPLORE_DEFAULT_FEED_NOT_PERSONALIZED_OPTION" = "Nicht personalisiert";
+"EXPLORE_DEFAULT_FEED_REMEMBER_LAST_OPTION" = "Zuletzt gewählt";
+"EXPLORE_DEFAULT_FEED_TITLE" = "Standard-Feed";
 "EXPLORE_DISABLE_VIDEO_AUTOPLAY_HELP" = "Videos im Erkunden-Raster bleiben still, bis du sie öffnest.";
 "EXPLORE_DISABLE_VIDEO_AUTOPLAY_TITLE" = "Automatische Videowiedergabe deaktivieren";
 "EXPLORE_GRID_HEADER" = "Raster";

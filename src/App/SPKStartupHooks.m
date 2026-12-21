@@ -61,6 +61,7 @@ FOUNDATION_EXPORT void SPKInstallTweakLaunchCriticalHooks(void);
 FOUNDATION_EXPORT void SPKInstallOpenLinkFromClipboardHooksIfEnabled(void);
 FOUNDATION_EXPORT void SPKInstallHideExploreGridHooksIfEnabled(void);
 FOUNDATION_EXPORT void SPKInstallDisableExploreAutoplayHooksIfNeeded(void);
+FOUNDATION_EXPORT void SPKInstallExploreDefaultFeedHooksIfNeeded(void);
 FOUNDATION_EXPORT void SPKInstallHideTrendingSearchesHooksIfEnabled(void);
 FOUNDATION_EXPORT void SPKInstallCustomFontHooksIfEnabled(void);
 FOUNDATION_EXPORT void SPKInstallOLEDDarkModeHooksIfEnabled(void);
@@ -213,6 +214,9 @@ void SPKInstallLaunchCriticalHooks(void) {
     SPK_INSTALL(SPKInstallNativeTabBarHooksIfEnabled);
     SPK_INSTALL(SPKInstallTweakLaunchCriticalHooks);
     SPK_INSTALL(SPKInstallFollowingFeedHooksIfEnabled);
+    // Explore's first grid request and the flash cache decide between For You
+    // and Not Personalized right after launch, before any surface timer fires.
+    SPK_INSTALL(SPKInstallExploreDefaultFeedHooksIfNeeded);
     SPK_INSTALL(SPKInstallAdBlockingEarlyHooksIfEnabled);
     // Instagram starts locating (and the Friends Map uploads) as the session comes
     // up. A fake location installed with the delayed Messages surface would let

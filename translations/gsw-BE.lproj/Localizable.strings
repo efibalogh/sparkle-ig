@@ -538,6 +538,10 @@
 "DOWNLOAD_PROGRESS_MERGING" = "Am Video und Audio zämefüege";
 "EXPLORE_CAROUSEL_BADGE_HELP" = "Markiert Karussell-Biiträg mit emene chliine Symbol im Egge, dass sie sich vo einzelne Fotos abhebe.";
 "EXPLORE_CAROUSEL_BADGE_TITLE" = "Karussell-Symbol zeige";
+"EXPLORE_DEFAULT_FEED_HELP" = "De Feed, wo Explore drin uufgaht. Für di isch dr Standard vo Instagram. Nöd personalisiert und Zletscht gwählt verhinderet au, dass Instagram nach zäh Minute Abwäseheit zrugg zu Für di wächslet. Nur wo Instagram Nöd personalisiert aabiätet.";
+"EXPLORE_DEFAULT_FEED_NOT_PERSONALIZED_OPTION" = "Nöd personalisiert";
+"EXPLORE_DEFAULT_FEED_REMEMBER_LAST_OPTION" = "Zletscht gwählt";
+"EXPLORE_DEFAULT_FEED_TITLE" = "Standard-Feed";
 "EXPLORE_DISABLE_VIDEO_AUTOPLAY_HELP" = "Video im Explore-Raster bliibe still, bis du sie uufmachsch.";
 "EXPLORE_DISABLE_VIDEO_AUTOPLAY_TITLE" = "Video-Autoplay usschaute";
 "EXPLORE_GRID_HEADER" = "Grid";

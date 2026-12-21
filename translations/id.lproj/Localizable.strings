@@ -538,6 +538,10 @@
 "DOWNLOAD_PROGRESS_MERGING" = "Menggabungkan video dan audio";
 "EXPLORE_CAROUSEL_BADGE_HELP" = "Menandai postingan carousel dengan ikon kecil di sudut agar berbeda dari foto tunggal.";
 "EXPLORE_CAROUSEL_BADGE_TITLE" = "Tampilkan Lencana Carousel";
+"EXPLORE_DEFAULT_FEED_HELP" = "Feed tempat Jelajahi terbuka. Untuk Anda adalah default Instagram. Tidak Dipersonalisasi dan Ingat Terakhir juga mencegah Instagram kembali ke Untuk Anda setelah sepuluh menit pergi. Hanya jika Instagram menyediakan Tidak Dipersonalisasi.";
+"EXPLORE_DEFAULT_FEED_NOT_PERSONALIZED_OPTION" = "Tidak Dipersonalisasi";
+"EXPLORE_DEFAULT_FEED_REMEMBER_LAST_OPTION" = "Ingat Terakhir";
+"EXPLORE_DEFAULT_FEED_TITLE" = "Feed Default";
 "EXPLORE_DISABLE_VIDEO_AUTOPLAY_HELP" = "Video di kisi Jelajahi tetap diam sampai Anda membukanya.";
 "EXPLORE_DISABLE_VIDEO_AUTOPLAY_TITLE" = "Nonaktifkan Putar Otomatis Video";
 "EXPLORE_GRID_HEADER" = "Kisi";

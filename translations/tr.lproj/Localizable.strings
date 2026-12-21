@@ -538,6 +538,10 @@
 "DOWNLOAD_PROGRESS_MERGING" = "Video ve ses birleştiriliyor";
 "EXPLORE_CAROUSEL_BADGE_HELP" = "Kaydırmalı gönderileri tek fotoğraflardan ayırt edilebilmeleri için köşede küçük bir simgeyle işaretler.";
 "EXPLORE_CAROUSEL_BADGE_TITLE" = "Kaydırmalı gönderi rozetini göster";
+"EXPLORE_DEFAULT_FEED_HELP" = "Keşfet'in açıldığı akış. Sana Özel, Instagram'ın varsayılanıdır. Kişiselleştirilmemiş ve Sonuncuyu hatırla, Instagram'ın on dakika uzak kaldıktan sonra Sana Özel'e dönmesini de engeller. Yalnızca Instagram'ın Kişiselleştirilmemiş seçeneğini sunduğu yerlerde.";
+"EXPLORE_DEFAULT_FEED_NOT_PERSONALIZED_OPTION" = "Kişiselleştirilmemiş";
+"EXPLORE_DEFAULT_FEED_REMEMBER_LAST_OPTION" = "Sonuncuyu hatırla";
+"EXPLORE_DEFAULT_FEED_TITLE" = "Varsayılan akış";
 "EXPLORE_DISABLE_VIDEO_AUTOPLAY_HELP" = "Keşfet ızgarasındaki videolar siz açana kadar oynatılmaz.";
 "EXPLORE_DISABLE_VIDEO_AUTOPLAY_TITLE" = "Video Otomatik Oynatmayı Devre Dışı Bırak";
 "EXPLORE_GRID_HEADER" = "Izgara";

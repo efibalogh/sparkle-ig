@@ -538,6 +538,10 @@
 "DOWNLOAD_PROGRESS_MERGING" = "Συγχώνευση βίντεο και ήχου";
 "EXPLORE_CAROUSEL_BADGE_HELP" = "Σημαίνει τις αναρτήσεις καρουζέλ με ένα μικρό εικονίδιο στη γωνία, ώστε να ξεχωρίζουν από τις μεμονωμένες φωτογραφίες.";
 "EXPLORE_CAROUSEL_BADGE_TITLE" = "Εμφάνιση σήματος καρουζέλ";
+"EXPLORE_DEFAULT_FEED_HELP" = "Η ροή στην οποία ανοίγει η Εξερεύνηση. Το Για σένα είναι η προεπιλογή του Instagram. Τα Χωρίς εξατομίκευση και Απομνημόνευση τελευταίας εμποδίζουν επίσης το Instagram να επιστρέψει στο Για σένα μετά από δέκα λεπτά απουσίας. Μόνο όπου το Instagram προσφέρει το Χωρίς εξατομίκευση.";
+"EXPLORE_DEFAULT_FEED_NOT_PERSONALIZED_OPTION" = "Χωρίς εξατομίκευση";
+"EXPLORE_DEFAULT_FEED_REMEMBER_LAST_OPTION" = "Απομνημόνευση τελευταίας";
+"EXPLORE_DEFAULT_FEED_TITLE" = "Προεπιλεγμένη ροή";
 "EXPLORE_DISABLE_VIDEO_AUTOPLAY_HELP" = "Τα βίντεο στο πλέγμα της Εξερεύνησης μένουν ακίνητα μέχρι να τα ανοίξεις.";
 "EXPLORE_DISABLE_VIDEO_AUTOPLAY_TITLE" = "Απενεργοποίηση Αυτόματης Αναπαραγωγής Βίντεο";
 "EXPLORE_GRID_HEADER" = "Πλέγμα";

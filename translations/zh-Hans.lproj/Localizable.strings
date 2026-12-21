@@ -538,6 +538,10 @@
 "DOWNLOAD_PROGRESS_MERGING" = "合并视频和音频";
 "EXPLORE_CAROUSEL_BADGE_HELP" = "在轮播帖子的角落显示一个小图标，以便与单张照片区分。";
 "EXPLORE_CAROUSEL_BADGE_TITLE" = "显示轮播标记";
+"EXPLORE_DEFAULT_FEED_HELP" = "探索打开时显示的动态。为你推荐是 Instagram 的默认设置。非个性化和记住上次还会防止 Instagram 在离开十分钟后切回为你推荐。仅在 Instagram 提供非个性化时适用。";
+"EXPLORE_DEFAULT_FEED_NOT_PERSONALIZED_OPTION" = "非个性化";
+"EXPLORE_DEFAULT_FEED_REMEMBER_LAST_OPTION" = "记住上次";
+"EXPLORE_DEFAULT_FEED_TITLE" = "默认动态";
 "EXPLORE_DISABLE_VIDEO_AUTOPLAY_HELP" = "探索网格中的视频在你打开之前不会播放。";
 "EXPLORE_DISABLE_VIDEO_AUTOPLAY_TITLE" = "禁用视频自动播放";
 "EXPLORE_GRID_HEADER" = "网格";

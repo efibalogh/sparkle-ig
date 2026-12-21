@@ -538,6 +538,10 @@
 "DOWNLOAD_PROGRESS_MERGING" = "กำลังรวมวิดีโอและเสียง";
 "EXPLORE_CAROUSEL_BADGE_HELP" = "แสดงไอคอนเล็กๆ ที่มุมของโพสต์แบบภาพสไลด์ เพื่อให้แยกจากรูปภาพเดี่ยวได้";
 "EXPLORE_CAROUSEL_BADGE_TITLE" = "แสดงป้ายภาพสไลด์";
+"EXPLORE_DEFAULT_FEED_HELP" = "ฟีดที่หน้าสำรวจเปิดขึ้นมา สำหรับคุณ เป็นค่าเริ่มต้นของ Instagram ไม่ปรับให้เหมาะกับคุณ และ จำรายการล่าสุด ยังป้องกันไม่ให้ Instagram กลับไปที่ สำหรับคุณ หลังจากออกไปสิบนาที เฉพาะที่ Instagram มีตัวเลือก ไม่ปรับให้เหมาะกับคุณ";
+"EXPLORE_DEFAULT_FEED_NOT_PERSONALIZED_OPTION" = "ไม่ปรับให้เหมาะกับคุณ";
+"EXPLORE_DEFAULT_FEED_REMEMBER_LAST_OPTION" = "จำรายการล่าสุด";
+"EXPLORE_DEFAULT_FEED_TITLE" = "ฟีดเริ่มต้น";
 "EXPLORE_DISABLE_VIDEO_AUTOPLAY_HELP" = "วิดีโอในตารางสำรวจจะไม่เล่นจนกว่าคุณจะเปิด";
 "EXPLORE_DISABLE_VIDEO_AUTOPLAY_TITLE" = "ปิดใช้งานการเล่นวิดีโออัตโนมัติ";
 "EXPLORE_GRID_HEADER" = "ตาราง";

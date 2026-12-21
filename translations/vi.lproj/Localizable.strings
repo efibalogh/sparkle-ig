@@ -538,6 +538,10 @@
 "DOWNLOAD_PROGRESS_MERGING" = "Đang ghép video và âm thanh";
 "EXPLORE_CAROUSEL_BADGE_HELP" = "Đánh dấu bài viết dạng băng chuyền bằng một biểu tượng nhỏ ở góc để phân biệt với ảnh đơn.";
 "EXPLORE_CAROUSEL_BADGE_TITLE" = "Hiện huy hiệu băng chuyền";
+"EXPLORE_DEFAULT_FEED_HELP" = "Bảng feed mà Khám phá mở ra. Dành cho bạn là mặc định của Instagram. Không cá nhân hóa và Ghi nhớ lần cuối cũng ngăn Instagram quay về Dành cho bạn sau mười phút rời đi. Chỉ ở nơi Instagram cung cấp Không cá nhân hóa.";
+"EXPLORE_DEFAULT_FEED_NOT_PERSONALIZED_OPTION" = "Không cá nhân hóa";
+"EXPLORE_DEFAULT_FEED_REMEMBER_LAST_OPTION" = "Ghi nhớ lần cuối";
+"EXPLORE_DEFAULT_FEED_TITLE" = "Bảng feed mặc định";
 "EXPLORE_DISABLE_VIDEO_AUTOPLAY_HELP" = "Video trong lưới Khám phá sẽ không phát cho đến khi bạn mở chúng.";
 "EXPLORE_DISABLE_VIDEO_AUTOPLAY_TITLE" = "Tắt tự động phát video";
 "EXPLORE_GRID_HEADER" = "Lưới";

@@ -179,6 +179,7 @@ static NSDictionary<NSString *, SPKAssetDescriptor *> *SPKAssetOverrides(void) {
             @"gif" : @{@"candidates" : @[ @"ig_icon_gif_prism_outline_24", @"ig_icon_gif_outline_24" ]},
             @"gif_filled" : @{@"candidates" : @[ @"ig_icon_gif_prism_filled_24", @"ig_icon_gif_filled_24" ]},
             @"gift" : @{@"candidates" : @[ @"ig_icon_gift_box_prism_outline_24", @"ig_icon_gift_box_outline_24" ]},
+            @"globe" : @{@"candidates" : @[ @"ig_icon_globe_outline_24" ]},
             @"grid" : @{@"candidates" : @[ @"ig_icon_collections_outline_24" ]},
             @"grid_square" : @{@"candidates" : @[ @"ig_icon_photo_grid_outline_24" ]},
             @"grid_tall" : @{@"candidates" : @[ @"ig_icon_photo_grid_tall_outline_24" ]},

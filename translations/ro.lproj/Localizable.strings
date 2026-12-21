@@ -538,6 +538,10 @@
 "DOWNLOAD_PROGRESS_MERGING" = "Se fuzionează video și audio";
 "EXPLORE_CAROUSEL_BADGE_HELP" = "Marchează postările carusel cu o pictogramă mică în colț, ca să se deosebească de fotografiile individuale.";
 "EXPLORE_CAROUSEL_BADGE_TITLE" = "Afișează insigna de carusel";
+"EXPLORE_DEFAULT_FEED_HELP" = "Feedul în care se deschide Explorează. Pentru tine este setarea implicită a Instagram. Nepersonalizat și Ține minte ultimul împiedică și revenirea Instagram la Pentru tine după zece minute de absență. Doar unde Instagram oferă Nepersonalizat.";
+"EXPLORE_DEFAULT_FEED_NOT_PERSONALIZED_OPTION" = "Nepersonalizat";
+"EXPLORE_DEFAULT_FEED_REMEMBER_LAST_OPTION" = "Ține minte ultimul";
+"EXPLORE_DEFAULT_FEED_TITLE" = "Feed implicit";
 "EXPLORE_DISABLE_VIDEO_AUTOPLAY_HELP" = "Clipurile din grila Explorează nu pornesc până nu le deschizi.";
 "EXPLORE_DISABLE_VIDEO_AUTOPLAY_TITLE" = "Dezactivare redare automată video";
 "EXPLORE_GRID_HEADER" = "Grilă";

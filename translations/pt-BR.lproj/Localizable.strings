@@ -538,6 +538,10 @@
 "DOWNLOAD_PROGRESS_MERGING" = "Mesclando vídeo e áudio";
 "EXPLORE_CAROUSEL_BADGE_HELP" = "Marca as publicações em carrossel com um pequeno ícone no canto, para diferenciá-las das fotos únicas.";
 "EXPLORE_CAROUSEL_BADGE_TITLE" = "Mostrar selo de carrossel";
+"EXPLORE_DEFAULT_FEED_HELP" = "O feed em que o Explorar abre. Para você é o padrão do Instagram. Não personalizado e Lembrar o último também impedem que o Instagram volte para Para você após dez minutos longe. Só onde o Instagram oferece Não personalizado.";
+"EXPLORE_DEFAULT_FEED_NOT_PERSONALIZED_OPTION" = "Não personalizado";
+"EXPLORE_DEFAULT_FEED_REMEMBER_LAST_OPTION" = "Lembrar o último";
+"EXPLORE_DEFAULT_FEED_TITLE" = "Feed padrão";
 "EXPLORE_DISABLE_VIDEO_AUTOPLAY_HELP" = "Os vídeos da grade do Explorar ficam parados até você abri-los.";
 "EXPLORE_DISABLE_VIDEO_AUTOPLAY_TITLE" = "Desabilitar Reprodução Automática de Vídeo";
 "EXPLORE_GRID_HEADER" = "Grade";

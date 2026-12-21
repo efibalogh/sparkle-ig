@@ -538,6 +538,10 @@
 "DOWNLOAD_PROGRESS_MERGING" = "Об'єднання відео та аудіо";
 "EXPLORE_CAROUSEL_BADGE_HELP" = "Позначає дописи-каруселі маленьким значком у куті, щоб їх можна було відрізнити від окремих фото.";
 "EXPLORE_CAROUSEL_BADGE_TITLE" = "Показувати значок каруселі";
+"EXPLORE_DEFAULT_FEED_HELP" = "Стрічка, у якій відкривається «Дослідити». «Для вас» використовується в Instagram за замовчуванням. «Без персоналізації» та «Запам'ятати останню» також не дають Instagram повернутися до «Для вас» через десять хвилин відсутності. Лише там, де Instagram пропонує «Без персоналізації».";
+"EXPLORE_DEFAULT_FEED_NOT_PERSONALIZED_OPTION" = "Без персоналізації";
+"EXPLORE_DEFAULT_FEED_REMEMBER_LAST_OPTION" = "Запам'ятати останню";
+"EXPLORE_DEFAULT_FEED_TITLE" = "Стрічка за замовчуванням";
 "EXPLORE_DISABLE_VIDEO_AUTOPLAY_HELP" = "Відео в сітці розділу «Дослідити» не відтворюються, доки ви їх не відкриєте.";
 "EXPLORE_DISABLE_VIDEO_AUTOPLAY_TITLE" = "Відключити автозапуск відео";
 "EXPLORE_GRID_HEADER" = "Сітка";

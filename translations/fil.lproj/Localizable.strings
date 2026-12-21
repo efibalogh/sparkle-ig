@@ -538,6 +538,10 @@
 "DOWNLOAD_PROGRESS_MERGING" = "Isinasama ang video at audio";
 "EXPLORE_CAROUSEL_BADGE_HELP" = "Minamarkahan ng maliit na icon sa sulok ang mga carousel post para maiba ang mga ito sa mga iisang larawan.";
 "EXPLORE_CAROUSEL_BADGE_TITLE" = "Ipakita ang Carousel Badge";
+"EXPLORE_DEFAULT_FEED_HELP" = "Ang feed na bubukas sa Explore. Ang Para sa Iyo ang default ng Instagram. Pinipigilan din ng Hindi Naka-personalize at Tandaan ang Huli ang Instagram na bumalik sa Para sa Iyo pagkalipas ng sampung minutong pagkawala. Kung saan lang inaalok ng Instagram ang Hindi Naka-personalize.";
+"EXPLORE_DEFAULT_FEED_NOT_PERSONALIZED_OPTION" = "Hindi Naka-personalize";
+"EXPLORE_DEFAULT_FEED_REMEMBER_LAST_OPTION" = "Tandaan ang Huli";
+"EXPLORE_DEFAULT_FEED_TITLE" = "Default na Feed";
 "EXPLORE_DISABLE_VIDEO_AUTOPLAY_HELP" = "Hindi magpe-play ang mga video sa grid ng Explore hangga't hindi mo binubuksan.";
 "EXPLORE_DISABLE_VIDEO_AUTOPLAY_TITLE" = "I-disable ang Autoplay ng Video";
 "EXPLORE_GRID_HEADER" = "Grid";
