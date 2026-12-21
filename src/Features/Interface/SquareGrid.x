@@ -17,7 +17,9 @@
 // photo tiles (IGDiscoveryMediaSectionController) and Reels tiles
 // (IGDiscoveryTopReelsSectionController) must both be squared or the row keeps
 // its 3:4 height and leaves gaps. A tile spanning two base rows keeps its span:
-// it becomes two squares plus the original row spacing.
+// it becomes two squares plus the original row spacing. A tile spanning several
+// columns of one row (long-form video) becomes one square row high, or its
+// squared neighbours leave an empty band beside it.
 //
 // The profile Posts tab glyph is Instagram's tall grid icon. With the profile
 // toggle on, the tab segment's icon is swapped for the square grid glyph that
@@ -82,6 +84,34 @@ static void SPKSquareGridLogOnce(NSString *key, NSString *message) {
         [seen addObject:key];
     }
     SPKLog(@"SquareGrid", @"%@", message);
+}
+
+// A tile one tall row high that spans several columns but not the whole row:
+// long-form video takes two of three columns. Its column span comes from the
+// section's layout configuration, and it is squared to one square row high.
+static CGSize SPKSquaredWideExploreTileSize(id sectionController, CGSize size) {
+    Ivar ivar = class_getInstanceVariable([sectionController class], "_layoutConfig");
+    if (!ivar || size.width <= 0.0 || size.height <= 0.0)
+        return size;
+    SPKGridLayoutConfiguration config = *(SPKGridLayoutConfiguration *)((uint8_t *)(__bridge void *)sectionController + ivar_getOffset(ivar));
+    // Explore reports 1.0 here while drawing 3:4 tiles, so only a portrait
+    // ratio from the configuration is trusted; otherwise tiles are 3:4.
+    CGFloat ratio = SPKIsPortraitGridAspectRatio(config.aspectRatio)
+                        ? (config.aspectRatio > 1.0 ? 1.0 / config.aspectRatio : config.aspectRatio)
+                        : 0.75;
+    if (config.mediasPerRow < 2.0 || config.columnSpacing < 0.0)
+        return size;
+    CGFloat spacing = config.columnSpacing;
+    NSInteger perRow = (NSInteger)llround(config.mediasPerRow);
+    CGFloat estimatedColumn = size.height * ratio;
+    NSInteger columns = (NSInteger)llround((size.width + spacing) / (estimatedColumn + spacing));
+    if (columns < 2 || columns >= perRow)
+        return size;
+    CGFloat column = (size.width - (columns - 1) * spacing) / columns;
+    if (fabs(column / ratio - size.height) > 2.0)
+        return size;
+    size.height = column;
+    return size;
 }
 
 static NSString *SPKSquareGridHostName(id sectionController) {
@@ -162,7 +192,10 @@ static BOOL SPKShimmerViewSquareEnabled(UIView *view) {
         return size;
     SPKSquareGridLogOnce([NSString stringWithFormat:@"explore-media|%.2f", size.height / MAX(size.width, 1.0)],
                          [NSString stringWithFormat:@"explore media host=%@ size=%@", SPKSquareGridHostName(self), NSStringFromCGSize(size)]);
-    return SPKSquaredExploreTileSize(size);
+    CGSize squared = SPKSquaredExploreTileSize(size);
+    if (CGSizeEqualToSize(squared, size))
+        squared = SPKSquaredWideExploreTileSize(self, size);
+    return squared;
 }
 
 %end

@@ -397,7 +397,7 @@ Its own page, reached from a single row on the Messages topic that shows how man
 
 ### Grid
 - **Hide Explore Posts Grid**: Hides the suggested-post grid on Explore. This follows the active account when **Per-Account Settings** is enabled.
-- **Square Grid**: Shows Explore grid tiles as squares instead of the taller 3:4 layout. Reopen Explore to apply.
+- **Square Grid**: Shows Explore grid tiles as squares instead of the taller 3:4 layout. Long-form videos keep their two-column width and become one square row high, so the tile beside them lines up. Reopen Explore to apply.
 - **Default Feed**: The feed Explore opens in: **For You** (Instagram's default), **Not Personalized**, or **Remember Last**. Not Personalized and Remember Last also keep Instagram from switching back to For You after ten minutes away. Applies only where Instagram offers Not Personalized.
 - **Disable Video Autoplay**: Videos in the Explore grid stay still instead of playing as they scroll into view, in both For You and Not Personalized. Tiles keep their cover; opening one plays it as usual. Separate from the Feed setting, and applies without a restart.
   - **Show Carousel Badge**: Shown while Disable Video Autoplay is on. Marks carousel posts with a small icon in the corner, so they stand apart from single photos. On by default, and hidden from screenshots and recordings when Hide UI on Capture is on.
