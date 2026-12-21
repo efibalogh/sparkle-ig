@@ -85,13 +85,17 @@ static UIView *SPKSessionView(id session) {
 #pragma mark - Coordinator events
 
 static long long SPKExploreFilteredPlaybackEvent(id session, long long event) {
-    UIView *view = SPKSessionView(session);
-    UIViewController *grid = view ? SPKExploreGridForView(view) : nil;
     // Prepare is blocked too: a prepared tile holds a live player that other paths
     // (tab switches, appearance changes, the viewer's handoff) can resume, and
     // that flashes frames over tiles that have no cover. Stop leaves the tile on its
-    // thumbnail with no player at all.
-    if ((event == kSPKPlaybackEventStart || event == kSPKPlaybackEventPrepare) && grid && SPKExploreAutoplayDisabled())
+    // thumbnail with no player at all. The cheap checks come first: this runs for
+    // every coordinated event while scrolling.
+    if (event != kSPKPlaybackEventStart && event != kSPKPlaybackEventPrepare)
+        return event;
+    if (!SPKExploreAutoplayDisabled())
+        return event;
+    UIView *view = SPKSessionView(session);
+    if (view && SPKExploreGridForView(view))
         return kSPKPlaybackEventStop;
     return event;
 }

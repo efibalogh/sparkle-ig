@@ -181,6 +181,7 @@ static NSArray<SPKPreferenceMigration *> *SPKPreferenceMigrationList(void) {
             @[ @"interface_search_pins_collapsed", @"explore_search_pins_collapsed" ],
             @[ @"interface_search_pins_list_types", @"explore_search_pins_list_types" ],
             @[ @"interface_restore_account_search", @"explore_restore_account_search" ],
+            @[ @"interface_hide_search_suggestions", @"explore_hide_search_suggestions" ],
         ];
         for (NSArray<NSString *> *pair in exploreKeys) {
             [migrations addObject:SPKMigration([@"explore_move_" stringByAppendingString:pair[1]], pair[0], pair[1], nil)];

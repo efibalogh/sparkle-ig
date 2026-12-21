@@ -100,6 +100,8 @@ static BOOL SPKIsSPKPreferenceKey(NSString *key) {
         // user-set keys of that group that aren't registered defaults / settings rows
         // silently fall out of export (and per-account variants too). Sparkle-specific
         // prefixes only; avoid generic ones (app_, dm_, enable_) that IG might also use.
+        // explore_ is left out on purpose: Instagram uses it too, and every Explore
+        // key Sparkle stores is a registered default, so it is exported without it.
         prefixes = @[
             @"feed_",
             @"general_",
@@ -112,7 +114,6 @@ static BOOL SPKIsSPKPreferenceKey(NSString *key) {
             @"stories_",
             @"tools_",
             @"downloads_",
-            @"explore_",
             @"instants_",
             @"trim_",
             @"main_"
@@ -161,6 +162,11 @@ static NSSet<NSString *> *SPKTransferExcludedKeys(void) {
         excluded = [NSSet setWithArray:@[
             @"app_safe_startup",
             @"app_startup_profiling",
+            // What Explore last showed on this install, used to steer the first
+            // request at launch. Carried elsewhere it would steer an account that
+            // may not offer the switch.
+            @"explore_saved_non_personalized",
+            @"explore_saved_switch_available",
             SPKPreferenceMigrationsCompletedKey
         ]];
     });

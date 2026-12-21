@@ -172,13 +172,17 @@ static void SPKExploreApplyNonPersonalized(UIViewController *explore) {
 // `final` is the last chance in this process: the switch may only be known once
 // -viewDidLoad has run, so an early attempt that cannot tell yet waits for it.
 static void SPKExploreRestoreMode(UIViewController *explore, BOOL final) {
-    if (!explore || SPKExploreRestored(explore))
+    if (!explore)
         return;
-    BOOL wanted = SPKExploreWantsNonPersonalizedAtLaunch();
     BOOL available = SPKExploreModeSwitchAvailable(explore);
     // The switch is known once it shows up, or once -viewDidLoad has run without it.
+    // Recorded even when an earlier call already finished the restore, so a launch
+    // that starts in For You still learns whether the switch exists.
     if ((available || final) && [SPKUtils getBoolPref:kSPKExploreSwitchAvailableKey] != available)
         SPKPreferenceSetObject(@(available), kSPKExploreSwitchAvailableKey);
+    if (SPKExploreRestored(explore))
+        return;
+    BOOL wanted = SPKExploreWantsNonPersonalizedAtLaunch();
     if (wanted && !available && !final)
         return;
     // Applied even when the early decisions already turned the flag on, so the
@@ -324,20 +328,27 @@ void SPKInstallExploreDefaultFeedHooksIfNeeded(void) {
         if (class_getInstanceMethod(dataController, @selector(exploreTopicDataControllerShouldFetchNonPersonalizedSurface)))
             MSHookMessageEx(dataController, @selector(exploreTopicDataControllerShouldFetchNonPersonalizedSurface), (IMP)spk_dcTopicShouldFetch,
                             (IMP *)&orig_dcTopicShouldFetch);
-        Class swiftDataController = SPKCachedClass("_TtC21IGExploreCoreKitSwift28IGExploreDataControllerSwift");
-        if (class_getInstanceMethod(swiftDataController, @selector(exploreNetworkerShouldFetchNonPersonalizedSurface)))
-            MSHookMessageEx(swiftDataController, @selector(exploreNetworkerShouldFetchNonPersonalizedSurface), (IMP)spk_swiftDCNetworkerShouldFetch,
-                            (IMP *)&orig_swiftDCNetworkerShouldFetch);
-        if (class_getInstanceMethod(swiftDataController, @selector(exploreTopicDataControllerShouldFetchNonPersonalizedSurface)))
-            MSHookMessageEx(swiftDataController, @selector(exploreTopicDataControllerShouldFetchNonPersonalizedSurface),
-                            (IMP)spk_swiftDCTopicShouldFetch, (IMP *)&orig_swiftDCTopicShouldFetch);
-        Class flashCache = SPKCachedClass("_TtC19IGExploreFlashCache29IGExploreFlashCacheController");
-        SEL decideVend = @selector(decideVendForTrigger:topic:gridItems:columns:columnSpacing:containerWidth:isNonPersonalized:dataController:annotate:);
-        if (class_getInstanceMethod(flashCache, decideVend))
-            MSHookMessageEx(flashCache, decideVend, (IMP)spk_flashDecideVend, (IMP *)&orig_flashDecideVend);
-        SEL hydration = @selector(updateHydrationContextForTopic:dataStore:columns:columnSpacing:containerWidth:isNonPersonalized:);
-        if (class_getInstanceMethod(flashCache, hydration))
-            MSHookMessageEx(flashCache, hydration, (IMP)spk_flashUpdateHydration, (IMP *)&orig_flashUpdateHydration);
+        // This runs at launch, and a Swift class lookup that misses is a slow search,
+        // so the Swift classes are only resolved on builds whose ObjC side refers to
+        // them (older builds such as 410 have neither).
+        if (class_getInstanceMethod(SPKCachedClass("IGExploreViewControllerConfig"), @selector(isUsingSwiftDataController))) {
+            Class swiftDataController = SPKCachedClass("_TtC21IGExploreCoreKitSwift28IGExploreDataControllerSwift");
+            if (class_getInstanceMethod(swiftDataController, @selector(exploreNetworkerShouldFetchNonPersonalizedSurface)))
+                MSHookMessageEx(swiftDataController, @selector(exploreNetworkerShouldFetchNonPersonalizedSurface), (IMP)spk_swiftDCNetworkerShouldFetch,
+                                (IMP *)&orig_swiftDCNetworkerShouldFetch);
+            if (class_getInstanceMethod(swiftDataController, @selector(exploreTopicDataControllerShouldFetchNonPersonalizedSurface)))
+                MSHookMessageEx(swiftDataController, @selector(exploreTopicDataControllerShouldFetchNonPersonalizedSurface),
+                                (IMP)spk_swiftDCTopicShouldFetch, (IMP *)&orig_swiftDCTopicShouldFetch);
+        }
+        if (class_getInstanceMethod(SPKCachedClass("IGUserSession"), @selector(exploreFlashCacheController))) {
+            Class flashCache = SPKCachedClass("_TtC19IGExploreFlashCache29IGExploreFlashCacheController");
+            SEL decideVend = @selector(decideVendForTrigger:topic:gridItems:columns:columnSpacing:containerWidth:isNonPersonalized:dataController:annotate:);
+            if (class_getInstanceMethod(flashCache, decideVend))
+                MSHookMessageEx(flashCache, decideVend, (IMP)spk_flashDecideVend, (IMP *)&orig_flashDecideVend);
+            SEL hydration = @selector(updateHydrationContextForTopic:dataStore:columns:columnSpacing:containerWidth:isNonPersonalized:);
+            if (class_getInstanceMethod(flashCache, hydration))
+                MSHookMessageEx(flashCache, hydration, (IMP)spk_flashUpdateHydration, (IMP *)&orig_flashUpdateHydration);
+        }
 
         [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationDidEnterBackgroundNotification
                                                           object:nil
