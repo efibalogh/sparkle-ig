@@ -118,6 +118,11 @@ static NSDictionary *SPKFeatureDefaults(void) {
         @"explore_search_pins" : @(NO),
         @"explore_restore_account_search" : @(NO),
         @"explore_hide_search_suggestions" : @(NO),
+        // default, scroll_top, search or scroll_then_search.
+        @"explore_tab_tap_action" : @"default",
+        @"explore_tab_search_from_other_tabs" : @(NO),
+        @"explore_tap_search_keyboard" : @(YES),
+        @"explore_confirm_refresh" : @(NO),
         @"explore_search_pinned" : @[],
         @"explore_search_pins_list_types" : @[],
         @"explore_search_pins_collapsed" : @(NO),

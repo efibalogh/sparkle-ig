@@ -64,15 +64,23 @@ UIImage *SPKSettingsIcon(NSString *name) {
     return [SPKAssetUtils instagramIconNamed:name pointSize:SPKSettingsCellIconPointSize];
 }
 
-UIImage *SPKSettingsPlaybackIcon(void) {
-    // SPKSettingsIcon substitutes a placeholder for a missing glyph, so look it up
-    // without one to know when to fall back.
-    UIImage *glyph = [SPKAssetUtils resolvedImageNamed:@"playback"
+// SPKSettingsIcon substitutes a placeholder for a missing glyph, so the glyph is
+// looked up without one to know when to fall back to the SF Symbol.
+static UIImage *SPKSettingsIconWithSystemFallback(NSString *name, NSString *systemName, UIImageSymbolWeight weight) {
+    UIImage *glyph = [SPKAssetUtils resolvedImageNamed:name
                                              pointSize:SPKSettingsCellIconPointSize
                                                 weight:UIImageSymbolWeightRegular
                                                 source:SPKResolvedImageSourceInstagramIcon
                                          renderingMode:UIImageRenderingModeAlwaysTemplate];
-    return glyph ?: SPKSettingsSystemIcon(@"speedometer", SPKSettingsCellIconPointSize, UIImageSymbolWeightRegular);
+    return glyph ?: SPKSettingsSystemIcon(systemName, SPKSettingsCellIconPointSize, weight);
+}
+
+UIImage *SPKSettingsPlaybackIcon(void) {
+    return SPKSettingsIconWithSystemFallback(@"playback", @"speedometer", UIImageSymbolWeightRegular);
+}
+
+UIImage *SPKSettingsTapIcon(void) {
+    return SPKSettingsIconWithSystemFallback(@"tap", @"hand.point.up", UIImageSymbolWeightSemibold);
 }
 
 UIImage *SPKSettingsSystemIcon(NSString *name, CGFloat pointSize, UIImageSymbolWeight weight) {
@@ -308,6 +316,21 @@ UIMenu *SPKExploreFeedModeMenu(void) {
                       options:UIMenuOptionsDisplayInline
                      children:@[
                          SPKMenuCommand(SPKL(@"EXPLORE_DEFAULT_FEED_REMEMBER_LAST_OPTION"), @"history", nil, @"explore_feed_mode", @"remember", NO)
+                     ]]
+    ]];
+}
+
+UIMenu *SPKExploreTabTapMenu(void) {
+    return [UIMenu menuWithChildren:@[
+        SPKMenuCommand(SPKL(@"MENU_DEFAULT"), nil, nil, @"explore_tab_tap_action", @"default", NO),
+        [UIMenu menuWithTitle:@""
+                        image:nil
+                   identifier:nil
+                      options:UIMenuOptionsDisplayInline
+                     children:@[
+                         SPKMenuCommand(SPKL(@"EXPLORE_TAB_TAP_SCROLL_TOP_OPTION"), nil, nil, @"explore_tab_tap_action", @"scroll_top", NO),
+                         SPKMenuCommand(SPKL(@"EXPLORE_TAB_TAP_SEARCH_OPTION"), nil, nil, @"explore_tab_tap_action", @"search", NO),
+                         SPKMenuCommand(SPKL(@"EXPLORE_TAB_TAP_SCROLL_THEN_SEARCH_OPTION"), nil, nil, @"explore_tab_tap_action", @"scroll_then_search", NO)
                      ]]
     ]];
 }

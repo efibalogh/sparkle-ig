@@ -18,6 +18,8 @@ UIImage *SPKSettingsIcon(NSString *name);
 UIImage *SPKSettingsSystemIcon(NSString *name, CGFloat pointSize, UIImageSymbolWeight weight);
 /// Playback controls row icon; IG builds without the speed glyph (410) get an SF Symbol.
 UIImage *SPKSettingsPlaybackIcon(void);
+/// Tap row icon (a pointing hand); IG builds without the glyph (410) get an SF Symbol.
+UIImage *SPKSettingsTapIcon(void);
 SPKSetting *SPKSettingApplyIconTint(SPKSetting *setting, UIColor *_Nullable tintColor);
 /// Attaches `helpText` to a row built inline inside a section's row array.
 SPKSetting *SPKSettingWithHelp(SPKSetting *setting, NSString *helpText);
@@ -33,6 +35,7 @@ UIMenu *SPKProfileGridFilterModeMenu(void);
 UIMenu *SPKPlaybackSpeedScopeMenu(NSString *defaultsKey);
 UIMenu *SPKMainFeedModeMenu(void);
 UIMenu *SPKExploreFeedModeMenu(void);
+UIMenu *SPKExploreTabTapMenu(void);
 UIMenu *SPKSeenButtonPositionMenu(void);
 UIMenu *SPKHiddenChatsRevealResetMenu(void);
 UIMenu *SPKLastActiveFormatMenu(void);

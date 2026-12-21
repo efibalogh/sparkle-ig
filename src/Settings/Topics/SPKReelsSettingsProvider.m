@@ -26,7 +26,7 @@ static NSString *const kSPKReelsActionButtonEnabledKey = @"reels_action_btn";
                         nil),
         SPKTopicSection(SPKL(@"GENERAL_BEHAVIOR_HEADER"), @[
             SPKSettingWithHelp([SPKSetting menuCellWithTitle:SPKL(@"REELS_BEHAVIOR_TAP_CONTROLS_TITLE")
-                                         icon:SPKSettingsIcon(@"play")
+                                         icon:SPKSettingsTapIcon()
                                          menu:SPKReelsTapControlMenu()],
                                SPKL(@"REELS_BEHAVIOR_TAP_CONTROLS_HELP")),
             SPKSettingMarkedNew(SPKSettingWithHelp([SPKSetting switchCellWithTitle:SPKL(@"REELS_BEHAVIOR_HOLD_TO_PAUSE_TITLE")

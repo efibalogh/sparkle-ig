@@ -47,6 +47,7 @@ KNOWN_HANDLED = {
     "instants_filled": "built as <name>_filled; Gallery filter/grid fall back to the outline glyph",
     "muse": "Muse settings row is hidden on builds without Muse",
     "playback": "SPKSettingsPlaybackIcon falls back to speedometer; Stories panel has its own fallback",
+    "tap": "SPKSettingsTapIcon falls back to hand.point.up",
 }
 
 ENTRY_RE = re.compile(r'@"([^"]+)"\s*:\s*@\{(.*?)\}', re.S)

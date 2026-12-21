@@ -76,6 +76,7 @@ For the full list of features, check out [`FEATURES.md`](FEATURES.md).
   - Block doom-scrolling.
   - Build a custom tab bar with a live preview: reorder or hide destinations, choose launch and swipe behavior, trade a hidden tab for one-tap access to Saved collections in the custom layout, and drop the bar entirely when a single tab is left.
   - Hold any tab to jump straight to a Sparkle screen, your Saved posts, or a link you copied.
+  - Tap Explore to go straight to search, from another tab or once you are already on Explore.
   - Bring back the Saved tab on your own profile, right beside your posts, tagged, and reels.
   - Hide reels from a profile's posts tab with a menu on the tab, per profile or by default, including posts opened from the grid.
   - Switch profile and Explore grids back to square thumbnails instead of the taller 3:4 layout.

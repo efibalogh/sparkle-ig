@@ -756,6 +756,16 @@ static CGFloat SPKSettingsHeaderTextCenterOffsetFromBottom(void) {
 
         cell.accessoryView = menuButton;
         cell.selectionStyle = UITableViewCellSelectionStyleNone;
+        // The cell sizes itself from its content, not its accessory, so a value
+        // wrapped onto two lines gets the vertical room it needs here.
+        CGFloat titleLineHeight = (cellContentConfig.textProperties.font ?: [UIFont preferredFontForTextStyle:UIFontTextStyleBody]).lineHeight;
+        CGFloat neededMargin = ceil((CGRectGetHeight(menuButton.bounds) - titleLineHeight) / 2.0);
+        NSDirectionalEdgeInsets margins = cellContentConfig.directionalLayoutMargins;
+        if (neededMargin > margins.top || neededMargin > margins.bottom) {
+            margins.top = MAX(margins.top, neededMargin);
+            margins.bottom = MAX(margins.bottom, neededMargin);
+            cellContentConfig.directionalLayoutMargins = margins;
+        }
         break;
     }
 
@@ -1458,6 +1468,53 @@ static CGFloat SPKSettingsHeaderTextCenterOffsetFromBottom(void) {
 
 // MARK: - Helper
 
+// A configuration button's title cannot be wrapped reliably on every iOS this
+// runs on, so a value too wide for the row is drawn as a two-line label beside
+// the chevron instead, inside the same button, which still opens the menu.
+static void SPKSettingsLayOutWrappedMenuValue(UIButton *button, NSString *value, CGFloat maxWidth) {
+    UIColor *color = button.tintColor;
+    UIFont *font = [SPKFont fontForStyle:SPKFontStyleBody weight:UIFontWeightMedium];
+    UIButtonConfiguration *config = [UIButtonConfiguration plainButtonConfiguration];
+    config.contentInsets = NSDirectionalEdgeInsetsZero;
+    button.configuration = config;
+    [button setTitle:nil forState:UIControlStateNormal];
+
+    CGFloat const inset = 8.0;
+    CGFloat const padding = 6.0;
+    UIImage *chevronImage = [UIImage systemImageNamed:@"chevron.up.chevron.down"
+                                    withConfiguration:[UIImageSymbolConfiguration configurationWithPointSize:10.0 weight:UIImageSymbolWeightBold]];
+    UIImageView *chevron = [[UIImageView alloc] initWithImage:[chevronImage imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate]];
+    chevron.tintColor = color;
+    [chevron sizeToFit];
+
+    UILabel *label = [UILabel new];
+    label.text = value;
+    label.font = font;
+    label.textColor = color;
+    label.numberOfLines = 2;
+    label.lineBreakMode = NSLineBreakByTruncatingTail;
+    BOOL rightToLeft = [UIView userInterfaceLayoutDirectionForSemanticContentAttribute:button.semanticContentAttribute] == UIUserInterfaceLayoutDirectionRightToLeft;
+    label.textAlignment = rightToLeft ? NSTextAlignmentLeft : NSTextAlignmentRight;
+
+    CGFloat labelMaxWidth = MAX(40.0, maxWidth - inset * 2.0 - padding - CGRectGetWidth(chevron.bounds));
+    CGSize labelSize = [label sizeThatFits:CGSizeMake(labelMaxWidth, CGFLOAT_MAX)];
+    labelSize.width = MIN(ceil(labelSize.width), labelMaxWidth);
+    labelSize.height = ceil(labelSize.height);
+    CGFloat width = inset * 2.0 + labelSize.width + padding + CGRectGetWidth(chevron.bounds);
+    CGFloat height = MAX(labelSize.height, CGRectGetHeight(chevron.bounds)) + inset * 2.0;
+    button.bounds = CGRectMake(0, 0, ceil(width), ceil(height));
+
+    CGFloat chevronX = rightToLeft ? inset : width - inset - CGRectGetWidth(chevron.bounds);
+    CGFloat labelX = rightToLeft ? inset + CGRectGetWidth(chevron.bounds) + padding : inset;
+    label.frame = CGRectMake(labelX, inset, labelSize.width, labelSize.height);
+    chevron.center = CGPointMake(chevronX + CGRectGetWidth(chevron.bounds) / 2.0, height / 2.0);
+    label.userInteractionEnabled = NO;
+    chevron.userInteractionEnabled = NO;
+    [button addSubview:label];
+    [button addSubview:chevron];
+    button.accessibilityLabel = value;
+}
+
 // Builds a menu row's trailing button. Also used to replace the button after a
 // menu pick, so the new value is laid out exactly as on a freshly drawn row.
 - (UIButton *)menuButtonForRow:(SPKSetting *)row enabled:(BOOL)rowEnabled {
@@ -1481,14 +1538,19 @@ static CGFloat SPKSettingsHeaderTextCenterOffsetFromBottom(void) {
 
     menuButton.configuration = config;
     // Must be set AFTER assigning the configuration: UIButtonConfiguration
-    // re-manages titleLabel and defaults it to multi-line, so a long selected
-    // value wraps onto a second line inside the accessory. Clamp it to one line
-    // (truncating) here so the value stays on the row like every other picker.
+    // re-manages titleLabel. A short value stays on one line; a long one wraps
+    // onto a second line within a capped width, so the row's title keeps its
+    // room instead of being squeezed by the value.
     menuButton.titleLabel.numberOfLines = 1;
     menuButton.titleLabel.lineBreakMode = NSLineBreakByTruncatingTail;
     menuButton.tintColor = rowEnabled ? [SPKUtils SPKColor_InstagramSecondaryText] : [SPKUtils SPKColor_InstagramTertiaryText];
 
     [menuButton sizeToFit];
+    CGFloat tableWidth = CGRectGetWidth(self.tableView.bounds) ?: CGRectGetWidth(UIScreen.mainScreen.bounds);
+    CGFloat maxWidth = floor(tableWidth * 0.42);
+    NSString *value = menuButton.currentTitle ?: config.title;
+    if (CGRectGetWidth(menuButton.bounds) > maxWidth && value.length > 0)
+        SPKSettingsLayOutWrappedMenuValue(menuButton, value, maxWidth);
     return menuButton;
 }
 
@@ -1534,9 +1596,16 @@ static BOOL SPKSettingsRowEnabled(SPKSetting *row) {
         [self reloadCellForView:sender animated:NO];
         return;
     }
+    UIButton *replacement = [self menuButtonForRow:row enabled:button.enabled];
+    // A value that wraps onto another line (or stops wrapping) changes the
+    // row's height, which only a reload lays out.
+    if (fabs(CGRectGetHeight(replacement.bounds) - CGRectGetHeight(button.bounds)) > 0.5) {
+        [self reloadCellForView:sender animated:NO];
+        return;
+    }
     [UIView performWithoutAnimation:^{
         UITableViewCell *tableCell = (UITableViewCell *)cell;
-        tableCell.accessoryView = [self menuButtonForRow:row enabled:button.enabled];
+        tableCell.accessoryView = replacement;
         // A row whose icon follows its selection draws it only when the cell is
         // configured, so swap it here too.
         UIImage *icon = row.iconProvider ? row.iconProvider() : nil;
@@ -1547,6 +1616,16 @@ static BOOL SPKSettingsRowEnabled(SPKSetting *row) {
         }
         [cell layoutIfNeeded];
     }];
+    // A wider or narrower value leaves the title a different width, which can
+    // change how many lines it takes, so the row's height is measured again.
+    if (fabs(CGRectGetWidth(replacement.bounds) - CGRectGetWidth(button.bounds)) > 0.5) {
+        CGPoint offset = self.tableView.contentOffset;
+        [UIView performWithoutAnimation:^{
+            [self.tableView beginUpdates];
+            [self.tableView endUpdates];
+        }];
+        [self restoreContentOffset:offset];
+    }
 }
 
 // Brings the table in line with the rows' hidden and enabled providers after a

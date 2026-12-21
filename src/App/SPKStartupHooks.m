@@ -62,6 +62,8 @@ FOUNDATION_EXPORT void SPKInstallOpenLinkFromClipboardHooksIfEnabled(void);
 FOUNDATION_EXPORT void SPKInstallHideExploreGridHooksIfEnabled(void);
 FOUNDATION_EXPORT void SPKInstallDisableExploreAutoplayHooksIfNeeded(void);
 FOUNDATION_EXPORT void SPKInstallExploreDefaultFeedHooksIfNeeded(void);
+FOUNDATION_EXPORT void SPKInstallExploreTapOpensSearchHooksIfNeeded(void);
+FOUNDATION_EXPORT void SPKInstallExploreRefreshControlsHooksIfNeeded(void);
 FOUNDATION_EXPORT void SPKInstallHideTrendingSearchesHooksIfEnabled(void);
 FOUNDATION_EXPORT void SPKInstallCustomFontHooksIfEnabled(void);
 FOUNDATION_EXPORT void SPKInstallOLEDDarkModeHooksIfEnabled(void);
@@ -436,6 +438,10 @@ void SPKInstallGeneralUIHooksIfNeeded(void) {
     SPK_INSTALL(SPKInstallHideExploreGridHooksIfEnabled);
     // Installed regardless of the setting: it is read on every playback event.
     SPK_INSTALL(SPKInstallDisableExploreAutoplayHooksIfNeeded);
+    // Installed regardless of the setting: it is read on every Explore tap.
+    SPK_INSTALL(SPKInstallExploreTapOpensSearchHooksIfNeeded);
+    // Installed regardless of the settings: both are read at call time.
+    SPK_INSTALL(SPKInstallExploreRefreshControlsHooksIfNeeded);
     SPK_INSTALL(SPKInstallSquareGridHooksIfEnabled);
     SPK_INSTALL(SPKInstallHideTrendingSearchesHooksIfEnabled);
     SPK_INSTALL(SPKInstallCustomFontHooksIfEnabled);

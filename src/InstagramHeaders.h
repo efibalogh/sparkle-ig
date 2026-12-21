@@ -71,10 +71,17 @@
 
 @interface IGExploreGridViewController : IGViewController
 - (void)spk_updateExploreGridVisibility;
+// Present on 410 and 459.
+- (void)scrollToTopAnimated:(BOOL)animated;
+- (void)_handleRefreshControlTriggered:(id)sender;
 @end
 
 @interface IGExploreViewController : IGViewController
 - (void)spk_updateExploreShimmerVisibility;
+// Present on 410 and 459.
+- (void)showSearchControllerAnimated:(BOOL)animated;
+- (BOOL)isSearchShowing;
+- (void)scrollToTopOnTappedTabBar;
 @end
 
 @interface UIImage ()
@@ -195,6 +202,10 @@
 - (UINavigationController *)navigationViewControllerForAppSurfaceIntent:(IGMainAppSurfaceIntent *)intent;
 - (void)setSelectedTabBarSurface:(IGMainAppSurfaceIntent *)surface animated:(BOOL)animated;
 - (void)_exploreButtonLongPressed:(id)gesture;
+- (BOOL)isOnExplore;
+- (IGExploreViewController *)exploreViewController;
+// 459, not on 410.
+- (IGExploreViewController *)exploreViewControllerIfInstantiated;
 - (void)_updateTabBarVisibilityForController:(id)controller;
 // Native UITabBarController path (451+), driven by IGNativeTabBarControllerCoordinator.
 - (NSArray *)_nativeOrderedSurfacesForHorizontalSizeClass:(UIUserInterfaceSizeClass)sizeClass;

@@ -305,6 +305,7 @@ static NSDictionary<NSString *, SPKAssetDescriptor *> *SPKAssetOverrides(void) {
             @"star_filled" : @{@"candidates" : @[ @"ig_icon_star_pano_filled_24", @"ig_icon_star_filled_24" ]},
             @"stop_filled" : @{@"candidates" : @[ @"ig_icon_stop_filled_24" ]},
             @"subtract" : @{@"candidates" : @[ @"ig_icon_subtract_outline_24" ]},
+            @"tap" : @{@"candidates" : @[ @"ig_icon_hand_point_outline_24" ]},
             @"text" : @{@"candidates" : @[ @"ig_icon_text_outline_24" ]},
             @"threads" : @{@"candidates" : @[ @"ig_icon_app_threads_pano_outline_24", @"ig_icon_app_threads_outline_24" ]},
             @"toolbox" : @{@"candidates" : @[ @"ig_icon_toolbox_outline_24" ]},

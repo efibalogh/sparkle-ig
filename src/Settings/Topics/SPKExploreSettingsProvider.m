@@ -8,6 +8,8 @@
 
 static NSString *const kSPKExploreHideGridKey = @"explore_hide_grid";
 static NSString *const kSPKExploreDisableAutoplayKey = @"explore_disable_autoplay";
+static NSString *const kSPKExploreTabTapActionKey = @"explore_tab_tap_action";
+static NSString *const kSPKExploreSearchFromOtherTabsKey = @"explore_tab_search_from_other_tabs";
 
 @implementation SPKExploreSettingsProvider
 
@@ -25,6 +27,11 @@ static NSString *const kSPKExploreDisableAutoplayKey = @"explore_disable_autopla
                 s.helpText = SPKL(@"EXPLORE_HIDE_GRID_HELP");
                 s;
             }),
+            SPKSettingWithHelp([SPKSetting switchCellWithTitle:SPKL(@"EXPLORE_HIDE_TRENDING_SEARCHES_TITLE")
+                                                          icon:SPKSettingsIcon(@"trending")
+                                                   defaultsKey:@"explore_hide_trending_searches"
+                                               requiresRestart:YES],
+                               SPKL(@"EXPLORE_HIDE_TRENDING_SEARCHES_HELP")),
             SPKSettingWithHelp([SPKSetting switchCellWithTitle:SPKL(@"EXPLORE_SQUARE_GRID_TITLE")
                                                           icon:SPKSettingsIcon(@"grid_square")
                                                    defaultsKey:@"explore_square_grid"],
@@ -59,12 +66,47 @@ static NSString *const kSPKExploreDisableAutoplayKey = @"explore_disable_autopla
             }),
         ],
                         nil),
+        SPKTopicSection(SPKL(@"EXPLORE_TAB_HEADER"), @[
+            ({
+                SPKSetting *tap = SPKSettingWithHelp([SPKSetting menuCellWithTitle:SPKL(@"EXPLORE_TAB_TAP_TITLE")
+                                                                              icon:SPKSettingsTapIcon()
+                                                                              menu:SPKExploreTabTapMenu()],
+                                                     SPKL(@"EXPLORE_TAB_TAP_HELP"));
+                tap.defaultsKey = kSPKExploreTabTapActionKey;
+                SPKSettingMarkedNew(tap, @"v1.8.0");
+            }),
+            ({
+                SPKSetting *otherTabs = SPKSettingWithHelp([SPKSetting switchCellWithTitle:SPKL(@"EXPLORE_TAB_SEARCH_FROM_OTHER_TABS_TITLE")
+                                                                                      icon:SPKSettingsIcon(@"search")
+                                                                               defaultsKey:kSPKExploreSearchFromOtherTabsKey],
+                                                           SPKL(@"EXPLORE_TAB_SEARCH_FROM_OTHER_TABS_HELP"));
+                // Enables or disables Show Keyboard below.
+                otherTabs.reloadsTableOnSwitchChange = YES;
+                SPKSettingMarkedNew(otherTabs, @"v1.8.0");
+            }),
+            ({
+                SPKSetting *keyboard = SPKSettingWithHelp([SPKSetting switchCellWithTitle:SPKL(@"EXPLORE_TAP_SEARCH_KEYBOARD_TITLE")
+                                                                                     icon:SPKSettingsIcon(@"keyboard")
+                                                                              defaultsKey:@"explore_tap_search_keyboard"],
+                                                          SPKL(@"EXPLORE_TAP_SEARCH_KEYBOARD_HELP"));
+                keyboard.enabledProvider = ^BOOL {
+                    NSString *action = [SPKUtils getStringPref:kSPKExploreTabTapActionKey];
+                    return [action isEqualToString:@"search"] || [action isEqualToString:@"scroll_then_search"] ||
+                           [SPKUtils getBoolPref:kSPKExploreSearchFromOtherTabsKey];
+                };
+                SPKSettingMarkedNew(keyboard, @"v1.8.0");
+            }),
+        ],
+                        nil),
+        SPKTopicSection(SPKL(@"EXPLORE_REFRESH_HEADER"), @[
+            SPKSettingMarkedNew(SPKSettingWithHelp([SPKSetting switchCellWithTitle:SPKL(@"EXPLORE_CONFIRM_REFRESH_TITLE")
+                                                                              icon:SPKSettingsIcon(@"arrow_cw")
+                                                                       defaultsKey:@"explore_confirm_refresh"],
+                                                   SPKL(@"EXPLORE_CONFIRM_REFRESH_HELP")),
+                                @"v1.8.0"),
+        ],
+                        nil),
         SPKTopicSection(SPKL(@"EXPLORE_SEARCH_HEADER"), @[
-            SPKSettingWithHelp([SPKSetting switchCellWithTitle:SPKL(@"EXPLORE_HIDE_TRENDING_SEARCHES_TITLE")
-                                                          icon:SPKSettingsIcon(@"trending")
-                                                   defaultsKey:@"explore_hide_trending_searches"
-                                               requiresRestart:YES],
-                               SPKL(@"EXPLORE_HIDE_TRENDING_SEARCHES_HELP")),
             SPKSettingWithHelp([SPKSetting switchCellWithTitle:SPKL(@"EXPLORE_HIDE_RECENT_SEARCHES_TITLE")
                                                           icon:SPKSettingsIcon(@"search")
                                                    defaultsKey:@"explore_hide_recent_searches"

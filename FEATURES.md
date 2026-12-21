@@ -397,13 +397,21 @@ Its own page, reached from a single row on the Messages topic that shows how man
 
 ### Grid
 - **Hide Explore Posts Grid**: Hides the suggested-post grid on Explore. This follows the active account when **Per-Account Settings** is enabled.
+- **Hide Trending Searches** *(restart)*: Hides the trending searches shown under the search bar on Explore.
 - **Square Grid**: Shows Explore grid tiles as squares instead of the taller 3:4 layout. Long-form videos keep their two-column width and become one square row high, so the tile beside them lines up. Reopen Explore to apply.
 - **Default Feed**: The feed Explore opens in: **For You** (Instagram's default), **Not Personalized**, or **Remember Last**. Not Personalized and Remember Last also keep Instagram from switching back to For You after ten minutes away. Applies only where Instagram offers Not Personalized.
 - **Disable Video Autoplay**: Videos in the Explore grid stay still instead of playing as they scroll into view, in both For You and Not Personalized. Tiles keep their cover; opening one plays it as usual. Separate from the Feed setting, and applies without a restart.
   - **Show Carousel Badge**: Shown while Disable Video Autoplay is on. Marks carousel posts with a small icon in the corner, so they stand apart from single photos. On by default, and hidden from screenshots and recordings when Hide UI on Capture is on.
 
+### Explore Tab
+- **Tap While on Explore**: What tapping the Explore tab does while Explore is already showing. **Default** scrolls to the top and refreshes the grid, as Instagram does. **Scroll to Top** never refreshes. **Open Search** goes straight to search. **Scroll, Then Search** scrolls to the top first if you are further down, and opens search once you are at the top. A post or profile opened from Explore stays put: the tap goes back to Explore as usual. Pair the search choices with **Hide Explore Posts Grid** to use Explore just for search.
+- **Open Search From Other Tabs**: Tapping Explore from another tab opens search straight away instead of the grid.
+- **Show Keyboard**: Brings up the keyboard when a tap on the Explore tab opens search, ready to type. Turn it off to open search with the keyboard down and browse your recent searches first. Available while either of the above can open search.
+
+### Refresh
+- **Confirm Explore Refresh**: Asks before the Explore grid refreshes from a pull, or from a tap on the Explore tab under Default. A tap scrolls up first and shows the refresh spinner while it asks, like a pull; cancelling stops the spinner and leaves the grid at the top.
+
 ### Search
-- **Hide Trending Searches** *(restart)*: Hides trending searches under the Explore search bar.
 - **Hide Recent Searches** *(restart)*: Hides existing recent searches and stops search bars from saving new queries.
 - **Pin People in Search**: Hold a person in search to pin or unpin them. Pinned people get their own **Pinned** section above your recent searches, with no limit and a pin count in its title, and are left out of Recent so nobody appears twice. Pinned people show their story ring like any other row; Sparkle checks for new stories when search opens, so a ring can take a moment to appear. Opening a pinned person no longer leaves an extra keyword entry for them in Recent, and isn't added to Instagram's search history. Pins are kept by Sparkle, so they survive Instagram trimming, syncing or clearing its history. Tap **Reorder** on the section, then hold and drag to change the order. Tap the **Pinned** header to fold the section away and tap again to open it; the choice is remembered. Per account.
 - **Restore Account Search**: Shows people as normal account results instead of popular searches (keyword rows named after the person that open a results page first). One tap opens the profile again, and Recent lists each person once instead of adding a keyword entry beside them. Keyword suggestions for topics, hashtags and places stay.
