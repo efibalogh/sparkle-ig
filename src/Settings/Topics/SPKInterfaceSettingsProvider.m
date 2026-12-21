@@ -1,5 +1,4 @@
 #import "SPKStrings.h"
-#import "../SPKNewBadges.h"
 #import "SPKInterfaceSettingsProvider.h"
 #import "../../Shared/Fonts/SPKFontManager.h"
 #import "../../Shared/UI/SPKChrome.h"
@@ -151,50 +150,6 @@ static NSString *SPKSystemTabBarBlackGlassFooter(void) {
             }),
         ],
                         SPKSystemTabBarBlackGlassFooter()),
-        SPKTopicSection(SPKL(@"INTERFACE_EXPLORE_SEARCH_HEADER"), @[
-            ({
-                SPKSetting *s = [SPKSetting switchCellWithTitle:SPKL(@"INTERFACE_EXPLORE_SEARCH_HIDE_EXPLORE_POSTS_GRID_TITLE")
-                                                           icon:SPKSettingsIcon(@"grid_tall")
-                                                    defaultsKey:@"interface_hide_explore_grid"];
-                s.switchChangeHandler = ^(BOOL isOn) {
-                    SPKPreferenceSetObject(@(isOn), @"interface_hide_explore_grid");
-                    [[NSNotificationCenter defaultCenter] postNotificationName:SPKHideExploreGridPreferenceDidChangeNotification object:nil];
-                };
-                s.helpText = SPKL(@"INTERFACE_EXPLORE_SEARCH_HIDE_EXPLORE_GRID_HELP");
-                s;
-            }),
-            SPKSettingWithHelp([SPKSetting switchCellWithTitle:SPKL(@"INTERFACE_EXPLORE_SEARCH_SQUARE_GRID_TITLE")
-                                                          icon:SPKSettingsIcon(@"grid_square")
-                                                   defaultsKey:@"interface_explore_square_grid"],
-                               SPKL(@"INTERFACE_EXPLORE_SEARCH_SQUARE_GRID_HELP")),
-        ],
-                        nil),
-
-        SPKTopicSection(@"", @[
-            SPKSettingWithHelp([SPKSetting switchCellWithTitle:SPKL(@"INTERFACE_EXPLORE_SEARCH_HIDE_TRENDING_SEARCHES_TITLE")
-                                                          icon:SPKSettingsIcon(@"trending")
-                                                   defaultsKey:@"interface_hide_trending_searches"
-                                               requiresRestart:YES],
-                               SPKL(@"INTERFACE_EXPLORE_SEARCH_HIDE_TRENDING_SEARCHES_HELP")),
-            SPKSettingWithHelp([SPKSetting switchCellWithTitle:SPKL(@"INTERFACE_EXPLORE_SEARCH_HIDE_RECENT_SEARCHES_TITLE")
-                                                          icon:SPKSettingsIcon(@"search")
-                                                   defaultsKey:@"general_hide_recent_searches"
-                                               requiresRestart:YES],
-                               SPKL(@"INTERFACE_EXPLORE_SEARCH_HIDE_RECENT_SEARCHES_HELP")),
-            SPKSettingWithHelp([SPKSetting switchCellWithTitle:SPKL(@"INTERFACE_EXPLORE_SEARCH_PIN_PEOPLE_TITLE")
-                                                          icon:SPKSettingsIcon(@"pin")
-                                                   defaultsKey:@"interface_search_pins"],
-                               SPKL(@"INTERFACE_EXPLORE_SEARCH_PIN_PEOPLE_HELP")),
-            SPKSettingMarkedNew(SPKSettingWithHelp([SPKSetting switchCellWithTitle:SPKL(@"INTERFACE_EXPLORE_SEARCH_RESTORE_ACCOUNT_SEARCH_TITLE")
-                                                          icon:SPKSettingsIcon(@"user_circle")
-                                                   defaultsKey:@"interface_restore_account_search"],
-                               SPKL(@"INTERFACE_EXPLORE_SEARCH_RESTORE_ACCOUNT_SEARCH_HELP")), @"v1.7.0"),
-            SPKSettingMarkedNew(SPKSettingWithHelp([SPKSetting switchCellWithTitle:SPKL(@"INTERFACE_EXPLORE_SEARCH_HIDE_SUGGESTIONS_TITLE")
-                                                          icon:SPKSettingsIcon(@"search_gen_ai")
-                                                   defaultsKey:@"interface_hide_search_suggestions"],
-                               SPKL(@"INTERFACE_EXPLORE_SEARCH_HIDE_SUGGESTIONS_HELP")), @"v1.8.0"),
-        ],
-                        nil),
         SPKTopicSection(SPKL(@"INTERFACE_CAPTURE_HEADER"), @[
             ({
                 SPKSetting *s = [SPKSetting switchCellWithTitle:SPKL(@"INTERFACE_CAPTURE_HIDE_UI_CAPTURE_TITLE")

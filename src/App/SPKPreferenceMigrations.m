@@ -168,6 +168,23 @@ static NSArray<SPKPreferenceMigration *> *SPKPreferenceMigrationList(void) {
         // its dev-only failure simulation.
         [migrations addObject:SPKMigration(@"profile_drop_account_privacy_cache", @"profile_account_privacy_cache", nil, nil)];
         [migrations addObject:SPKMigration(@"dev_drop_account_privacy_simulate", @"dev_account_privacy_simulate", nil, nil)];
+        // Explore & Search moved out of Interface onto its own Explore page, and its keys
+        // took the explore_ prefix. These run after the older renames above, so a
+        // value still under a pre-Interface key arrives here in the same launch.
+        NSArray<NSArray<NSString *> *> *exploreKeys = @[
+            @[ @"interface_hide_explore_grid", @"explore_hide_grid" ],
+            @[ @"interface_explore_square_grid", @"explore_square_grid" ],
+            @[ @"interface_hide_trending_searches", @"explore_hide_trending_searches" ],
+            @[ @"general_hide_recent_searches", @"explore_hide_recent_searches" ],
+            @[ @"interface_search_pins", @"explore_search_pins" ],
+            @[ @"interface_search_pinned", @"explore_search_pinned" ],
+            @[ @"interface_search_pins_collapsed", @"explore_search_pins_collapsed" ],
+            @[ @"interface_search_pins_list_types", @"explore_search_pins_list_types" ],
+            @[ @"interface_restore_account_search", @"explore_restore_account_search" ],
+        ];
+        for (NSArray<NSString *> *pair in exploreKeys) {
+            [migrations addObject:SPKMigration([@"explore_move_" stringByAppendingString:pair[1]], pair[0], pair[1], nil)];
+        }
 
         list = [migrations copy];
     });

@@ -137,15 +137,6 @@ One page for the whole tab bar, with a live preview of the bar you are building:
 - **Liquid Glass** *(iOS 26+)*: **Default**, **On** or **Off**. Default leaves it to Instagram's own rollout for the account; On or Off forces Instagram's native Liquid Glass UI that way and sticks even if Instagram later changes the rollout. **(restart)** Forcing it pins every part of Instagram's rollout to the same state, so the look no longer varies between launches: on gives glass navigation buttons, glass profile tabs and the blurred header background; off turns all of that off, along with the floating tab bar and the glass on navigation buttons on Sparkle's own screens.
 - **Scroll Edge Effect** *(iOS 26+)*: How content meets the top bar as you scroll. **Off** lets Instagram disable UIKit's edge effect, as it does by default, **Default** follows iOS (soft on iOS 26, hard on iOS 27), **Soft** forces the progressive blur, and **Hard** forces the solid edge with a dividing line, shown only while content is scrolled under the bar. Bottom toolbars and the tab bar keep the iOS effect. While the edge is soft or off, the media preview's "x of n" counter sits in a glass bubble so it stays readable over bright media. Styles apply live; switching to Off needs a restart. Replaces the Progressive Blur toggle (on becomes Soft). Requires iOS 26 (relies on `UIScrollEdgeEffect`).
 
-### Explore & Search
-- **Hide Explore Posts Grid**: Hides the suggested-post grid on Explore. This follows the active account when **Per-Account Settings** is enabled.
-- **Square Grid**: Shows Explore grid tiles as squares instead of the taller 3:4 layout. Reopen Explore to apply.
-- **Hide Trending Searches** *(restart)*: Hides trending searches under the Explore search bar.
-- **Hide Recent Searches** *(restart)*: Hides existing recent searches and stops search bars from saving new queries.
-- **Pin People in Search**: Hold a person in search to pin or unpin them. Pinned people get their own **Pinned** section above your recent searches, with no limit and a pin count in its title, and are left out of Recent so nobody appears twice. Pinned people show their story ring like any other row; Sparkle checks for new stories when search opens, so a ring can take a moment to appear. Opening a pinned person no longer leaves an extra keyword entry for them in Recent, and isn't added to Instagram's search history. Pins are kept by Sparkle, so they survive Instagram trimming, syncing or clearing its history. Tap **Reorder** on the section, then hold and drag to change the order. Tap the **Pinned** header to fold the section away and tap again to open it; the choice is remembered. Per account.
-- **Restore Account Search**: Shows people as normal account results instead of popular searches (keyword rows named after the person that open a results page first). One tap opens the profile again, and Recent lists each person once instead of adding a keyword entry beside them. Keyword suggestions for topics, hashtags and places stay.
-- **Hide Suggestions**: Search shows only accounts and hashtags while you type, without suggested searches such as places or topics. Per account.
-
 ### Capture
 - **Hide UI on Capture**: Redacts Sparkle overlay buttons and labels (action button, seen/mentions buttons, poll vote-count badges, etc.) from screenshots, screen recordings, and mirroring.
 
@@ -399,6 +390,21 @@ Its own page, reached from a single row on the Messages topic that shows how man
 ### Confirmation
 - **Confirm Instant Videos**: Finishes recording first, then asks before Instagram sends the video. Confirm sends the completed clip and returns to a fresh camera feed; cancel discards the send and rearms the camera, preserving injected media for another try. This works only with video Instants; photo Instants are not supported. While enabled, the hardware Camera Control button is disabled because its video path cannot be confirmed safely.
 - **Confirm Instant Reaction**: Asks before an Instant reaction is sent.
+
+---
+
+## Explore
+
+### Grid
+- **Hide Explore Posts Grid**: Hides the suggested-post grid on Explore. This follows the active account when **Per-Account Settings** is enabled.
+- **Square Grid**: Shows Explore grid tiles as squares instead of the taller 3:4 layout. Reopen Explore to apply.
+
+### Search
+- **Hide Trending Searches** *(restart)*: Hides trending searches under the Explore search bar.
+- **Hide Recent Searches** *(restart)*: Hides existing recent searches and stops search bars from saving new queries.
+- **Pin People in Search**: Hold a person in search to pin or unpin them. Pinned people get their own **Pinned** section above your recent searches, with no limit and a pin count in its title, and are left out of Recent so nobody appears twice. Pinned people show their story ring like any other row; Sparkle checks for new stories when search opens, so a ring can take a moment to appear. Opening a pinned person no longer leaves an extra keyword entry for them in Recent, and isn't added to Instagram's search history. Pins are kept by Sparkle, so they survive Instagram trimming, syncing or clearing its history. Tap **Reorder** on the section, then hold and drag to change the order. Tap the **Pinned** header to fold the section away and tap again to open it; the choice is remembered. Per account.
+- **Restore Account Search**: Shows people as normal account results instead of popular searches (keyword rows named after the person that open a results page first). One tap opens the profile again, and Recent lists each person once instead of adding a keyword entry beside them. Keyword suggestions for topics, hashtags and places stay.
+- **Hide Suggestions**: Search shows only accounts and hashtags while you type, without suggested searches such as places or topics. Per account.
 
 ---
 

@@ -141,7 +141,7 @@ void SPKInstallHideTrendingSearchesHooksIfEnabled(void) {
     // This feature is intentionally restart-gated. When disabled, no Explore
     // classes are hooked at all, leaving Instagram's chip-bar creation and
     // measurement path completely stock.
-    if (![SPKUtils getBoolPref:@"interface_hide_trending_searches"])
+    if (![SPKUtils getBoolPref:@"explore_hide_trending_searches"])
         return;
 
     static dispatch_once_t onceToken;

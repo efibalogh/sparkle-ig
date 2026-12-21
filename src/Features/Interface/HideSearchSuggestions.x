@@ -22,7 +22,7 @@
 // account one; it is switched off at its gate:
 //   91675  ig_search_typeahead_gql  p8 enable_secondary_request -> false
 
-static NSString *const kSPKHideSearchSuggestionsKey = @"interface_hide_search_suggestions";
+static NSString *const kSPKHideSearchSuggestionsKey = @"explore_hide_search_suggestions";
 static NSString *const kSPKHideSearchSuggestionsTypesKey = @"requested_result_types";
 static NSString *const kSPKHideSearchSuggestionsKeyword = @"KEYWORD";
 

@@ -29,7 +29,7 @@
 // shape is squared too, or placeholders flash tall before thumbnails load.
 
 static NSString *const kSPKSquareProfileGridPrefKey = @"profile_square_grid";
-static NSString *const kSPKSquareExploreGridPrefKey = @"interface_explore_square_grid";
+static NSString *const kSPKSquareExploreGridPrefKey = @"explore_square_grid";
 
 static BOOL SPKSquareProfileGridEnabled(void) {
     return [SPKUtils getBoolPref:kSPKSquareProfileGridPrefKey];

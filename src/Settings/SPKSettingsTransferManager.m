@@ -112,6 +112,7 @@ static BOOL SPKIsSPKPreferenceKey(NSString *key) {
             @"stories_",
             @"tools_",
             @"downloads_",
+            @"explore_",
             @"instants_",
             @"trim_",
             @"main_"

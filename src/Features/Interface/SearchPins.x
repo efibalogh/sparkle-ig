@@ -19,10 +19,10 @@
 // Instagram's own search row factory from the person's user model, so a pinned row
 // looks and taps exactly like a recent one.
 
-static NSString *const kSPKSearchPinsEnabledKey = @"interface_search_pins";
+static NSString *const kSPKSearchPinsEnabledKey = @"explore_search_pins";
 // Per account, most recently pinned first. Each entry keeps enough of the profile to
 // draw the row when Instagram has not loaded the person this launch.
-static NSString *const kSPKSearchPinnedKey = @"interface_search_pinned";
+static NSString *const kSPKSearchPinnedKey = @"explore_search_pinned";
 static NSString *const kSPKSearchPinPKKey = @"pk";
 static NSString *const kSPKSearchPinUsernameKey = @"username";
 static NSString *const kSPKSearchPinFullNameKey = @"full_name";
@@ -30,7 +30,7 @@ static NSString *const kSPKSearchPinPictureKey = @"profile_pic_url";
 static NSString *const kSPKSearchPinVerifiedKey = @"is_verified";
 static NSString *const kSPKSearchPinUpdatedKey = @"updated";
 // Per account: whether the pinned section is folded down to its header.
-static NSString *const kSPKSearchPinsCollapsedKey = @"interface_search_pins_collapsed";
+static NSString *const kSPKSearchPinsCollapsedKey = @"explore_search_pins_collapsed";
 
 // Profile picture links are signed and expire, so a stored one is only handed to
 // Instagram while it is fresh; an older one would replace a working picture with a
@@ -387,7 +387,7 @@ static NSArray *SPKSearchHorizontalItems(id viewModel) {
         _titleLabel.translatesAutoresizingMaskIntoConstraints = NO;
         [SPKFont apply:[SPKFont fontForStyle:SPKFontStyleCallout weight:UIFontWeightBold] to:_titleLabel];
         _titleLabel.textColor = [SPKUtils SPKColor_InstagramPrimaryText];
-        _titleLabel.text = SPKL(@"INTERFACE_EXPLORE_SEARCH_PIN_PEOPLE_SECTION_TITLE");
+        _titleLabel.text = SPKL(@"EXPLORE_PIN_PEOPLE_SECTION_TITLE");
         _titleLabel.accessibilityTraits = UIAccessibilityTraitHeader | UIAccessibilityTraitButton;
         [self.contentView addSubview:_titleLabel];
 
@@ -440,9 +440,9 @@ static NSArray *SPKSearchHorizontalItems(id viewModel) {
 - (void)setCollapsed:(BOOL)collapsed count:(NSUInteger)count animated:(BOOL)animated {
     self.collapsed = collapsed;
     NSString *number = [NSNumberFormatter localizedStringFromNumber:@(count) numberStyle:NSNumberFormatterDecimalStyle];
-    self.titleLabel.text = [NSString stringWithFormat:SPKL(@"INTERFACE_EXPLORE_SEARCH_PIN_PEOPLE_SECTION_TITLE_FORMAT"), number];
-    self.titleLabel.accessibilityValue = collapsed ? SPKL(@"INTERFACE_EXPLORE_SEARCH_PIN_PEOPLE_SECTION_COLLAPSED_ACCESSIBILITY_VALUE")
-                                                   : SPKL(@"INTERFACE_EXPLORE_SEARCH_PIN_PEOPLE_SECTION_EXPANDED_ACCESSIBILITY_VALUE");
+    self.titleLabel.text = [NSString stringWithFormat:SPKL(@"EXPLORE_PIN_PEOPLE_SECTION_TITLE_FORMAT"), number];
+    self.titleLabel.accessibilityValue = collapsed ? SPKL(@"EXPLORE_PIN_PEOPLE_SECTION_COLLAPSED_ACCESSIBILITY_VALUE")
+                                                   : SPKL(@"EXPLORE_PIN_PEOPLE_SECTION_EXPANDED_ACCESSIBILITY_VALUE");
     self.reorderButton.userInteractionEnabled = !collapsed;
 
     // The glyph points right, mirrored to point left in right-to-left layouts, so
@@ -467,8 +467,8 @@ static NSArray *SPKSearchHorizontalItems(id viewModel) {
 }
 
 - (void)setReordering:(BOOL)reordering available:(BOOL)available {
-    NSString *title = reordering ? SPKL(@"INTERFACE_EXPLORE_SEARCH_PIN_PEOPLE_REORDER_DONE_BUTTON")
-                                 : SPKL(@"INTERFACE_EXPLORE_SEARCH_PIN_PEOPLE_REORDER_BUTTON");
+    NSString *title = reordering ? SPKL(@"EXPLORE_PIN_PEOPLE_REORDER_DONE_BUTTON")
+                                 : SPKL(@"EXPLORE_PIN_PEOPLE_REORDER_BUTTON");
     [UIView performWithoutAnimation:^{
         [self.reorderButton setTitle:title forState:UIControlStateNormal];
         [self.reorderButton layoutIfNeeded];
@@ -559,7 +559,7 @@ static id SPKSearchRowForUser(id user, NSString *pk, id session) {
 // for one search type; the type is learned from the first null state that shows a
 // recent person and kept, so the pinned section stays once the recents are cleared,
 // across launches, without hard-coding Instagram's enum values.
-static NSString *const kSPKSearchPinsListTypesKey = @"interface_search_pins_list_types";
+static NSString *const kSPKSearchPinsListTypesKey = @"explore_search_pins_list_types";
 
 static NSNumber *SPKSearchTypeOfNullStateSource(id source) {
     if (!source)
@@ -847,7 +847,7 @@ static void SPKSearchTogglePin(id user, id adapter) {
     NSString *username = SPKSearchStringValue(user, @"username");
     SPKLog(@"General", @"[Sparkle SearchPins] %@ %@", pinned ? @"pinned" : @"unpinned", pk);
     SPKNotify(kSPKNotificationSearchPin,
-              pinned ? SPKL(@"INTERFACE_EXPLORE_SEARCH_PIN_PEOPLE_TOAST_PINNED") : SPKL(@"INTERFACE_EXPLORE_SEARCH_PIN_PEOPLE_TOAST_UNPINNED"),
+              pinned ? SPKL(@"EXPLORE_PIN_PEOPLE_TOAST_PINNED") : SPKL(@"EXPLORE_PIN_PEOPLE_TOAST_UNPINNED"),
               username.length > 0 ? [@"@" stringByAppendingString:username] : nil,
               pinned ? @"pin_filled" : @"pin_off",
               SPKNotificationToneInfo);

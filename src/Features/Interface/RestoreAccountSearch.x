@@ -23,7 +23,7 @@
 // it. The server still orders the list, so keyword suggestions can rank above accounts
 // on longer queries.
 
-static NSString *const kSPKRestoreAccountSearchKey = @"interface_restore_account_search";
+static NSString *const kSPKRestoreAccountSearchKey = @"explore_restore_account_search";
 
 typedef struct {
     uint32_t config;

@@ -48,7 +48,7 @@ static void SPKApplyExploreGridHidden(UIView *view, BOOL hide) {
 
 %new
 - (void)spk_updateExploreGridVisibility {
-    BOOL hidden = [SPKUtils getBoolPref:@"interface_hide_explore_grid"];
+    BOOL hidden = [SPKUtils getBoolPref:@"explore_hide_grid"];
     SPKApplyExploreGridHidden(self.viewIfLoaded, hidden);
     SPKLog(@"General", @"[Sparkle] Explore grid visibility updated: %@", hidden ? @"hidden" : @"visible");
 }
@@ -78,7 +78,7 @@ static void SPKApplyExploreGridHidden(UIView *view, BOOL hide) {
 %new
 - (void)spk_updateExploreShimmerVisibility {
     IGShimmeringGridView *shimmeringGridView = MSHookIvar<IGShimmeringGridView *>(self, "_shimmeringGridView");
-    SPKApplyExploreGridHidden(shimmeringGridView, [SPKUtils getBoolPref:@"interface_hide_explore_grid"]);
+    SPKApplyExploreGridHidden(shimmeringGridView, [SPKUtils getBoolPref:@"explore_hide_grid"]);
 }
 
 %end

@@ -4,6 +4,7 @@
 #import "Topics/SPKAboutSettingsProvider.h"
 #import "Topics/SPKDataSettingsProvider.h"
 #import "Topics/SPKDownloadsSettingsProvider.h"
+#import "Topics/SPKExploreSettingsProvider.h"
 #import "Topics/SPKFeedSettingsProvider.h"
 #import "Topics/SPKGallerySettingsProvider.h"
 #import "Topics/SPKGeneralSettingsProvider.h"
@@ -30,6 +31,7 @@
                 [SPKReelsSettingsProvider rootSetting],
                 [SPKMessagesSettingsProvider rootSetting],
                 [SPKInstantsSettingsProvider rootSetting],
+                [SPKExploreSettingsProvider rootSetting],
                 [SPKProfileSettingsProvider rootSetting]
             ]
         },
