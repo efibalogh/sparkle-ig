@@ -365,6 +365,14 @@ UIMenu *SPKHiddenChatsRevealResetMenu(void) {
     ]];
 }
 
+UIMenu *SPKMessagePreviewSizeMenu(void) {
+    return [UIMenu menuWithChildren:@[
+        SPKMenuCommand(SPKL(@"MESSAGES_MESSAGING_PREVIEW_SIZE_SMALL"), nil, nil, @"msgs_chat_preview_size", @"small", NO),
+        SPKMenuCommand(SPKL(@"MESSAGES_MESSAGING_PREVIEW_SIZE_MEDIUM"), nil, nil, @"msgs_chat_preview_size", @"medium", NO),
+        SPKMenuCommand(SPKL(@"MESSAGES_MESSAGING_PREVIEW_SIZE_LARGE"), nil, nil, @"msgs_chat_preview_size", @"large", NO)
+    ]];
+}
+
 UIMenu *SPKLastActiveFormatMenu(void) {
     return [UIMenu menuWithChildren:@[
         SPKMenuCommand(SPKL(@"MENU_OFF"), nil, nil, @"msgs_last_active_format", @"off", NO),

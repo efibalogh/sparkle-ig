@@ -11,8 +11,13 @@ NS_ASSUME_NONNULL_BEGIN
 typedef NSArray<UIMenuElement *> *_Nullable (^SPKDirectInboxMenuProvider)(SPKDirectThreadContext *context, id viewModel);
 typedef UIMenu *_Nullable (^SPKDirectInboxMenuTransformer)(SPKDirectThreadContext *context, id viewModel, UIMenu *menu);
 
-/// Builds the preview shown above a thread's long-press menu, or nil for none.
-typedef UIViewController *_Nullable (^SPKDirectInboxPreviewFallback)(SPKDirectThreadContext *context);
+/// Builds the preview shown above a thread's long-press menu, or nil to keep
+/// Instagram's own.
+typedef UIViewController *_Nullable (^SPKDirectInboxPreviewProvider)(SPKDirectThreadContext *context);
+
+/// Adjusts the preview about to be shown above a thread's long-press menu, whoever
+/// built it.
+typedef void (^SPKDirectInboxPreviewDecorator)(UIViewController *preview, SPKDirectThreadContext *context);
 
 #ifdef __cplusplus
 extern "C" {
@@ -36,9 +41,15 @@ void SPKDirectInboxMenuRegisterProvider(NSString *identifier, NSInteger order, S
 /// leaves the previous menu untouched.
 void SPKDirectInboxMenuRegisterTransformer(NSString *identifier, NSInteger order, SPKDirectInboxMenuTransformer transformer);
 
-/// Registers the preview used when Instagram's own menu comes without one. It runs
-/// only after Instagram's preview provider returned nil. A later call replaces it.
-void SPKDirectInboxMenuSetPreviewFallback(SPKDirectInboxPreviewFallback fallback);
+/// Registers Sparkle's preview for a thread's long-press menu. It runs before
+/// Instagram's preview provider, which is asked only when it returns nil. A later
+/// call replaces it.
+void SPKDirectInboxMenuSetPreviewProvider(SPKDirectInboxPreviewProvider provider);
+
+/// Registers the decorator run on every preview, Instagram's own included, right
+/// after it is built. A later call replaces it. Read preferences inside it: it runs
+/// on every long press.
+void SPKDirectInboxMenuSetPreviewDecorator(SPKDirectInboxPreviewDecorator decorator);
 
 /// Installs the shared hook. Idempotent, and safe to call before any provider is
 /// registered: with no providers the menu is returned untouched.

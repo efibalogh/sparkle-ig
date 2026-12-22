@@ -187,6 +187,9 @@ static NSArray<SPKPreferenceMigration *> *SPKPreferenceMigrationList(void) {
             [migrations addObject:SPKMigration([@"explore_move_" stringByAppendingString:pair[1]], pair[0], pair[1], nil)];
         }
 
+        // Unlock Message Preview became Chat Preview, Sparkle's own preview.
+        [migrations addObject:SPKMigration(@"msgs_chat_preview", @"msgs_unlock_preview", @"msgs_chat_preview", nil)];
+
         list = [migrations copy];
     });
     return list;

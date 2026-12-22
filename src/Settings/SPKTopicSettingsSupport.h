@@ -38,6 +38,7 @@ UIMenu *SPKExploreFeedModeMenu(void);
 UIMenu *SPKExploreTabTapMenu(void);
 UIMenu *SPKSeenButtonPositionMenu(void);
 UIMenu *SPKHiddenChatsRevealResetMenu(void);
+UIMenu *SPKMessagePreviewSizeMenu(void);
 UIMenu *SPKLastActiveFormatMenu(void);
 UIMenu *SPKLiquidGlassModeMenu(void);
 UIMenu *SPKLiquidGlassTabBarStateMenu(void);

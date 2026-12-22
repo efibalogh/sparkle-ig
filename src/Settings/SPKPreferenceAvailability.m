@@ -74,6 +74,20 @@ BOOL SPKPrefIsAvailable(NSString *key) {
         return SPKDeviceHasCameraControl();
     }
 
+    // Chat Preview builds on Instagram's lightweight thread controller. 410 has the
+    // class but neither initializer it is built with.
+    if ([key isEqualToString:@"msgs_chat_preview"] || [key isEqualToString:@"msgs_chat_preview_size"] ||
+        [key isEqualToString:@"msgs_chat_preview_scroll"] || [key isEqualToString:@"msgs_chat_preview_load_older"]) {
+        static BOOL available;
+        static dispatch_once_t onceToken;
+        dispatch_once(&onceToken, ^{
+            Class previewClass = NSClassFromString(@"_TtC39IGDirectLightweightThreadViewController39IGDirectLightweightThreadViewController");
+            available = [previewClass instancesRespondToSelector:NSSelectorFromString(@"initWithUserSession:threadId:shouldApplyThreadTheme:onLoadCompletion:")] ||
+                        [previewClass instancesRespondToSelector:NSSelectorFromString(@"initWithUserSession:threadId:onLoadCompletion:")];
+        });
+        return available;
+    }
+
     // Muse doesn't exist on 410
     if ([key isEqualToString:@"general_hide_muse_share_sheet"]) {
         return SPKHideMuseShareSheetIsAvailable();

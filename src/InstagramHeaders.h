@@ -913,22 +913,6 @@
 @interface IGDirectInboxConfig : NSObject
 @end
 
-@interface IGDirectInboxFeatureManager : NSObject
-- (BOOL)_isChatPeekEligibleForThreadId:(id)threadId;
-- (BOOL)_isChatPeekEligibleForThreadId:(id)threadId experience:(id)experience;
-@end
-
-// IG 458+: IGDirectInboxContextMenu.IGDirectInboxChatPeekController (Swift).
-@interface IGDirectInboxChatPeekController : NSObject
-- (id)previewViewControllerForThreadId:(id)threadId experience:(id)experience;
-- (BOOL)chatPeekPreviewHandler:(id)handler isThreadStillEligibleForPreview:(id)threadId;
-@end
-
-@interface _TtC29IGConsumerSubsDirectChatPeeks35IGDirectInboxChatPeekPreviewHandler : NSObject
-- (id)previewViewControllerForThreadId:(id)threadId userSession:(id)session containerWidth:(double)width;
-- (id)previewViewControllerForThreadId:(id)threadId userSession:(id)session containerWidth:(double)width experience:(id)experience;
-@end
-
 @interface _TtC39IGDirectLightweightThreadViewController39IGDirectLightweightThreadViewController : UIViewController
 - (id)initWithUserSession:(id)session threadId:(id)threadId onLoadCompletion:(id)completion;
 - (id)initWithUserSession:(id)session threadId:(id)threadId shouldApplyThreadTheme:(BOOL)shouldApplyThreadTheme onLoadCompletion:(id)completion;

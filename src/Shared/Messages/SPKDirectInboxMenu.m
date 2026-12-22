@@ -134,14 +134,21 @@ static id SPKDirectInboxMenuViewModelForIndexPath(id controller, id indexPath) {
     return viewModel;
 }
 
-static SPKDirectInboxPreviewFallback SPKDirectInboxMenuPreviewFallback;
+static SPKDirectInboxPreviewProvider SPKDirectInboxMenuPreviewProvider;
 
-void SPKDirectInboxMenuSetPreviewFallback(SPKDirectInboxPreviewFallback fallback) {
-    SPKDirectInboxMenuPreviewFallback = [fallback copy];
+void SPKDirectInboxMenuSetPreviewProvider(SPKDirectInboxPreviewProvider provider) {
+    SPKDirectInboxMenuPreviewProvider = [provider copy];
+}
+
+static SPKDirectInboxPreviewDecorator SPKDirectInboxMenuPreviewDecorator;
+
+void SPKDirectInboxMenuSetPreviewDecorator(SPKDirectInboxPreviewDecorator decorator) {
+    SPKDirectInboxMenuPreviewDecorator = [decorator copy];
 }
 
 static id SPKDirectInboxMenuWrapConfigurationForViewModel(id viewModel, id configuration) {
-    if (SPKDirectInboxMenuEntries.count == 0 && SPKDirectInboxMenuTransformerEntries.count == 0)
+    if (SPKDirectInboxMenuEntries.count == 0 && SPKDirectInboxMenuTransformerEntries.count == 0 &&
+        !SPKDirectInboxMenuPreviewProvider && !SPKDirectInboxMenuPreviewDecorator)
         return configuration;
     if (![configuration isKindOfClass:[UIContextMenuConfiguration class]])
         return configuration;
@@ -229,13 +236,26 @@ static id SPKDirectInboxMenuWrapConfigurationForViewModel(id viewModel, id confi
         return [baseMenu menuByReplacingChildren:children];
     };
 
-    SPKDirectInboxPreviewFallback previewFallback = SPKDirectInboxMenuPreviewFallback;
+    SPKDirectInboxPreviewProvider previewProvider = SPKDirectInboxMenuPreviewProvider;
+    SPKDirectInboxPreviewDecorator previewDecorator = SPKDirectInboxMenuPreviewDecorator;
     UIContextMenuContentPreviewProvider wrappedPreview = originalPreview;
-    if (previewFallback) {
-        // Instagram always passes a provider and decides inside it, so the fallback
-        // has to wait for its answer rather than look for a missing block.
+    if (previewProvider || previewDecorator) {
+        // Sparkle's preview is built first, so Instagram's own preview code is
+        // not asked at all while it supplies one.
         wrappedPreview = ^UIViewController * {
-            return (originalPreview ? originalPreview() : nil) ?: previewFallback(context);
+            UIViewController *preview = previewProvider ? previewProvider(context) : nil;
+            if (!preview && originalPreview)
+                preview = originalPreview();
+            if ([preview isKindOfClass:[UIViewController class]] && previewDecorator) {
+                @try {
+                    previewDecorator(preview, context);
+                } @catch (NSException *exception) {
+                    SPKLog(@"Messages", @"[Sparkle InboxMenu] Preview decorator threw exception=%@ reason=%@",
+                           exception.name,
+                           exception.reason);
+                }
+            }
+            return preview;
         };
     }
 

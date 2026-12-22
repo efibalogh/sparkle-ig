@@ -72,7 +72,7 @@ For the full list of features, check out [`FEATURES.md`](FEATURES.md).
 - **Privacy & focus**:
   - Hide ads, Meta AI, Muse, and suggested content.
   - Disable seen receipts, typing status, screenshot detection, and view-once limits, or keep stories and chats seen only on your device.
-  - Unlock native message previews from the inbox long-press menu on supported Instagram versions.
+  - Preview chats from the inbox long-press menu without marking them as seen on supported Instagram versions, make the preview taller and scroll through earlier messages in it.
   - Block doom-scrolling.
   - Build a custom tab bar with a live preview: reorder or hide destinations, choose launch and swipe behavior, trade a hidden tab for one-tap access to Saved collections in the custom layout, and drop the bar entirely when a single tab is left.
   - Hold any tab to jump straight to a Sparkle screen, your Saved posts, or a link you copied.

@@ -1,5 +1,6 @@
 #import "SPKStrings.h"
 #import "../SPKNewBadges.h"
+#import "../SPKPreferenceAvailability.h"
 #import "SPKMessagesSettingsProvider.h"
 
 #import "../../Features/Messages/AccurateActiveStatus.h"
@@ -425,6 +426,66 @@ static NSArray *SPKMessagesSettingsSections(void) {
         return [SPKUtils getBoolPref:@"msgs_manual_seen"];
     };
 
+    // Size and scrolling only act on the chat preview, so they are listed only
+    // while it is on. The preference key predates the rename and stays as it is.
+    SPKSetting *chatPreview = SPKSettingWithHelp([SPKSetting switchCellWithTitle:SPKL(@"MESSAGES_MESSAGING_CHAT_PREVIEW_TITLE")
+                                                                           icon:SPKSettingsIcon(@"story_preview")
+                                                                    defaultsKey:@"msgs_chat_preview"],
+                                                 SPKL(@"MESSAGES_MESSAGING_CHAT_PREVIEW_HELP"));
+    SPKSetting *previewSize = SPKSettingApplySelectedMenuIcon([SPKSetting menuCellWithTitle:SPKL(@"MESSAGES_MESSAGING_PREVIEW_SIZE_TITLE")
+                                                                                       icon:SPKSettingsIcon(@"expand")
+                                                                                       menu:SPKMessagePreviewSizeMenu()],
+                                                              SPKSettingsIcon(@"expand"));
+    previewSize.defaultsKey = @"msgs_chat_preview_size";
+    previewSize.helpText = SPKL(@"MESSAGES_MESSAGING_PREVIEW_SIZE_HELP");
+    SPKSettingMarkedNew(previewSize, @"v1.8.0");
+
+    SPKSetting *previewScroll = [SPKSetting switchCellWithTitle:SPKL(@"MESSAGES_MESSAGING_PREVIEW_SCROLL_TITLE") icon:SPKSettingsIcon(@"sort") defaultsKey:@"msgs_chat_preview_scroll"];
+    previewScroll.helpText = SPKL(@"MESSAGES_MESSAGING_PREVIEW_SCROLL_HELP");
+    SPKSettingMarkedNew(previewScroll, @"v1.8.0");
+
+    // Only reachable by scrolling, so it is listed only while scrolling is on.
+    SPKSetting *previewLoadOlder = [SPKSetting switchCellWithTitle:SPKL(@"MESSAGES_MESSAGING_PREVIEW_LOAD_OLDER_TITLE") icon:SPKSettingsIcon(@"history") defaultsKey:@"msgs_chat_preview_load_older"];
+    previewLoadOlder.helpText = SPKL(@"MESSAGES_MESSAGING_PREVIEW_LOAD_OLDER_HELP");
+    SPKSettingMarkedNew(previewLoadOlder, @"v1.8.0");
+    // Hidden rather than left out, so the table fades them in and out on its own
+    // and leaves the switch that was flipped alone: rebuilding the page would cut
+    // its Liquid Glass animation short.
+    chatPreview.reloadsTableOnSwitchChange = YES;
+    previewScroll.reloadsTableOnSwitchChange = YES;
+    previewSize.hiddenProvider = ^BOOL {
+        return ![SPKUtils getBoolPref:@"msgs_chat_preview"];
+    };
+    previewScroll.hiddenProvider = ^BOOL {
+        return ![SPKUtils getBoolPref:@"msgs_chat_preview"];
+    };
+    previewLoadOlder.hiddenProvider = ^BOOL {
+        return ![SPKUtils getBoolPref:@"msgs_chat_preview"] || ![SPKUtils getBoolPref:@"msgs_chat_preview_scroll"];
+    };
+    NSArray<SPKSetting *> *previewRows = @[ chatPreview, previewSize, previewScroll, previewLoadOlder ];
+    NSDictionary *seenSection = SPKTopicSection(@"", @[
+        SPKSettingWithHelp([SPKSetting switchCellWithTitle:SPKL(@"MESSAGES_MESSAGING_MANUALLY_MARK_SEEN_TITLE")
+                                       icon:SPKSettingsIcon(@"eye")
+                                defaultsKey:@"msgs_manual_seen"],
+                           SPKL(@"MESSAGES_MESSAGING_MANUALLY_MARK_SEEN_HELP")),
+        markSeenOn,
+        seenButtonPosition,
+        manualSeenList,
+    ],
+                                                nil);
+    // Chat Preview needs Instagram Plus's chat peek, which 410 lacks. There its
+    // section is left out and the seen settings carry the Messaging header, as
+    // they did before the preview had a section of its own. Unnamed, the seen
+    // section's help joins the Messaging info sheet above it.
+    NSDictionary *previewSection = nil;
+    if (SPKPrefIsAvailable(@"msgs_chat_preview")) {
+        previewSection = SPKTopicSection(SPKL(@"MESSAGES_MESSAGING_HEADER"), previewRows, nil);
+    } else {
+        NSMutableDictionary *namedSeenSection = [seenSection mutableCopy];
+        namedSeenSection[@"header"] = SPKL(@"MESSAGES_MESSAGING_HEADER");
+        seenSection = [namedSeenSection copy];
+    }
+
     SPKSetting *notesPauseOtherAudio = [SPKSetting switchCellWithTitle:SPKL(@"MESSAGES_NOTES_PAUSE_OTHER_AUDIO_TITLE") icon:SPKSettingsIcon(@"pause") defaultsKey:@"msgs_notes_pause_other_audio"];
     notesPauseOtherAudio.helpText = SPKL(@"MESSAGES_NOTES_PAUSE_OTHER_AUDIO_HELP");
     SPKSettingMarkedNew(notesPauseOtherAudio, @"v1.8.0");
@@ -505,7 +566,7 @@ static NSArray *SPKMessagesSettingsSections(void) {
         return SPKActivityNotificationsSettingsSections();
     };
 
-    return @[
+    NSMutableArray<NSDictionary *> *sections = [@[
         // Two short explanations, each about one control: they read better as
         // footers under their own rows than behind a shared info button.
         SPKTopicSectionWithInfoSheet(SPKTopicSection(SPKL(@"FEED_ACTION_BUTTON_HEADER"), @[
@@ -522,20 +583,7 @@ static NSArray *SPKMessagesSettingsSections(void) {
             chatMediaActionButton,
         ],
                         nil),
-        SPKTopicSection(SPKL(@"MESSAGES_MESSAGING_HEADER"), @[
-            SPKSettingWithHelp([SPKSetting switchCellWithTitle:SPKL(@"MESSAGES_MESSAGING_UNLOCK_MESSAGE_PREVIEW_TITLE")
-                                           icon:SPKSettingsIcon(@"story_preview")
-                                    defaultsKey:@"msgs_unlock_preview"],
-                               SPKL(@"MESSAGES_MESSAGING_UNLOCK_MESSAGE_PREVIEW_HELP")),
-            SPKSettingWithHelp([SPKSetting switchCellWithTitle:SPKL(@"MESSAGES_MESSAGING_MANUALLY_MARK_SEEN_TITLE")
-                                           icon:SPKSettingsIcon(@"eye")
-                                    defaultsKey:@"msgs_manual_seen"],
-                               SPKL(@"MESSAGES_MESSAGING_MANUALLY_MARK_SEEN_HELP")),
-            markSeenOn,
-            seenButtonPosition,
-            manualSeenList,
-        ],
-                        nil),
+        seenSection,
         // Unnamed, so its help joins the Messaging info sheet above it.
         SPKTopicSection(@"", @[
             keepSeenLocally,
@@ -726,7 +774,10 @@ static NSArray *SPKMessagesSettingsSections(void) {
                                SPKL(@"MESSAGES_CONFIRMATION_CONFIRM_CHANGING_THEME_HELP"))
         ],
                         nil)
-    ];
+    ] mutableCopy];
+    if (previewSection)
+        [sections insertObject:previewSection atIndex:[sections indexOfObjectIdenticalTo:seenSection]];
+    return sections;
 }
 
 @implementation SPKMessagesSettingsProvider
