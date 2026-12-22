@@ -70,6 +70,7 @@ For the full list of features, check out [`FEATURES.md`](FEATURES.md).
 - **Playback controls**:
   - A floating panel for stories and reels with playback speed (0.5x to 2x), scrubbing, 5 second skips, and pause, remembered per video, per session, or always.
 - **Privacy & focus**:
+  - **Data Privacy**: Block Instagram's background telemetry, analytics uploads, performance/network logs, QPL C-core logging, crash and hang diagnostics, bug report uploads, attribution/ad SDK logs, Meta SDK telemetry, and ad requests with individual switches in Settings › Data Privacy. Every switch is on by default and changes apply immediately.
   - Hide ads, Meta AI, Muse, and suggested content.
   - Disable seen receipts, typing status, screenshot detection, and view-once limits, or keep stories and chats seen only on your device.
   - Unlock native message previews from the inbox long-press menu on supported Instagram versions.
