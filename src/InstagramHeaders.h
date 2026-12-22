@@ -833,6 +833,12 @@
 @property (readonly, copy, nonatomic) IGDate *createdAtDate;
 @end
 
+// Docked primary/secondary button pair; the chat customize sheet's Apply is its
+// primary button (Confirm Changing Theme).
+@interface IGDSBottomButtonsView : UIView
+- (void)_primaryButtonTapped:(id)sender;
+@end
+
 // Inbox row view model — its `socialContextText` carries the "Active Xh ago"
 // presence line rendered into the cell's social-context label (Full Last Active).
 @interface IGDSSegmentedPillBarView : UIView
