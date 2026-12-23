@@ -58,27 +58,46 @@ static UIView *SPKProfileSuggestionsHeaderForView(UIView *view) {
     return nil;
 }
 
+static void SPKProfileSuggestionsRefreshHeader(UIView *header) {
+    id adapter = header ? objc_getAssociatedObject(header, kSPKProfileSuggestionsAdapterKey) : nil;
+    if ([adapter respondsToSelector:@selector(performUpdatesAnimated:completion:)])
+        ((void (*)(id, SEL, BOOL, id))objc_msgSend)(adapter, @selector(performUpdatesAnimated:completion:), NO, nil);
+}
+
 // Opening marks the header as revealed; closing clears it, so a later automatic
 // expansion on the same profile is collapsed again.
 static void SPKProfileSuggestionsRecordTap(id view) {
     UIView *header = [view isKindOfClass:[UIView class]] ? SPKProfileSuggestionsHeaderForView(view) : nil;
-    // Instagram can open the panel before an added button exists, leaving the
-    // button unselected over an open panel, so its tap would ask to open again.
-    // Mark it selected first so the tap closes the panel instead.
-    BOOL panelVisible = header && [objc_getAssociatedObject(header, kSPKProfileSuggestionsPanelVisibleKey) boolValue];
-    if (panelVisible && !SPKProfileSuggestionsActionBarSelected(view)) {
-        @try {
-            [view setValue:@YES forKey:@"chainingSelected"];
-        } @catch (__unused NSException *exception) {
+    // The button's selection can disagree with the screen: Instagram can open the
+    // panel before an added button exists, and keeps the button selected after
+    // Sparkle removes a panel it still considers open. The tap sends the opposite
+    // of the selection, so match it to what is shown before the tap is handled.
+    BOOL closing = SPKProfileSuggestionsActionBarSelected(view);
+    if (header) {
+        closing = [objc_getAssociatedObject(header, kSPKProfileSuggestionsPanelVisibleKey) boolValue];
+        if (SPKProfileSuggestionsActionBarSelected(view) != closing) {
+            @try {
+                [view setValue:@(closing) forKey:@"chainingSelected"];
+            } @catch (__unused NSException *exception) {
+            }
         }
     }
-    BOOL closing = SPKProfileSuggestionsActionBarSelected(view);
     sSPKLastSuggestionsTap = closing ? 0 : CACurrentMediaTime();
     sSPKLastTappedSuggestionsHeader = header;
-    if (header) {
-        objc_setAssociatedObject(header, kSPKProfileSuggestionsRevealedKey, closing ? nil : @YES, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
-        if (!closing)
-            objc_setAssociatedObject(header, kSPKProfileSuggestionsDismissedKey, nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+    if (!header)
+        return;
+    objc_setAssociatedObject(header, kSPKProfileSuggestionsRevealedKey, closing ? nil : @YES, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+    if (closing)
+        return;
+    // Reopening a panel Sparkle removed: Instagram still holds its model and sees
+    // nothing to change, so the header is refreshed here to show it again.
+    BOOL sparkleDismissed = [objc_getAssociatedObject(header, kSPKProfileSuggestionsDismissedKey) boolValue];
+    objc_setAssociatedObject(header, kSPKProfileSuggestionsDismissedKey, nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+    if (sparkleDismissed) {
+        __weak UIView *weakHeader = header;
+        dispatch_async(dispatch_get_main_queue(), ^{
+            SPKProfileSuggestionsRefreshHeader(weakHeader);
+        });
     }
 }
 
@@ -88,9 +107,7 @@ static void SPKProfileSuggestionsDismissPanel(UIView *header) {
     if (!header || ![objc_getAssociatedObject(header, kSPKProfileSuggestionsPanelVisibleKey) boolValue])
         return;
     objc_setAssociatedObject(header, kSPKProfileSuggestionsDismissedKey, @YES, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
-    id adapter = objc_getAssociatedObject(header, kSPKProfileSuggestionsAdapterKey);
-    if ([adapter respondsToSelector:@selector(performUpdatesAnimated:completion:)])
-        ((void (*)(id, SEL, BOOL, id))objc_msgSend)(adapter, @selector(performUpdatesAnimated:completion:), NO, nil);
+    SPKProfileSuggestionsRefreshHeader(header);
 }
 
 // Called from the profile header filter, which is where the panel is actually
@@ -157,15 +174,15 @@ static void SPKProfileSuggestionsSyncButton(UIView *header, NSInteger attempt) {
 static id (*orig_ProfileHeader_objectsForListAdapter)(id, SEL, id);
 static id hook_ProfileHeader_objectsForListAdapter(id self, SEL _cmd, id adapter) {
     id objects = orig_ProfileHeader_objectsForListAdapter(self, _cmd, adapter);
-    if (adapter)
-        objc_setAssociatedObject(self, kSPKProfileSuggestionsAdapterKey, adapter, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
     Class chainingClass = objc_getClass("IGProfileChainingModel");
     BOOL dismissed = [objc_getAssociatedObject(self, kSPKProfileSuggestionsDismissedKey) boolValue];
     BOOL visible = NO;
+    BOOL carriesChaining = NO;
     if (chainingClass && [objects isKindOfClass:[NSArray class]]) {
         NSMutableArray *kept = dismissed ? [NSMutableArray arrayWithCapacity:[objects count]] : nil;
         for (id object in (NSArray *)objects) {
             if ([object isKindOfClass:chainingClass]) {
+                carriesChaining = YES;
                 if (dismissed)
                     continue;
                 visible = YES;
@@ -175,6 +192,10 @@ static id hook_ProfileHeader_objectsForListAdapter(id self, SEL _cmd, id adapter
         if (dismissed)
             objects = [kept copy];
     }
+    // The header can serve more than one list, so keep the adapter that carries
+    // the suggestions; refreshing another one leaves the panel on screen.
+    if (adapter && (carriesChaining || !objc_getAssociatedObject(self, kSPKProfileSuggestionsAdapterKey)))
+        objc_setAssociatedObject(self, kSPKProfileSuggestionsAdapterKey, adapter, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
     BOOL wasVisible = [objc_getAssociatedObject(self, kSPKProfileSuggestionsPanelVisibleKey) boolValue];
     objc_setAssociatedObject(self, kSPKProfileSuggestionsPanelVisibleKey, visible ? @YES : nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
     if (visible && !wasVisible && [self isKindOfClass:[UIView class]]) {
@@ -233,6 +254,17 @@ static void hook_ActionBarController_setChainingSelected(id self, SEL _cmd, BOOL
     orig_ActionBarController_setChainingSelected(self, _cmd, selected, view, action);
 }
 
+// A close tap clears the recent-tap time, so a close with no recent tap is the
+// button closing a panel Instagram may not close itself.
+static void SPKProfileSuggestionsDismissAfterClose(BOOL chaining) {
+    if (chaining || SPKProfileSuggestionsRecentTap())
+        return;
+    UIView *header = sSPKLastTappedSuggestionsHeader;
+    dispatch_async(dispatch_get_main_queue(), ^{
+        SPKProfileSuggestionsDismissPanel(header);
+    });
+}
+
 static void (*orig_ProfileVC_wantsToggleUserChaining)(id, SEL, id, BOOL, long long);
 static void hook_ProfileVC_wantsToggleUserChaining(id self, SEL _cmd, id controller, BOOL chaining, long long action) {
     if (chaining && SPKProfileSuggestionsHidden() && !SPKProfileSuggestionsRecentTap()) {
@@ -240,12 +272,15 @@ static void hook_ProfileVC_wantsToggleUserChaining(id self, SEL _cmd, id control
         return;
     }
     orig_ProfileVC_wantsToggleUserChaining(self, _cmd, controller, chaining, action);
-    if (!chaining && SPKProfileSuggestionsRecentTap() == NO) {
-        UIView *header = sSPKLastTappedSuggestionsHeader;
-        dispatch_async(dispatch_get_main_queue(), ^{
-            SPKProfileSuggestionsDismissPanel(header);
-        });
-    }
+    SPKProfileSuggestionsDismissAfterClose(chaining);
+}
+
+// Newer builds route the button tap here instead of the toggle request above,
+// so a close from the button needs the same dismissal.
+static void (*orig_ProfileVC_didTapChainingButton)(id, SEL, id, BOOL);
+static void hook_ProfileVC_didTapChainingButton(id self, SEL _cmd, id controller, BOOL selected) {
+    orig_ProfileVC_didTapChainingButton(self, _cmd, controller, selected);
+    SPKProfileSuggestionsDismissAfterClose(selected);
 }
 
 #pragma mark - Action bar
@@ -363,5 +398,10 @@ void SPKInstallProfileSuggestionsButtonHooksIfEnabled(void) {
 
         SPKProfileSuggestionsHook(objc_getClass("IGProfileViewController"), @selector(profileActionBarController:wantsToggleUserChaining:fromUserAction:),
                                   (IMP)hook_ProfileVC_wantsToggleUserChaining, (IMP *)&orig_ProfileVC_wantsToggleUserChaining);
+
+        Class profileVC = objc_getClass("IGProfileViewController");
+        SEL didTapChaining = @selector(profileActionBarController:didTapChainingButtonWithSelected:);
+        if (class_getInstanceMethod(profileVC, didTapChaining))
+            SPKProfileSuggestionsHook(profileVC, didTapChaining, (IMP)hook_ProfileVC_didTapChainingButton, (IMP *)&orig_ProfileVC_didTapChainingButton);
     });
 }
