@@ -243,14 +243,23 @@ One page for the whole tab bar, with a live preview of the bar you are building:
 - **Playback Controls**: Long press a reel's more button for the same floating playback panel as Stories: speed from 0.5x to 2x, scrubbing, 5 second skips, and pause/play. While a reel plays at another speed, the speed is shown above the action button; tap it to reopen the panel. After pausing from the panel, tapping the reel resumes it. Video reels only.
 - **Keep Speed For**: `This Video`, `This Session` (until you leave Reels), or `Always`.
 - **Auto Scroll**: `Default`, `On`, or `Off`. Starts Instagram's reels auto scroll in that state every launch; the toggle in Reels still works for the rest of the session. **Disable Scrolling Reels** forces it off. `On` pauses **Stop Looping Reels**. Rows that are overridden are greyed out, and their saved values are kept. Only works on accounts where Instagram has rolled out auto scroll; Instagram decides this per account on its servers.
+- **Stop Looping Reels**: Reels stop on their last frame instead of looping, with Instagram's play button shown. Tap play, or scroll back to the reel, to watch it again from the start. The play button needs tap to pause; with tap set to mute the reel just stops. Other videos keep looping.
 - **Start Reels Muted**: Reels start without sound until you unmute them, in the Reels tab and in reels opened from Feed or elsewhere. **(restart)**
 - **Resume Expanded Videos**: Reels opened expanded from the action button continue from where they were playing, and the reel picks up where the viewer stopped after closing (on Instagram 410 the reel starts over instead). Shared with the Feed row of the same name. On by default.
 - **Disable Reels Tab Refresh**: No refresh when re-tapping the Reels tab.
 
 ### Limits
-- **Disable Scrolling Reels**: Blocks scrolling to the next reel. **(restart)**
-- **Stop Looping Reels**: Reels stop on their last frame instead of looping, with Instagram's play button shown. Tap play, or scroll back to the reel, to watch it again from the start. The play button needs tap to pause; with tap set to mute the reel just stops. Other videos keep looping.
+Opens on its own page. While a lock is active, the row that opens it shows what is left.
+- **Disable Scrolling Reels**: Blocks scrolling to the next reel, along with pull to refresh and re-tapping the Reels tab to load new ones. Instagram's reels-style home feed is left scrollable. **(restart)**
+- **Commitment Lock**: Makes **Disable Scrolling Reels** hard to turn off. Offered when you switch the setting on, and available on its own row afterwards. Locking takes a slide from one end of the button to the other, so a stray tap cannot do it. Conditions add up, and turning the setting off needs all of them:
+  - **Timed**: 24 hours, 7 days, 30 days or a custom length up to 365 days. When it runs out the setting stays on as a normal switch. Time is counted on a clock the date settings cannot move; restarting the device can make the lock run a little longer, never shorter.
+  - **Passcode**: a separate passcode, meant to be set and kept by a friend. Face ID and Touch ID do not replace it, wrong tries add a growing wait, and it cannot be recovered.
+  - **24 Hour Wait**: turning the setting off takes effect 24 hours later and can be cancelled until then.
+  - **Permanent**: only deleting and reinstalling the app ends it.
+  - A lock can be extended or made stricter, never loosened. New changes can be undone until you leave the Limits page or restart Instagram.
+  - While locked the switch is greyed out and the section footer shows what is left. Disable All, safe mode, Reset All Settings, imports and edited preference files do not lift it. Removing Sparkle or installing Instagram without it does; signing with a different team can, and builds with FLEX can delete it.
 - **Prevent Doom Scrolling** + **Doom Scrolling Limit**: Caps the number of reels that load in the main Reels feed (1–100). Profile reels are unaffected.
+- **Hide Reels Tab**: Opens the Tab Bar page, where the Reels tab can be hidden (swiping between tabs skips it too).
 
 ### Layout
 - **Hide Reels Header**, **Hide Repost Button** **(restart)**, **Hide Suggested Accounts**.

@@ -1,5 +1,6 @@
 #import "../../InstagramHeaders.h"
 #import "../../Utils.h"
+#import "../../Shared/Settings/SPKReelsScrollLockManager.h"
 #import "ReelsAutoScrollDefault.h"
 #import <objc/runtime.h>
 
@@ -10,7 +11,7 @@
 static const void *kSPKAutoScrollAppliedModeKey = &kSPKAutoScrollAppliedModeKey;
 
 NSString *SPKReelsAutoScrollEffectiveMode(void) {
-    if ([SPKUtils getBoolPref:@"reels_disable_scrolling"])
+    if (SPKReelsScrollingDisabled())
         return @"off";
     return [SPKUtils getStringPref:@"reels_auto_scroll_default"] ?: @"default";
 }

@@ -7,9 +7,124 @@
 #import "../../Features/Reels/ReelsAutoScrollDefault.h"
 #import "../../Shared/ActionButton/SPKActionButtonConfiguration.h"
 #import "../../Utils.h"
+#import "../../Shared/Settings/SPKReelsScrollLockManager.h"
+#import "../SPKReelsScrollLockViewController.h"
+#import "../SPKTabEditorViewController.h"
 #import "../SPKTopicSettingsSupport.h"
 
 static NSString *const kSPKReelsActionButtonEnabledKey = @"reels_action_btn";
+
+// The stored value rather than the feature state, which Disable All turns off.
+static BOOL SPKReelsScrollingSettingIsOn(void) {
+    return [SPKReelsScrollLockManager sharedManager].isLocked ||
+           [SPKPreferenceObjectForKey(@"reels_disable_scrolling") boolValue];
+}
+
+static void SPKPresentReelsScrollLock(BOOL settingJustEnabled) {
+    UIViewController *presenter = SPKSettingsTopPresenter();
+    [SPKReelsScrollLockViewController presentFromViewController:presenter
+                                                        onClose:^(BOOL turnedOff) {
+                                                            SPKSettingsReloadPresenter(presenter);
+                                                            if (settingJustEnabled || turnedOff)
+                                                                [SPKUtils showRestartConfirmation];
+                                                        }];
+}
+
+static void SPKReelsScrollingSwitchChanged(BOOL isOn) {
+    SPKReelsScrollLockManager *lock = [SPKReelsScrollLockManager sharedManager];
+    if (!isOn && lock.isLocked && (lock.isCommitted || ![lock undoPendingChanges])) {
+        SPKSettingsReloadPresenter(SPKSettingsTopPresenter());
+        return;
+    }
+    SPKPreferenceSetObject(@(isOn), @"reels_disable_scrolling");
+    [NSUserDefaults.standardUserDefaults synchronize];
+    if (isOn)
+        SPKPresentReelsScrollLock(YES);
+    else
+        [SPKUtils showRestartConfirmation];
+}
+
+static SPKSetting *SPKReelsLimitsNavigationSetting(void) {
+    NSArray *sections = @[
+        SPKTopicSectionWithFooterProvider(SPKTopicSection(SPKL(@"REELS_LIMITS_SCROLLING_HEADER"), @[
+            ({
+                SPKSetting *disableScrolling = SPKSettingWithHelp([SPKSetting switchCellWithTitle:SPKL(@"REELS_LIMITS_DISABLE_SCROLLING_REELS_TITLE")
+                                                                                             icon:SPKSettingsIcon(@"autoscroll_off")
+                                                                                      defaultsKey:@"reels_disable_scrolling"
+                                                                                  requiresRestart:YES],
+                                                                 SPKL(@"REELS_LIMITS_DISABLE_SCROLLING_HELP"));
+                // Gates the Commitment Lock row.
+                disableScrolling.reloadsTableOnSwitchChange = YES;
+                disableScrolling.switchValueProvider = ^BOOL {
+                    return SPKReelsScrollingSettingIsOn();
+                };
+                disableScrolling.switchChangeHandler = ^(BOOL isOn) {
+                    SPKReelsScrollingSwitchChanged(isOn);
+                };
+                // While only this visit's changes lock it, switching off undoes them.
+                disableScrolling.enabledProvider = ^BOOL {
+                    return ![SPKReelsScrollLockManager sharedManager].isCommitted;
+                };
+                disableScrolling;
+            }),
+            ({
+                SPKSetting *lock = [SPKSetting buttonCellWithTitle:SPKL(@"REELS_SCROLL_LOCK_TITLE")
+                                                          subtitle:nil
+                                                              icon:SPKSettingsIcon(@"lock")
+                                                            action:^{
+                                                                SPKPresentReelsScrollLock(NO);
+                                                            }];
+                lock.accessoryTextProvider = ^NSString * {
+                    return [SPKReelsScrollLockManager sharedManager].statusText ?: SPKL(@"MENU_OFF");
+                };
+                lock.enabledProvider = ^BOOL {
+                    return SPKReelsScrollingSettingIsOn();
+                };
+                lock.helpText = SPKL(@"REELS_SCROLL_LOCK_HELP");
+                SPKSettingMarkedNewWithID(lock, @"v1.8.0", @"reels_scroll_lock");
+            })
+        ],
+                        nil), ^NSString * {
+            NSString *status = [SPKReelsScrollLockManager sharedManager].statusText;
+            return status ? [NSString stringWithFormat:SPKL(@"REELS_LIMITS_SCROLL_LOCK_FOOTER_FORMAT"), status] : nil;
+        }),
+        SPKTopicSection(SPKL(@"REELS_LIMITS_DOOM_SCROLLING_HEADER"), @[
+            SPKSettingWithHelp([SPKSetting switchCellWithTitle:SPKL(@"REELS_LIMITS_PREVENT_DOOM_SCROLLING_TITLE")
+                                           icon:SPKSettingsIcon(@"arrow_down")
+                                    defaultsKey:@"reels_prevent_doom_scroll"],
+                               SPKL(@"REELS_LIMITS_PREVENT_DOOM_SCROLLING_HELP")),
+            SPKSettingWithHelp([SPKSetting stepperCellWithTitle:SPKL(@"REELS_LIMITS_DOOM_SCROLLING_LIMIT_TITLE")
+                                        subtitle:SPKL(@"REELS_LIMITS_ONLY_LOADS_SUBTITLE")
+                                            icon:SPKSettingsIcon(@"circle_off")
+                                     defaultsKey:@"reels_doom_scroll_limit"
+                                             min:1
+                                             max:100
+                                            step:1
+                                           label:@"reels"
+                                   singularLabel:@"reel"],
+                               SPKL(@"REELS_LIMITS_DOOM_SCROLLING_LIMIT_HELP"))
+        ],
+                        nil),
+        SPKTopicSection(@"", @[
+            SPKSettingMarkedNewWithID(SPKSettingWithHelp([SPKSetting navigationCellWithTitle:SPKL(@"REELS_LIMITS_HIDE_REELS_TAB_TITLE")
+                                                                                   subtitle:nil
+                                                                                       icon:SPKSettingsIcon(@"layout")
+                                                                             viewController:[SPKTabEditorViewController new]],
+                                                         SPKL(@"REELS_LIMITS_HIDE_REELS_TAB_HELP")),
+                                      @"v1.8.0", @"reels_hide_tab_link")
+        ],
+                        nil)
+    ];
+    SPKSetting *limits = SPKSettingWithHelp([SPKSetting navigationCellWithTitle:SPKL(@"REELS_LIMITS_HEADER")
+                                                                       subtitle:@""
+                                                                           icon:SPKSettingsIcon(@"circle_off")
+                                                                    navSections:sections],
+                                            SPKL(@"REELS_LIMITS_HELP"));
+    limits.accessoryTextProvider = ^NSString * {
+        return [SPKReelsScrollLockManager sharedManager].statusText;
+    };
+    return limits;
+}
 
 @implementation SPKReelsSettingsProvider
 
@@ -60,9 +175,20 @@ static NSString *const kSPKReelsActionButtonEnabledKey = @"reels_action_btn";
                                                            SPKL(@"REELS_BEHAVIOR_AUTO_SCROLL_DEFAULT_HELP"));
                 // Disable Scrolling Reels forces it off.
                 autoScroll.enabledProvider = ^BOOL {
-                    return ![SPKUtils getBoolPref:@"reels_disable_scrolling"];
+                    return !SPKReelsScrollingDisabled();
                 };
                 autoScroll;
+            }),
+            ({
+                SPKSetting *stopLooping = SPKSettingWithHelp([SPKSetting switchCellWithTitle:SPKL(@"REELS_LIMITS_STOP_LOOPING_TITLE")
+                                                                                        icon:SPKSettingsIcon(@"loop")
+                                                                                 defaultsKey:@"reels_stop_looping"],
+                                                            SPKL(@"REELS_LIMITS_STOP_LOOPING_HELP"));
+                // Auto Scroll in force overrides it.
+                stopLooping.enabledProvider = ^BOOL {
+                    return ![SPKReelsAutoScrollEffectiveMode() isEqualToString:@"on"];
+                };
+                stopLooping;
             }),
             SPKSettingWithHelp([SPKSetting switchCellWithTitle:SPKL(@"REELS_BEHAVIOR_START_MUTED_TITLE")
                                            icon:SPKSettingsIcon(@"volume_off")
@@ -75,50 +201,23 @@ static NSString *const kSPKReelsActionButtonEnabledKey = @"reels_action_btn";
                                                                        defaultsKey:@"feed_expanded_vid_resume"],
                                                   SPKL(@"FEED_MEDIA_RESUME_EXPANDED_VIDEOS_HELP")),
                                 @"v1.8.0"),
-            SPKSettingWithHelp([SPKSetting switchCellWithTitle:SPKL(@"REELS_BEHAVIOR_DISABLE_REELS_TAB_REFRESH_TITLE")
-                                           icon:SPKSettingsIcon(@"arrow_cw")
-                                    defaultsKey:@"reels_disable_tab_refresh"],
-                               SPKL(@"REELS_BEHAVIOR_DISABLE_TAB_REFRESH_HELP"))
-        ],
-                        nil),
-        SPKTopicSection(SPKL(@"REELS_LIMITS_HEADER"), @[
             ({
-                SPKSetting *stopLooping = SPKSettingWithHelp([SPKSetting switchCellWithTitle:SPKL(@"REELS_LIMITS_STOP_LOOPING_TITLE")
-                                                                                        icon:SPKSettingsIcon(@"loop")
-                                                                                 defaultsKey:@"reels_stop_looping"],
-                                                            SPKL(@"REELS_LIMITS_STOP_LOOPING_HELP"));
-                // Auto Scroll in force overrides it.
-                stopLooping.enabledProvider = ^BOOL {
-                    return ![SPKReelsAutoScrollEffectiveMode() isEqualToString:@"on"];
+                SPKSetting *tabRefresh = SPKSettingWithHelp([SPKSetting switchCellWithTitle:SPKL(@"REELS_BEHAVIOR_DISABLE_REELS_TAB_REFRESH_TITLE")
+                                                                                       icon:SPKSettingsIcon(@"arrow_cw")
+                                                                                defaultsKey:@"reels_disable_tab_refresh"],
+                                                            SPKL(@"REELS_BEHAVIOR_DISABLE_TAB_REFRESH_HELP"));
+                // Disable Scrolling Reels includes it.
+                tabRefresh.switchValueProvider = ^BOOL {
+                    return SPKReelsScrollingDisabled() || [SPKUtils getBoolPref:@"reels_disable_tab_refresh"];
                 };
-                stopLooping;
-            }),
-            ({
-                SPKSetting *disableScrolling = SPKSettingWithHelp([SPKSetting switchCellWithTitle:SPKL(@"REELS_LIMITS_DISABLE_SCROLLING_REELS_TITLE")
-                                                                                             icon:SPKSettingsIcon(@"autoscroll_off")
-                                                                                      defaultsKey:@"reels_disable_scrolling"
-                                                                                  requiresRestart:YES],
-                                                                 SPKL(@"REELS_LIMITS_DISABLE_SCROLLING_HELP"));
-                // Gates the Auto Scroll and Stop Looping rows.
-                disableScrolling.reloadsTableOnSwitchChange = YES;
-                disableScrolling;
-            }),
-            SPKSettingWithHelp([SPKSetting switchCellWithTitle:SPKL(@"REELS_LIMITS_PREVENT_DOOM_SCROLLING_TITLE")
-                                           icon:SPKSettingsIcon(@"arrow_down")
-                                    defaultsKey:@"reels_prevent_doom_scroll"],
-                               SPKL(@"REELS_LIMITS_PREVENT_DOOM_SCROLLING_HELP")),
-            SPKSettingWithHelp([SPKSetting stepperCellWithTitle:SPKL(@"REELS_LIMITS_DOOM_SCROLLING_LIMIT_TITLE")
-                                        subtitle:SPKL(@"REELS_LIMITS_ONLY_LOADS_SUBTITLE")
-                                            icon:SPKSettingsIcon(@"circle_off")
-                                     defaultsKey:@"reels_doom_scroll_limit"
-                                             min:1
-                                             max:100
-                                            step:1
-                                           label:@"reels"
-                                   singularLabel:@"reel"],
-                               SPKL(@"REELS_LIMITS_DOOM_SCROLLING_LIMIT_HELP"))
+                tabRefresh.enabledProvider = ^BOOL {
+                    return !SPKReelsScrollingDisabled();
+                };
+                tabRefresh;
+            })
         ],
                         nil),
+        SPKTopicSection(@"", @[ SPKReelsLimitsNavigationSetting() ], nil),
         SPKTopicSection(SPKL(@"FEED_LAYOUT_HEADER"), @[
             ({
                 // The reels viewer keeps one navigation bar per session, so turning this off has

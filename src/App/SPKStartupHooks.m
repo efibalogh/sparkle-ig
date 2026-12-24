@@ -102,6 +102,7 @@ FOUNDATION_EXPORT void SPKInstallReelsPlaybackControlsHooksIfEnabled(void);
 FOUNDATION_EXPORT void SPKInstallReelsStopLoopingHooksIfNeeded(void);
 FOUNDATION_EXPORT void SPKInstallReelsHoldToPauseHooksIfNeeded(void);
 FOUNDATION_EXPORT void SPKInstallDisableScrollingReelsHooksIfEnabled(void);
+FOUNDATION_EXPORT void SPKInstallReelsScrollLockHooksIfLocked(void);
 FOUNDATION_EXPORT void SPKInstallReelsAutoScrollDefaultHooksIfEnabled(void);
 FOUNDATION_EXPORT void SPKInstallFollowIndicatorHooksIfEnabled(void);
 FOUNDATION_EXPORT void SPKInstallProfileAnalyzerVisitTrackerHooksIfEnabled(void);
@@ -171,10 +172,12 @@ static BOOL SPKShouldSuppressFeatureHooks(void) {
 }
 
 // Hooks that must always install regardless of the kill switch so users keep
-// access to Sparkle Settings (home tab long-press → settings).
+// access to Sparkle Settings (home tab long-press → settings), plus the reels scroll
+// block while a commitment lock holds it on.
 static void SPKInstallEssentialAccessHooks(void) {
     SPKInstallNavigationHooksIfNeeded();
     SPKInstallSettingsShortcutsHooksIfNeeded();
+    SPKInstallReelsScrollLockHooksIfLocked();
 }
 
 // Every feature installer below goes through SPK_INSTALL so a single installer

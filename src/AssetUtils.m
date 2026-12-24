@@ -314,6 +314,7 @@ static NSDictionary<NSString *, SPKAssetDescriptor *> *SPKAssetOverrides(void) {
             @"trim" : @{@"candidates" : @[ @"ig_icon_app_edits_outline_24", @"ig_icon_edit_outline_24" ]},
             @"trash_filled" : @{@"candidates" : @[ @"ig_icon_delete_filled_24" ]},
             @"trending" : @{@"candidates" : @[ @"ig_icon_trending_up_outline_24" ]},
+            @"undo" : @{@"candidates" : @[ @"ig_icon_undo_outline_24" ]},
             @"undo_circle" : @{@"candidates" : @[ @"ig_icon_undo_circle_outline_24" ]},
             @"undo_filled" : @{@"candidates" : @[ @"ig_icon_undo_filled_16" ]},
             @"unlock" : @{@"candidates" : @[ @"ig_icon_unlock_prism_outline_24", @"ig_icon_unlock_outline_24" ]},

@@ -2,6 +2,7 @@
 // background feed refresh intervals.
 
 #import "../../InstagramHeaders.h"
+#import "../../Shared/Settings/SPKReelsScrollLockManager.h"
 #import "../../Utils.h"
 #import <objc/runtime.h>
 #import <substrate.h>
@@ -15,7 +16,8 @@ static BOOL spkDisableHomeRefresh(void) {
 }
 
 static BOOL spkDisableReelsRefresh(void) {
-    return [SPKUtils getBoolPref:@"reels_disable_tab_refresh"];
+    // A refresh swaps in another reel, which would get around the scroll block.
+    return [SPKUtils getBoolPref:@"reels_disable_tab_refresh"] || SPKReelsScrollingDisabled();
 }
 
 // Returns a very large interval when disabled, -1 to keep Instagram's value.

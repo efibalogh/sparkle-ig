@@ -48,6 +48,9 @@ typedef NS_ENUM(NSInteger, SPKGalleryBiometryType) {
 /// Returns YES if the passcode matches the stored hash. Sets `isUnlocked = YES` on success.
 - (BOOL)verifyPasscode:(NSString *)passcode;
 
+/// Seconds until another passcode attempt is accepted. 0 unless a subclass limits them.
+- (NSTimeInterval)passcodeRetryDelay;
+
 /// Removes the stored passcode hash and disables the lock.
 - (void)removePasscode;
 

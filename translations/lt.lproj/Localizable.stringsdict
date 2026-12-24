@@ -222,6 +222,46 @@
 			<string>Įrašyta %ld elementų</string>
 		</dict>
 	</dict>
+	<key>REELS_SCROLL_LOCK_LENGTH_DAYS_COUNT</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>few</key>
+			<string>%ld dienos</string>
+			<key>many</key>
+			<string>%ld dienos</string>
+			<key>one</key>
+			<string>%ld diena</string>
+			<key>other</key>
+			<string>%ld dienų</string>
+		</dict>
+	</dict>
+	<key>REELS_SCROLL_LOCK_LENGTH_HOURS_COUNT</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>few</key>
+			<string>%ld valandos</string>
+			<key>many</key>
+			<string>%ld valandos</string>
+			<key>one</key>
+			<string>%ld valanda</string>
+			<key>other</key>
+			<string>%ld valandų</string>
+		</dict>
+	</dict>
 	<key>STORIES_SEEN_RECEIPTS_LOCALLY_SEEN_STORY_COUNT</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>

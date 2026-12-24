@@ -19,6 +19,8 @@
 #import "SPKWhatsNewViewController.h"
 #import "../Shared/UI/SPKFont.h"
 
+NSNotificationName const SPKSettingsPageVisitBoundaryNotification = @"SPKSettingsPageVisitBoundaryNotification";
+
 static char rowStaticRef[] = "row";
 static CGFloat const kSPKSettingsRemoteImageSize = 45.0;
 
@@ -278,6 +280,12 @@ static UIImage *SPKSettingsBreadcrumbChevronImage(void) {
     return image;
 }
 
+/// A section's own footer, read live when it states something that changes.
+static NSString *SPKSettingsSectionFooter(NSDictionary *section) {
+    NSString * (^provider)(void) = section[SPKTopicSectionFooterProviderKey];
+    return provider ? provider() : section[@"footer"];
+}
+
 // MARK: - Section header info button
 
 static CGFloat const kSPKSectionInfoIconSize = 18.0;
@@ -411,6 +419,7 @@ static CGFloat SPKSettingsHeaderTextCenterOffsetFromBottom(void) {
                                              selector:@selector(spk_newBadgesDidChange:)
                                                  name:SPKNewBadgesDidChangeNotification
                                                object:nil];
+    [[NSNotificationCenter defaultCenter] postNotificationName:SPKSettingsPageVisitBoundaryNotification object:self];
 }
 
 // Another page marked rows seen: drop this page's dots that pointed at them. The
@@ -461,6 +470,12 @@ static CGFloat SPKSettingsHeaderTextCenterOffsetFromBottom(void) {
         [self.displayedNewRows removeAllObjects];
         SPKNewBadgesMarkSeen(rows, self);
     }
+}
+
+- (void)viewDidDisappear:(BOOL)animated {
+    [super viewDidDisappear:animated];
+    if (self.isMovingFromParentViewController || self.isBeingDismissed || self.navigationController.isBeingDismissed)
+        [[NSNotificationCenter defaultCenter] postNotificationName:SPKSettingsPageVisitBoundaryNotification object:self];
 }
 
 // Intro sheets shown when the user opens Sparkle settings. Only the root settings
@@ -1032,7 +1047,7 @@ static CGFloat SPKSettingsHeaderTextCenterOffsetFromBottom(void) {
         // A footer the section states itself (a notice about its current
         // state, not help) still shows.
         if ([self spk_infoSheetAnchorForSection:section] != NSNotFound)
-            return self.sections[section][@"footer"];
+            return SPKSettingsSectionFooter(self.sections[section]);
 
         // Too small for a sheet, or with no header to hang a button on: the
         // help text stays where it has always been, under the rows.
@@ -1045,7 +1060,7 @@ static CGFloat SPKSettingsHeaderTextCenterOffsetFromBottom(void) {
             return [paragraphs componentsJoinedByString:@"\n\n"];
         }
     }
-    return self.sections[section][@"footer"];
+    return SPKSettingsSectionFooter(self.sections[section]);
 }
 
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {

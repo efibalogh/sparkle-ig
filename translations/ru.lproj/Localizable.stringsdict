@@ -218,6 +218,46 @@
 			<string>Сохранено %ld объекта</string>
 		</dict>
 	</dict>
+	<key>REELS_SCROLL_LOCK_LENGTH_DAYS_COUNT</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>few</key>
+			<string>%ld дня</string>
+			<key>many</key>
+			<string>%ld дней</string>
+			<key>one</key>
+			<string>%ld день</string>
+			<key>other</key>
+			<string>%ld дня</string>
+		</dict>
+	</dict>
+	<key>REELS_SCROLL_LOCK_LENGTH_HOURS_COUNT</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>few</key>
+			<string>%ld часа</string>
+			<key>many</key>
+			<string>%ld часов</string>
+			<key>one</key>
+			<string>%ld час</string>
+			<key>other</key>
+			<string>%ld часа</string>
+		</dict>
+	</dict>
 	<key>STORIES_SEEN_RECEIPTS_LOCALLY_SEEN_STORY_COUNT</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>

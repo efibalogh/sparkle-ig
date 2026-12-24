@@ -2,6 +2,7 @@
 #import "SPKGalleryLockViewController.h"
 #import "../../AssetUtils.h"
 #import "../../Utils.h"
+#import "../Settings/SPKReelsScrollLockManager.h"
 #import "SPKGalleryManager.h"
 #import <LocalAuthentication/LocalAuthentication.h>
 #import "../UI/SPKNotificationCenter.h"
@@ -304,6 +305,9 @@ static NSInteger const kPasscodeLength = 4;
     case SPKGalleryLockModeUnlock:
         self.titleLabel.text = SPKL(@"GALLERY_GALLERY_LOCK_ENTER_PASSCODE_TEXT");
         self.subtitleLabel.text = [NSString stringWithFormat:SPKL(@"GALLERY_GALLERY_LOCK_ENTER_PASSCODE_UNLOCK_VALUE_FORMAT"), protectedName];
+        if (self.lockManager.passcodeRetryDelay > 0.0)
+            self.subtitleLabel.text = [NSString stringWithFormat:SPKL(@"PASSCODE_RETRY_DELAY_FORMAT"),
+                                                                 [SPKReelsScrollLockManager textForInterval:self.lockManager.passcodeRetryDelay]];
         break;
 
     case SPKGalleryLockModeSetPasscode:
@@ -450,7 +454,7 @@ static NSInteger const kPasscodeLength = 4;
         } else {
             [self shakeDots];
             [self.enteredPasscode setString:@""];
-            [self updateDots];
+            [self updateUIForMode];
         }
         break;
     }

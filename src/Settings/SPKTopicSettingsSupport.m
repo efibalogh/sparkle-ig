@@ -60,6 +60,12 @@ NSDictionary *SPKTopicSectionWithInfoSheet(NSDictionary *section, BOOL usesInfoS
     return [overridden copy];
 }
 
+NSDictionary *SPKTopicSectionWithFooterProvider(NSDictionary *section, NSString * (^provider)(void)) {
+    NSMutableDictionary *live = [section mutableCopy];
+    live[SPKTopicSectionFooterProviderKey] = [provider copy];
+    return [live copy];
+}
+
 UIImage *SPKSettingsIcon(NSString *name) {
     return [SPKAssetUtils instagramIconNamed:name pointSize:SPKSettingsCellIconPointSize];
 }

@@ -5,6 +5,7 @@
 #import "AssetUtils.h"
 #import "Settings/SPKPreferenceAvailability.h"
 #import "Settings/SPKPreferences.h"
+#import "Shared/Settings/SPKReelsScrollLockManager.h"
 #import "Shared/Account/SPKAccountManager.h"
 #import "Shared/Gallery/SPKGalleryLockViewController.h"
 #import "Shared/Gallery/SPKGalleryPaths.h"
@@ -3136,6 +3137,7 @@ static BOOL SPKInstagramRouteLandsInHomeFeed(NSURL *url) {
                                                     [SPKIGAlertAction actionWithTitle:SPKL(@"ALERT_ACTION_RESTART")
                                                                                 style:SPKIGAlertActionStyleDefault
                                                                               handler:^{
+                                                                                  [[SPKReelsScrollLockManager sharedManager] prepareForDeliberateExit];
                                                                                   exit(0);
                                                                               }],
                                                 ]];

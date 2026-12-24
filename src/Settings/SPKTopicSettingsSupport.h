@@ -13,6 +13,8 @@ NSDictionary *SPKTopicSection(NSString *header, NSArray *rows, NSString *_Nullab
 /// info button and a group with one keeps a plain footer; pass YES to force the
 /// button (the group still needs a header to host it) or NO to force the footer.
 NSDictionary *SPKTopicSectionWithInfoSheet(NSDictionary *section, BOOL usesInfoSheet);
+/// Gives a section a footer read each time it is drawn, for a state that changes.
+NSDictionary *SPKTopicSectionWithFooterProvider(NSDictionary *section, NSString *_Nullable (^provider)(void));
 FOUNDATION_EXPORT CGFloat const SPKSettingsCellIconPointSize;
 UIImage *SPKSettingsIcon(NSString *name);
 UIImage *SPKSettingsSystemIcon(NSString *name, CGFloat pointSize, UIImageSymbolWeight weight);
