@@ -2178,6 +2178,8 @@
 "PROFILE_TABS_SQUARE_GRID_TITLE" = "Griglia quadrata";
 "PROFILE_TITLE" = "Profilo";
 "REACTION_CONTEXT_FORMAT" = "Su \"%@\"";
+"REELS_ACTION_BUTTON_ALSO_SHOW_LONG_VIDEOS_HELP" = "Mostra il pulsante azione anche nel visualizzatore dei video lunghi, accanto a Salva. In orizzontale è nascosto.";
+"REELS_ACTION_BUTTON_ALSO_SHOW_LONG_VIDEOS_TITLE" = "Mostra Anche sui Video Lunghi";
 "REELS_ACTION_BUTTON_ENABLED_HELP" = "Un tocco esegue l'azione predefinita. Una pressione prolungata apre il menu azioni completo.";
 "REELS_ACTION_BUTTON_REELS_ACTION_BUTTON_TITLE" = "Pulsante Azione Reels";
 "REELS_BEHAVIOR_AUTO_SCROLL_DEFAULT_HELP" = "Avvia lo scorrimento automatico dei reel attivo o disattivo a ogni avvio. Predefinito mantiene la scelta di Instagram. L'interruttore nei Reel funziona fino al prossimo avvio. Attivo sospende anche \"Interrompi la ripetizione dei reel\". Funziona solo sugli account a cui Instagram offre lo scorrimento automatico.";

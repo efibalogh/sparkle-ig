@@ -5,6 +5,7 @@
 #import "../../Features/Reels/HideReelsHeader.h"
 #import "../../Features/Reels/HideReelsSocialContext.h"
 #import "../../Features/Reels/ReelsAutoScrollDefault.h"
+#import "../../Features/Reels/SPKLongformViewer.h"
 #import "../../Shared/ActionButton/SPKActionButtonConfiguration.h"
 #import "../../Utils.h"
 #import "../../Shared/Settings/SPKReelsScrollLockManager.h"
@@ -126,19 +127,41 @@ static SPKSetting *SPKReelsLimitsNavigationSetting(void) {
     return limits;
 }
 
+// nil on Instagram builds without the long video viewer.
+static NSDictionary *SPKReelsLongVideosSection(void) {
+    if (!SPKLongformViewerIsAvailable())
+        return nil;
+    SPKSetting *longVideos = SPKSettingWithHelp([SPKSetting switchCellWithTitle:SPKL(@"REELS_ACTION_BUTTON_ALSO_SHOW_LONG_VIDEOS_TITLE")
+                                                                           icon:SPKSettingsIcon(@"longform")
+                                                                    defaultsKey:@"reels_longform_action_btn"],
+                                               SPKL(@"REELS_ACTION_BUTTON_ALSO_SHOW_LONG_VIDEOS_HELP"));
+    longVideos.enabledProvider = ^BOOL {
+        return [SPKUtils getBoolPref:kSPKReelsActionButtonEnabledKey];
+    };
+    return SPKTopicSection(@"", @[ SPKSettingMarkedNew(longVideos, @"v1.8.0") ], nil);
+}
+
 @implementation SPKReelsSettingsProvider
 
 + (SPKSetting *)rootSetting {
-    return SPKTopicNavigationSetting(SPKL(@"REELS_TITLE"), @"reels", 24.0, @[
-        SPKTopicSection(SPKL(@"FEED_ACTION_BUTTON_HEADER"), @[
-            SPKSettingWithHelp([SPKSetting switchCellWithTitle:SPKL(@"REELS_ACTION_BUTTON_REELS_ACTION_BUTTON_TITLE")
-                                           icon:SPKSettingsIcon(@"action")
-                                    defaultsKey:kSPKReelsActionButtonEnabledKey],
-                               SPKL(@"REELS_ACTION_BUTTON_ENABLED_HELP")),
+    NSMutableArray *sections = [@[
+        // Footers rather than a shared info button, for this section and the unnamed
+        // long videos one that joins it.
+        SPKTopicSectionWithInfoSheet(SPKTopicSection(SPKL(@"FEED_ACTION_BUTTON_HEADER"), @[
+            ({
+                SPKSetting *actionButton = SPKSettingWithHelp([SPKSetting switchCellWithTitle:SPKL(@"REELS_ACTION_BUTTON_REELS_ACTION_BUTTON_TITLE")
+                                                                                         icon:SPKSettingsIcon(@"action")
+                                                                                  defaultsKey:kSPKReelsActionButtonEnabledKey],
+                                                             SPKL(@"REELS_ACTION_BUTTON_ENABLED_HELP"));
+                // Gates the Also Show on Long Videos row below.
+                actionButton.reloadsTableOnSwitchChange = YES;
+                actionButton;
+            }),
             SPKActionButtonDefaultActionNavigationSetting(SPKActionButtonSourceReels),
             SPKActionButtonConfigurationNavigationSetting(SPKActionButtonSourceReels, @"Reels", SPKActionButtonSupportedActionsForSource(SPKActionButtonSourceReels), SPKActionButtonDefaultSectionsForSource(SPKActionButtonSourceReels))
         ],
-                        nil),
+                                                     nil),
+                                     NO),
         SPKTopicSection(SPKL(@"GENERAL_BEHAVIOR_HEADER"), @[
             SPKSettingWithHelp([SPKSetting menuCellWithTitle:SPKL(@"REELS_BEHAVIOR_TAP_CONTROLS_TITLE")
                                          icon:SPKSettingsTapIcon()
@@ -301,7 +324,12 @@ static SPKSetting *SPKReelsLimitsNavigationSetting(void) {
                                SPKL(@"REELS_CONFIRMATION_CONFIRM_REPOST_HELP"))
         ],
                         nil)
-    ]);
+    ] mutableCopy];
+    // Directly below the action button section.
+    NSDictionary *longVideos = SPKReelsLongVideosSection();
+    if (longVideos)
+        [sections insertObject:longVideos atIndex:1];
+    return SPKTopicNavigationSetting(SPKL(@"REELS_TITLE"), @"reels", 24.0, sections);
 }
 
 @end

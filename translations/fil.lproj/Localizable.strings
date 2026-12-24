@@ -2178,6 +2178,8 @@
 "PROFILE_TABS_SQUARE_GRID_TITLE" = "Square na Grid";
 "PROFILE_TITLE" = "Profile";
 "REACTION_CONTEXT_FORMAT" = "Sa \"%@\"";
+"REELS_ACTION_BUTTON_ALSO_SHOW_LONG_VIDEOS_HELP" = "Ipinapakita rin ang action button sa viewer ng mahahabang video, sa tabi ng I-save. Nakatago ito kapag naka-landscape.";
+"REELS_ACTION_BUTTON_ALSO_SHOW_LONG_VIDEOS_TITLE" = "Ipakita Rin sa Mahahabang Video";
 "REELS_ACTION_BUTTON_ENABLED_HELP" = "Isinasagawa ng tap ang default action. Binubuksan ng long press ang buong action menu.";
 "REELS_ACTION_BUTTON_REELS_ACTION_BUTTON_TITLE" = "Pindutan ng Aksyon sa Reels";
 "REELS_BEHAVIOR_AUTO_SCROLL_DEFAULT_HELP" = "Sinisimulan ang awtomatikong pag-scroll ng reels na naka-on o naka-off sa bawat pagbukas. Pinapanatili ng Default ang pinili ng Instagram. Gumagana pa rin ang toggle sa Reels hanggang sa susunod na pagbukas. Ang On ay pansamantalang pinapatay din ang \"Ihinto ang Pag-ulit ng Reels\". Gumagana lang sa mga account kung saan nag-aalok ang Instagram ng awtomatikong pag-scroll.";

@@ -2178,6 +2178,8 @@
 "PROFILE_TABS_SQUARE_GRID_TITLE" = "정사각형 그리드";
 "PROFILE_TITLE" = "프로필";
 "REACTION_CONTEXT_FORMAT" = "\"%@\"에서";
+"REELS_ACTION_BUTTON_ALSO_SHOW_LONG_VIDEOS_HELP" = "긴 동영상 뷰어에서도 저장 버튼 옆에 작업 버튼을 표시합니다. 가로 모드에서는 숨겨집니다.";
+"REELS_ACTION_BUTTON_ALSO_SHOW_LONG_VIDEOS_TITLE" = "긴 동영상에도 표시";
 "REELS_ACTION_BUTTON_ENABLED_HELP" = "탭하면 기본 동작을 실행하고, 길게 누르면 전체 동작 메뉴를 엽니다.";
 "REELS_ACTION_BUTTON_REELS_ACTION_BUTTON_TITLE" = "릴스 액션 버튼";
 "REELS_BEHAVIOR_AUTO_SCROLL_DEFAULT_HELP" = "실행할 때마다 릴스 자동 스크롤을 켜거나 끈 상태로 시작합니다. 기본값은 Instagram의 선택을 유지합니다. 릴스 안의 토글은 다음 실행까지 계속 작동합니다. 켜기를 선택하면 \"릴스 반복 재생 중지\"도 일시 중지됩니다. Instagram에서 자동 스크롤을 제공하는 계정에서만 작동합니다.";

@@ -1,3 +1,4 @@
+#import "SPKMediaItem.h"
 #import <UIKit/UIKit.h>
 
 NS_ASSUME_NONNULL_BEGIN
@@ -27,6 +28,11 @@ FOUNDATION_EXPORT NSTimeInterval SPKPlaybackStatusTime(UIView *_Nullable playerV
 /// Seeks an Instagram player view found by the tree search. Only the Swift
 /// IGVideoView (feed and profile posts) is supported. Returns NO when unsupported.
 FOUNDATION_EXPORT BOOL SPKPlaybackSeekPlayerView(UIView *_Nullable playerView, NSTimeInterval time);
+
+/// Moves a player view (as SPKPlaybackSeekPlayerView) to where the expanded viewer
+/// stopped. Instagram restarts these videos after a full-screen presentation over
+/// them. nil without a player view.
+FOUNDATION_EXPORT SPKPlaybackReturnHandler _Nullable SPKPlaybackReturnHandlerForPlayerView(UIView *_Nullable playerView);
 
 /// Length of an IGSundialViewerVideoCell's video, from its video view, or -1.
 FOUNDATION_EXPORT NSTimeInterval SPKPlaybackDurationFromReelsVideoCell(id _Nullable cell);

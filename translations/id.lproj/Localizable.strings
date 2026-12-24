@@ -2178,6 +2178,8 @@
 "PROFILE_TABS_SQUARE_GRID_TITLE" = "Grid Persegi";
 "PROFILE_TITLE" = "Profil";
 "REACTION_CONTEXT_FORMAT" = "Pada \"%@\"";
+"REELS_ACTION_BUTTON_ALSO_SHOW_LONG_VIDEOS_HELP" = "Juga menampilkan tombol aksi di penampil video panjang, di samping Simpan. Tombol ini disembunyikan dalam mode lanskap.";
+"REELS_ACTION_BUTTON_ALSO_SHOW_LONG_VIDEOS_TITLE" = "Tampilkan Juga di Video Panjang";
 "REELS_ACTION_BUTTON_ENABLED_HELP" = "Ketuk menjalankan aksi default. Tekan lama membuka menu aksi lengkap.";
 "REELS_ACTION_BUTTON_REELS_ACTION_BUTTON_TITLE" = "Tombol Aksi Reels";
 "REELS_BEHAVIOR_AUTO_SCROLL_DEFAULT_HELP" = "Memulai gulir otomatis reels dalam keadaan aktif atau nonaktif setiap kali dibuka. Default mempertahankan pilihan Instagram. Tombol di Reels tetap berfungsi hingga pembukaan berikutnya. Aktif juga menjeda \"Hentikan Pengulangan Reels\". Hanya berfungsi di akun yang mendapatkan gulir otomatis dari Instagram.";

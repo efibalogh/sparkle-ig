@@ -2178,6 +2178,8 @@
 "PROFILE_TABS_SQUARE_GRID_TITLE" = "चौकोर ग्रिड";
 "PROFILE_TITLE" = "प्रोफ़ाइल";
 "REACTION_CONTEXT_FORMAT" = "\"%@\" पर";
+"REELS_ACTION_BUTTON_ALSO_SHOW_LONG_VIDEOS_HELP" = "लंबे वीडियो के व्यूअर में भी, सेव बटन के बगल में, ऐक्शन बटन दिखाता है। लैंडस्केप में यह छिपा रहता है।";
+"REELS_ACTION_BUTTON_ALSO_SHOW_LONG_VIDEOS_TITLE" = "लंबे वीडियो पर भी दिखाएं";
 "REELS_ACTION_BUTTON_ENABLED_HELP" = "यह सेटिंग टैप करने पर डिफ़ॉल्ट कार्रवाई चलाती है। लंबे समय तक दबाने पर पूरा कार्रवाई मेन्यू खुलता है।";
 "REELS_ACTION_BUTTON_REELS_ACTION_BUTTON_TITLE" = "Reels कार्रवाई बटन";
 "REELS_BEHAVIOR_AUTO_SCROLL_DEFAULT_HELP" = "हर लॉन्च पर रील्स ऑटो स्क्रॉल को चालू या बंद से शुरू करता है। डिफ़ॉल्ट Instagram की पसंद रखता है। रील्स में टॉगल अगले लॉन्च तक काम करता है। चालू होने पर \"रील्स का लूप बंद करें\" भी रुक जाता है। केवल उन खातों पर काम करता है जहाँ Instagram ऑटो स्क्रॉल देता है।";

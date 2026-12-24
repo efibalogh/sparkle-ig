@@ -381,27 +381,10 @@ static NSTimeInterval SPKFeedPlaybackTimeFromView(UIView *view, UIView **outPlay
     return bestTime;
 }
 
-// Instagram restarts a feed video after a full-screen presentation over it, so
-// once the viewer closes the video is moved to where the viewer stopped.
-static SPKPlaybackReturnHandler SPKFeedPlaybackReturnHandler(UIView *playerView) {
-    if (!playerView)
-        return nil;
-    __weak UIView *weakPlayerView = playerView;
-    return [^(NSTimeInterval time, BOOL settled) {
-        UIView *strongPlayerView = weakPlayerView;
-        NSTimeInterval now = SPKPlaybackStatusTime(strongPlayerView);
-        // Already moved when the close started: seeking again would only reload
-        // the few frames the viewer played on during its dismissal.
-        if (settled && now >= 0 && fabs(now - time) <= 0.75)
-            return;
-        SPKPlaybackSeekPlayerView(strongPlayerView, time);
-    } copy];
-}
-
 static void SPKFeedApplyPlaybackHandoff(SPKMediaItem *item, UIView *view) {
     UIView *playerView = nil;
     item.startTime = MAX(0, SPKFeedPlaybackTimeFromView(view, &playerView));
-    item.playbackReturnHandler = SPKFeedPlaybackReturnHandler(playerView);
+    item.playbackReturnHandler = SPKPlaybackReturnHandlerForPlayerView(playerView);
 }
 
 static NSInteger SPKFeedCarouselPageIndexFromView(UIView *view) {
@@ -612,7 +595,7 @@ static SPKActionButtonContext *SPKFeedActionContext(UIView *barView) {
     context.playbackReturnResolver = ^(SPKActionButtonContext *resolvedContext) {
         UIView *playerView = nil;
         SPKFeedPlaybackTimeFromView(resolvedContext.view, &playerView);
-        return SPKFeedPlaybackReturnHandler(playerView);
+        return SPKPlaybackReturnHandlerForPlayerView(playerView);
     };
     return context;
 }

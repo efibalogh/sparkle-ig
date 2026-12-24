@@ -2178,6 +2178,8 @@
 "PROFILE_TABS_SQUARE_GRID_TITLE" = "Τετράγωνο πλέγμα";
 "PROFILE_TITLE" = "Προφίλ";
 "REACTION_CONTEXT_FORMAT" = "Στο \"%@\"";
+"REELS_ACTION_BUTTON_ALSO_SHOW_LONG_VIDEOS_HELP" = "Εμφανίζει επίσης το κουμπί ενεργειών στην προβολή μεγάλων βίντεο, δίπλα στην Αποθήκευση. Σε οριζόντιο προσανατολισμό είναι κρυφό.";
+"REELS_ACTION_BUTTON_ALSO_SHOW_LONG_VIDEOS_TITLE" = "Εμφάνιση και στα μεγάλα βίντεο";
 "REELS_ACTION_BUTTON_ENABLED_HELP" = "Το πάτημα εκτελεί την προεπιλεγμένη ενέργεια. Το παρατεταμένο πάτημα ανοίγει το πλήρες μενού ενεργειών.";
 "REELS_ACTION_BUTTON_REELS_ACTION_BUTTON_TITLE" = "Κουμπί Ενέργειας Reels";
 "REELS_BEHAVIOR_AUTO_SCROLL_DEFAULT_HELP" = "Ξεκινά την αυτόματη κύλιση των reels ενεργή ή ανενεργή σε κάθε εκκίνηση. Η προεπιλογή διατηρεί την επιλογή του Instagram. Ο διακόπτης στα Reels λειτουργεί μέχρι την επόμενη εκκίνηση. Το Ενεργό απενεργοποιεί επίσης το «Διακοπή επανάληψης Reels». Λειτουργεί μόνο σε λογαριασμούς όπου το Instagram προσφέρει αυτόματη κύλιση.";

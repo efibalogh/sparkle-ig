@@ -2178,6 +2178,8 @@
 "PROFILE_TABS_SQUARE_GRID_TITLE" = "Quadratischs Raster";
 "PROFILE_TITLE" = "Profil";
 "REACTION_CONTEXT_FORMAT" = "Uf \"%@\"";
+"REELS_ACTION_BUTTON_ALSO_SHOW_LONG_VIDEOS_HELP" = "Zeigt dr Aktionsbutton o ir Aasicht für längi Videos, näbem Spychere. Im Querformat isch er usbländet.";
+"REELS_ACTION_BUTTON_ALSO_SHOW_LONG_VIDEOS_TITLE" = "O bi länge Videos zeige";
 "REELS_ACTION_BUTTON_ENABLED_HELP" = "Aatippe führt d'Standard-Aktion us. Lang drücke macht s ganze Aktione-Menü uf.";
 "REELS_ACTION_BUTTON_REELS_ACTION_BUTTON_TITLE" = "Reels-Aktions-Chnopf";
 "REELS_BEHAVIOR_AUTO_SCROLL_DEFAULT_HELP" = "Startet s automatische Scrolle vo Reels bi jedem Start ii- oder usgschaltet. Standard laat d Wahl vo Instagram. De Schalter i de Reels funktioniert bis zum nächschte Start. Ii setzt au „Reels nümme widerhole“ us. Funktioniert nur bi Konte, wo Instagram s automatische Scrolle aabietet.";

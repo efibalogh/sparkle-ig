@@ -2178,6 +2178,8 @@
 "PROFILE_TABS_SQUARE_GRID_TITLE" = "Kare Izgara";
 "PROFILE_TITLE" = "Profil";
 "REACTION_CONTEXT_FORMAT" = "\"%@\" için";
+"REELS_ACTION_BUTTON_ALSO_SHOW_LONG_VIDEOS_HELP" = "Uzun video görüntüleyicisinde de Kaydet düğmesinin yanında işlem düğmesini gösterir. Yatay modda gizlenir.";
+"REELS_ACTION_BUTTON_ALSO_SHOW_LONG_VIDEOS_TITLE" = "Uzun Videolarda da Göster";
 "REELS_ACTION_BUTTON_ENABLED_HELP" = "Dokunmak varsayılan işlemi çalıştırır. Uzun basmak tam işlem menüsünü açar.";
 "REELS_ACTION_BUTTON_REELS_ACTION_BUTTON_TITLE" = "Reels Eylem Düğmesi";
 "REELS_BEHAVIOR_AUTO_SCROLL_DEFAULT_HELP" = "Reels otomatik kaydırmayı her açılışta açık veya kapalı başlatır. Varsayılan, Instagram'ın seçimini korur. Reels içindeki anahtar bir sonraki açılışa kadar çalışır. Açık seçeneği \"Reels döngüsünü durdur\" özelliğini de duraklatır. Yalnızca Instagram'ın otomatik kaydırma sunduğu hesaplarda çalışır.";

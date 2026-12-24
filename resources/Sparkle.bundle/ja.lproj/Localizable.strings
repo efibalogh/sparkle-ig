@@ -2178,6 +2178,8 @@
 "PROFILE_TABS_SQUARE_GRID_TITLE" = "正方形グリッド";
 "PROFILE_TITLE" = "プロフィール";
 "REACTION_CONTEXT_FORMAT" = "「%@」について";
+"REELS_ACTION_BUTTON_ALSO_SHOW_LONG_VIDEOS_HELP" = "長尺動画ビューアの保存ボタンの隣にもアクションボタンを表示します。横向きでは表示されません。";
+"REELS_ACTION_BUTTON_ALSO_SHOW_LONG_VIDEOS_TITLE" = "長尺動画にも表示";
 "REELS_ACTION_BUTTON_ENABLED_HELP" = "タップで既定のアクションを実行し、長押しで完全なアクションメニューを開きます。";
 "REELS_ACTION_BUTTON_REELS_ACTION_BUTTON_TITLE" = "リールのアクションボタン";
 "REELS_BEHAVIOR_AUTO_SCROLL_DEFAULT_HELP" = "起動のたびにリールの自動スクロールをオンまたはオフで開始します。デフォルトはInstagramの設定のままです。リール内の切り替えは次回起動まで使えます。オンの場合、「リールのループを停止」は無効になります。Instagramで自動スクロールが提供されているアカウントでのみ機能します。";

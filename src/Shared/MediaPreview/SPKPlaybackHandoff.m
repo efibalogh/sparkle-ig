@@ -188,6 +188,21 @@ BOOL SPKPlaybackSeekPlayerView(UIView *playerView, NSTimeInterval time) {
     return YES;
 }
 
+SPKPlaybackReturnHandler SPKPlaybackReturnHandlerForPlayerView(UIView *playerView) {
+    if (!playerView)
+        return nil;
+    __weak UIView *weakPlayerView = playerView;
+    return [^(NSTimeInterval time, BOOL settled) {
+        UIView *strongPlayerView = weakPlayerView;
+        NSTimeInterval now = SPKPlaybackStatusTime(strongPlayerView);
+        // Already moved when the close started: seeking again would only reload
+        // the few frames the viewer played on during its dismissal.
+        if (settled && now >= 0 && fabs(now - time) <= 0.75)
+            return;
+        SPKPlaybackSeekPlayerView(strongPlayerView, time);
+    } copy];
+}
+
 // Both seeks take (double time, BOOL precise, long long trigger, ...); the cell's adds
 // an isSeekingOnTap BOOL before the completion handler.
 static BOOL SPKPlaybackSeekSignatureMatches(id object, SEL selector, NSUInteger argumentCount) {

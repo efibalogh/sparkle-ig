@@ -1565,3 +1565,45 @@ typedef struct {
 - (void)_registerAndActivateAudioClient:(id)client completion:(id)completion;
 - (void)unregisterClient:(id)client;
 @end
+
+// The long-form video viewer (455 and later, Swift). The footer holds the like,
+// comment, repost, share and save row; the nav bar holds the mute, full-screen and
+// menu buttons and is the only button row left in landscape.
+@interface IGLongformVideoUFIFooterView : UIView
+- (void)didTapLike;
+- (void)didTapRepost;
+@end
+
+@interface IGLongformVideoNavBarTrailingButtonGroupView : UIView
+@end
+
+@interface IGLongformSurfaceViewController : UIViewController
+- (void)handleDoubleTapLike:(UITapGestureRecognizer *)gesture;
+// Toggles playback and returns whether the video is playing afterwards.
+- (BOOL)accessibilityTogglePlayPause;
+- (void)videoView:(id)view didUpdatePlaybackStatus:(id)status;
+@end
+
+// The Swift video view (_TtC11IGVideoView11IGVideoView) and its status snapshot.
+@interface IGVideoViewPlaybackStatus : NSObject
+@property (nonatomic, readonly) double currentTime;
+@property (nonatomic, readonly) double totalTime;
+@end
+
+@interface IGVideoView : UIView
+@property (nonatomic, readonly) IGVideoViewPlaybackStatus *playbackStatus;
+- (NSNumber *)playbackSpeed;
+- (void)setPlaybackSpeedWithSpeed:(float)speed;
+- (void)seekTo:(double)time trigger:(long long)trigger withPreciseTime:(BOOL)precise completion:(id)completion;
+@end
+
+// IGVideoPlayable, the player behind it.
+@protocol SPKIGVideoPlayable <NSObject>
+@property (nonatomic, readonly) BOOL hasPlayIntent;
+@end
+
+// Instagram holds a window in portrait unless its root view controller has this protocol.
+@protocol IGRotationProvidingRootViewControllerType <NSObject>
+- (UIInterfaceOrientationMask)supportedInterfaceOrientationsForCurrentWindow;
+- (BOOL)shouldUseSupportedInterfaceOrientationsForOtherWindows;
+@end

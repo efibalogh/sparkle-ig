@@ -2178,6 +2178,8 @@
 "PROFILE_TABS_SQUARE_GRID_TITLE" = "Grilă pătrată";
 "PROFILE_TITLE" = "Profil";
 "REACTION_CONTEXT_FORMAT" = "La \"%@\"";
+"REELS_ACTION_BUTTON_ALSO_SHOW_LONG_VIDEOS_HELP" = "Afișează butonul de acțiune și în vizualizatorul de videoclipuri lungi, lângă Salvează. Este ascuns în modul peisaj.";
+"REELS_ACTION_BUTTON_ALSO_SHOW_LONG_VIDEOS_TITLE" = "Arată și pe videoclipurile lungi";
 "REELS_ACTION_BUTTON_ENABLED_HELP" = "O atingere execută acțiunea implicită. Apăsarea lungă deschide meniul complet de acțiuni.";
 "REELS_ACTION_BUTTON_REELS_ACTION_BUTTON_TITLE" = "Buton de acțiune Reels";
 "REELS_BEHAVIOR_AUTO_SCROLL_DEFAULT_HELP" = "Pornește derularea automată a reels activată sau dezactivată la fiecare lansare. Implicit păstrează alegerea Instagram. Comutatorul din Reels funcționează până la următoarea lansare. Activat suspendă și „Oprește repetarea reels”. Funcționează doar pe conturile cărora Instagram le oferă derularea automată.";

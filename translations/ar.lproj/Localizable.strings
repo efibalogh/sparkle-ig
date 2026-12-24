@@ -2178,6 +2178,8 @@
 "PROFILE_TABS_SQUARE_GRID_TITLE" = "شبكة مربعة";
 "PROFILE_TITLE" = "الملف الشخصي";
 "REACTION_CONTEXT_FORMAT" = "على \"%@\"";
+"REELS_ACTION_BUTTON_ALSO_SHOW_LONG_VIDEOS_HELP" = "يعرض زر الإجراءات أيضاً في عارض الفيديوهات الطويلة بجانب زر الحفظ. يكون مخفياً في الوضع الأفقي.";
+"REELS_ACTION_BUTTON_ALSO_SHOW_LONG_VIDEOS_TITLE" = "عرض أيضًا على الفيديوهات الطويلة";
 "REELS_ACTION_BUTTON_ENABLED_HELP" = "الضغط ينفذ الإجراء الافتراضي. الضغط المطول يفتح قائمة الإجراءات الكاملة.";
 "REELS_ACTION_BUTTON_REELS_ACTION_BUTTON_TITLE" = "زر إجراء Reels";
 "REELS_BEHAVIOR_AUTO_SCROLL_DEFAULT_HELP" = "يبدأ التمرير التلقائي للريلز مفعّلاً أو معطّلاً عند كل تشغيل. الإعداد الافتراضي يترك اختيار Instagram. يظل المفتاح داخل الريلز يعمل حتى التشغيل التالي. عند التشغيل يتم إيقاف «إيقاف تكرار المقاطع» مؤقتًا. يعمل فقط في الحسابات التي يوفر فيها Instagram التمرير التلقائي.";

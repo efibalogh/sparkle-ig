@@ -2178,6 +2178,8 @@
 "PROFILE_TABS_SQUARE_GRID_TITLE" = "方形網格";
 "PROFILE_TITLE" = "個人檔案";
 "REACTION_CONTEXT_FORMAT" = "於「%@」";
+"REELS_ACTION_BUTTON_ALSO_SHOW_LONG_VIDEOS_HELP" = "在長影片檢視器中也會顯示動作按鈕，位於儲存按鈕旁邊。橫向時會隱藏。";
+"REELS_ACTION_BUTTON_ALSO_SHOW_LONG_VIDEOS_TITLE" = "也顯示在長影片上";
 "REELS_ACTION_BUTTON_ENABLED_HELP" = "點一下會執行預設動作。長按會開啟完整的操作選單。";
 "REELS_ACTION_BUTTON_REELS_ACTION_BUTTON_TITLE" = "Reels 操作按鈕";
 "REELS_BEHAVIOR_AUTO_SCROLL_DEFAULT_HELP" = "每次啟動時以開啟或關閉狀態開始 Reels 自動捲動。預設保留 Instagram 的選擇。Reels 中的開關在下次啟動前仍可使用。選擇開啟時，「停止重複播放 Reels」也會暫停。僅在 Instagram 提供自動捲動的帳號上有效。";

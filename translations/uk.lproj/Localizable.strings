@@ -2178,6 +2178,8 @@
 "PROFILE_TABS_SQUARE_GRID_TITLE" = "Квадратна сітка";
 "PROFILE_TITLE" = "Профіль";
 "REACTION_CONTEXT_FORMAT" = "На \"%@\"";
+"REELS_ACTION_BUTTON_ALSO_SHOW_LONG_VIDEOS_HELP" = "Також показує кнопку дій під час перегляду довгих відео, поруч із кнопкою збереження. У горизонтальній орієнтації її приховано.";
+"REELS_ACTION_BUTTON_ALSO_SHOW_LONG_VIDEOS_TITLE" = "Також показати на довгих відео";
 "REELS_ACTION_BUTTON_ENABLED_HELP" = "Дотик виконує типову дію. Довге натискання відкриває повне меню дій.";
 "REELS_ACTION_BUTTON_REELS_ACTION_BUTTON_TITLE" = "Кнопка дії Reels";
 "REELS_BEHAVIOR_AUTO_SCROLL_DEFAULT_HELP" = "Запускає автопрокручування Reels увімкненим або вимкненим під час кожного запуску. За замовчуванням зберігається вибір Instagram. Перемикач у Reels працює до наступного запуску. Увімкнено також призупиняє «Не повторювати Reels». Працює лише в акаунтах, де Instagram пропонує автопрокручування.";

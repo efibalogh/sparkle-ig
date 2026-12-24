@@ -5,6 +5,7 @@
 #import "../../InstagramHeaders.h"
 #import "../../Shared/ActionButton/ActionButtonLookupUtils.h"
 #import "../../Shared/Playback/SPKPlaybackPanel.h"
+#import "../../Shared/Playback/SPKPlaybackSpeedIndicator.h"
 #import "../../Shared/UI/SPKChrome.h"
 #import "../../Shared/i18n/SPKStrings.h"
 #import "../../Utils.h"
@@ -14,7 +15,6 @@ static NSInteger const kSPKReelsSpeedBadgeTag = 926012;
 // Sparkle's Reels action button; the speed text sits above it when present.
 static NSInteger const kSPKReelsActionButtonTag = 921342;
 static const void *kSPKReelsMoreLongPressAssocKey = &kSPKReelsMoreLongPressAssocKey;
-static const void *kSPKReelsSpeedLabelAssocKey = &kSPKReelsSpeedLabelAssocKey;
 
 // Set while Sparkle drives the cell, so the hooks below can tell its own calls
 // from Instagram's.
@@ -365,54 +365,16 @@ static void SPKReelsPresentPanel(UIView *anchor, UIView *source) {
 }
 @end
 
-/// The speed text inside the indicator. It lives in an SPKChromeCanvas rather
-/// than being the button's own title, so "Hide UI on Capture" redacts it.
-static UILabel *SPKReelsSpeedIndicatorLabel(UIButton *indicator) {
-    return objc_getAssociatedObject(indicator, kSPKReelsSpeedLabelAssocKey);
-}
-
 static UIButton *SPKReelsSpeedIndicator(UIView *verticalUFI) {
     UIView *existing = [verticalUFI viewWithTag:kSPKReelsSpeedBadgeTag];
     if ([existing isKindOfClass:[UIButton class]])
         return (UIButton *)existing;
 
-    // The button stays the tap target; only the visible text is redacted.
-    UIButton *indicator = [UIButton buttonWithType:UIButtonTypeCustom];
+    UIButton *indicator = SPKPlaybackSpeedIndicatorCreate();
     indicator.tag = kSPKReelsSpeedBadgeTag;
-    indicator.adjustsImageWhenHighlighted = NO;
-    indicator.accessibilityLabel = SPKL(@"PLAYBACK_PANEL_OPEN_ACCESSIBILITY_LABEL");
     [indicator addTarget:[SPKReelsPlaybackGestureHandler shared]
                   action:@selector(handleBadgeTap:)
         forControlEvents:UIControlEventTouchUpInside];
-
-    SPKChromeCanvas *canvas = [[SPKChromeCanvas alloc] init];
-    canvas.userInteractionEnabled = NO;
-    [indicator addSubview:canvas];
-
-    UILabel *label = [UILabel new];
-    label.font = [UIFont monospacedDigitSystemFontOfSize:16.0 weight:UIFontWeightBold]; // spk-font-fixed: sits among Instagram's fixed-size UFI glyphs
-    label.textAlignment = NSTextAlignmentCenter;
-    label.translatesAutoresizingMaskIntoConstraints = NO;
-    // Matches the shadow Instagram puts under the UFI glyphs over bright video.
-    label.layer.shadowColor = UIColor.blackColor.CGColor;
-    label.layer.shadowOpacity = 0.24;
-    label.layer.shadowRadius = 1.8;
-    label.layer.shadowOffset = CGSizeMake(0.0, 1.0);
-    label.layer.masksToBounds = NO;
-    [canvas.contentContainer addSubview:label];
-
-    // Pinned to the canvas itself, never to contentContainer: the canvas
-    // re-parents its children once the secure layer materialises.
-    [NSLayoutConstraint activateConstraints:@[
-        [canvas.leadingAnchor constraintEqualToAnchor:indicator.leadingAnchor],
-        [canvas.trailingAnchor constraintEqualToAnchor:indicator.trailingAnchor],
-        [canvas.topAnchor constraintEqualToAnchor:indicator.topAnchor],
-        [canvas.bottomAnchor constraintEqualToAnchor:indicator.bottomAnchor],
-        [label.centerXAnchor constraintEqualToAnchor:canvas.centerXAnchor],
-        [label.centerYAnchor constraintEqualToAnchor:canvas.centerYAnchor],
-    ]];
-    objc_setAssociatedObject(indicator, kSPKReelsSpeedLabelAssocKey, label, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
-
     [verticalUFI addSubview:indicator];
     return indicator;
 }
@@ -480,15 +442,8 @@ static void SPKReelsUpdateSpeedBadge(UIView *verticalUFI, UIView *moreButton) {
     }
 
     UIButton *indicator = SPKReelsSpeedIndicator(verticalUFI);
-    UILabel *textLabel = SPKReelsSpeedIndicatorLabel(indicator);
-    NSString *label = SPKPlaybackSpeedLabel(speed);
-    if (![textLabel.text isEqualToString:label]) {
-        [UIView performWithoutAnimation:^{
-            textLabel.text = label;
-            [indicator layoutIfNeeded];
-        }];
-    }
-    indicator.accessibilityValue = label;
+    UILabel *textLabel = SPKPlaybackSpeedIndicatorLabel(indicator);
+    SPKPlaybackSpeedIndicatorSetSpeed(indicator, speed);
 
     textLabel.textColor = SPKReelsNativeUFITint(verticalUFI);
     if ([anchor isKindOfClass:[SPKChromeButton class]])

@@ -82,6 +82,10 @@ typedef SPKPlaybackReturnHandler _Nullable (^SPKActionButtonPlaybackReturnResolv
 @property (nonatomic, weak, nullable) UIView *view;
 @property (nonatomic, weak, nullable) UIViewController *controller;
 @property (nonatomic, assign) NSInteger currentIndexOverride;
+/// The plain white 24pt icon in place of the source's own size and tint.
+@property (nonatomic, assign) BOOL usesInlineIcon;
+/// Builds the menu each time it opens rather than when the button is configured.
+@property (nonatomic, assign) BOOL defersMenu;
 @property (nonatomic, strong, nullable) id mediaOverride;
 @property (nonatomic, copy, nullable) NSString *settingsTitle;
 @property (nonatomic, copy, nullable) NSArray<NSString *> *supportedActions;

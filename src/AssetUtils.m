@@ -259,6 +259,8 @@ static NSDictionary<NSString *, SPKAssetDescriptor *> *SPKAssetOverrides(void) {
             @"question" : @{@"candidates" : @[ @"ig_icon_questions_outline_24" ]},
             @"reactions" : @{@"candidates" : @[ @"ig_icon_reactions_outline_24" ]},
             @"reels" : @{@"candidates" : @[ @"ig_icon_reels_pano_prism_outline_24", @"ig_icon_reels_prism_outline_24", @"ig_icon_reels_pano_outline_24", @"ig_icon_reels_outline_24" ]},
+            // Builds without the long-form viewer (410) lack its glyph.
+            @"longform" : @{@"candidates" : @[ @"ig_icon_reels_features_outline_24" ], @"alias" : @"reels"},
             @"reels_filled" : @{@"candidates" : @[ @"ig_icon_reels_pano_prism_filled_24", @"ig_icon_reels_prism_filled_24", @"ig_icon_reels_filled_24", @"ig_icon_reels_filled_24" ]},
             // Instagram's newer tall reels glyph. Only reached through
             // SPKAssetEffectiveInternalName while Instagram itself shows it.

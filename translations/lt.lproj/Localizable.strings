@@ -2178,6 +2178,8 @@
 "PROFILE_TABS_SQUARE_GRID_TITLE" = "Kvadratinis tinklelis";
 "PROFILE_TITLE" = "Profilis";
 "REACTION_CONTEXT_FORMAT" = "Prie \"%@\"";
+"REELS_ACTION_BUTTON_ALSO_SHOW_LONG_VIDEOS_HELP" = "Taip pat rodo veiksmų mygtuką ilgų vaizdo įrašų peržiūroje, šalia išsaugojimo mygtuko. Gulsčioje padėtyje jis paslėptas.";
+"REELS_ACTION_BUTTON_ALSO_SHOW_LONG_VIDEOS_TITLE" = "Taip pat rodyti ilguose vaizdo įrašuose";
 "REELS_ACTION_BUTTON_ENABLED_HELP" = "Palietimas vykdo numatytąjį veiksmą. Ilgas paspaudimas atveria visą veiksmų meniu.";
 "REELS_ACTION_BUTTON_REELS_ACTION_BUTTON_TITLE" = "Reels veiksmų mygtukas";
 "REELS_BEHAVIOR_AUTO_SCROLL_DEFAULT_HELP" = "Kiekvieno paleidimo metu įjungia arba išjungia automatinį reels slinkimą. Numatytasis palieka Instagram pasirinkimą. Jungiklis Reels veikia iki kito paleidimo. Įjungus taip pat pristabdoma „Nekartoti „Reels““. Veikia tik paskyrose, kuriose Instagram siūlo automatinį slinkimą.";

@@ -2178,6 +2178,8 @@
 "PROFILE_TABS_SQUARE_GRID_TITLE" = "方形网格";
 "PROFILE_TITLE" = "个人档案";
 "REACTION_CONTEXT_FORMAT" = "在 \"%@\" 上";
+"REELS_ACTION_BUTTON_ALSO_SHOW_LONG_VIDEOS_HELP" = "在长视频查看器中也显示操作按钮，位于保存按钮旁边。横屏时隐藏。";
+"REELS_ACTION_BUTTON_ALSO_SHOW_LONG_VIDEOS_TITLE" = "同时在长视频上显示";
 "REELS_ACTION_BUTTON_ENABLED_HELP" = "点按执行默认操作。长按打开完整操作菜单。";
 "REELS_ACTION_BUTTON_REELS_ACTION_BUTTON_TITLE" = "Reels 操作按钮";
 "REELS_BEHAVIOR_AUTO_SCROLL_DEFAULT_HELP" = "每次启动时以开启或关闭状态开始 Reels 自动滚动。默认保留 Instagram 的选择。Reels 中的开关在下次启动前仍可使用。选择开启时，“停止循环播放 Reels”也会暂停。仅在 Instagram 提供自动滚动的账户上有效。";

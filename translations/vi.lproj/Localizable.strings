@@ -2178,6 +2178,8 @@
 "PROFILE_TABS_SQUARE_GRID_TITLE" = "Lưới vuông";
 "PROFILE_TITLE" = "Trang cá nhân";
 "REACTION_CONTEXT_FORMAT" = "Về \"%@\"";
+"REELS_ACTION_BUTTON_ALSO_SHOW_LONG_VIDEOS_HELP" = "Cũng hiển thị nút hành động trong trình xem video dài, bên cạnh nút Lưu. Nút này bị ẩn ở chế độ ngang.";
+"REELS_ACTION_BUTTON_ALSO_SHOW_LONG_VIDEOS_TITLE" = "Cũng hiển thị trên video dài";
 "REELS_ACTION_BUTTON_ENABLED_HELP" = "Nhấn để thực hiện hành động mặc định. Nhấn giữ để mở menu hành động đầy đủ.";
 "REELS_ACTION_BUTTON_REELS_ACTION_BUTTON_TITLE" = "Nút thao tác Reels";
 "REELS_BEHAVIOR_AUTO_SCROLL_DEFAULT_HELP" = "Bắt đầu tự động cuộn reels ở trạng thái bật hoặc tắt mỗi lần mở. Mặc định giữ lựa chọn của Instagram. Nút gạt trong Reels vẫn hoạt động đến lần mở tiếp theo. Bật cũng tạm dừng \"Dừng phát lặp lại Reels\". Chỉ hoạt động trên tài khoản được Instagram cung cấp tính năng tự động cuộn.";

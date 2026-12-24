@@ -2178,6 +2178,8 @@
 "PROFILE_TABS_SQUARE_GRID_TITLE" = "Cuadrícula cuadrada";
 "PROFILE_TITLE" = "Perfil";
 "REACTION_CONTEXT_FORMAT" = "En \"%@\"";
+"REELS_ACTION_BUTTON_ALSO_SHOW_LONG_VIDEOS_HELP" = "También muestra el botón de acción en el visor de videos largos, junto a Guardar. Se oculta en horizontal.";
+"REELS_ACTION_BUTTON_ALSO_SHOW_LONG_VIDEOS_TITLE" = "También mostrar en videos largos";
 "REELS_ACTION_BUTTON_ENABLED_HELP" = "Un toque ejecuta la acción predeterminada. Una pulsación larga abre el menú de acciones completo.";
 "REELS_ACTION_BUTTON_REELS_ACTION_BUTTON_TITLE" = "Botón de acción de Reels";
 "REELS_BEHAVIOR_AUTO_SCROLL_DEFAULT_HELP" = "Inicia el desplazamiento automático de reels activado o desactivado en cada inicio. Predeterminado mantiene la elección de Instagram. El interruptor en Reels sigue funcionando hasta el próximo inicio. Activado también pausa «Dejar de repetir reels». Solo funciona en cuentas donde Instagram ofrece el desplazamiento automático.";

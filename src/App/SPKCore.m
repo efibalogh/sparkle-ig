@@ -157,6 +157,7 @@ static NSDictionary *SPKFeatureDefaults(void) {
         @"general_action_btn_default_menu_icon" : @"action",
         @"reels_action_btn" : @(YES),
         @"reels_action_btn_default_action" : @"none",
+        @"reels_longform_action_btn" : @(YES),
         @"stories_action_btn" : @(YES),
         @"stories_action_btn_default_action" : @"none",
         @"stories_audio_toggle" : @(NO),

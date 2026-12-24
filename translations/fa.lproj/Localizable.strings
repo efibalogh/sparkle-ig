@@ -2178,6 +2178,8 @@
 "PROFILE_TABS_SQUARE_GRID_TITLE" = "شبکه مربعی";
 "PROFILE_TITLE" = "پروفایل";
 "REACTION_CONTEXT_FORMAT" = "روی \"%@\"";
+"REELS_ACTION_BUTTON_ALSO_SHOW_LONG_VIDEOS_HELP" = "دکمه عملکرد را در نمایشگر ویدیوهای بلند هم، کنار دکمه ذخیره، نشان می‌دهد. در حالت افقی پنهان است.";
+"REELS_ACTION_BUTTON_ALSO_SHOW_LONG_VIDEOS_TITLE" = "نمایش روی ویدیوهای بلند نیز";
 "REELS_ACTION_BUTTON_ENABLED_HELP" = "ضربه‌زدن اقدام پیش‌فرض را اجرا می‌کند. فشار طولانی منوی کامل اقدامات را باز می‌کند.";
 "REELS_ACTION_BUTTON_REELS_ACTION_BUTTON_TITLE" = "دکمهٔ اقدام ریلز";
 "REELS_BEHAVIOR_AUTO_SCROLL_DEFAULT_HELP" = "پیمایش خودکار ریلز را در هر بار اجرا روشن یا خاموش شروع می‌کند. پیش‌فرض انتخاب Instagram را حفظ می‌کند. کلید داخل ریلز تا اجرای بعدی کار می‌کند. روشن، «توقف تکرار ریلز» را نیز متوقف می‌کند. فقط در حساب‌هایی کار می‌کند که Instagram پیمایش خودکار را ارائه می‌دهد.";

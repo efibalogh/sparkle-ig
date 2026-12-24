@@ -2178,6 +2178,8 @@
 "PROFILE_TABS_SQUARE_GRID_TITLE" = "Grille carrée";
 "PROFILE_TITLE" = "Profil";
 "REACTION_CONTEXT_FORMAT" = "Sur \"%@\"";
+"REELS_ACTION_BUTTON_ALSO_SHOW_LONG_VIDEOS_HELP" = "Affiche également le bouton d'action dans le lecteur de vidéos longues, à côté d'Enregistrer. Il est masqué en mode paysage.";
+"REELS_ACTION_BUTTON_ALSO_SHOW_LONG_VIDEOS_TITLE" = "Afficher aussi sur les vidéos longues";
 "REELS_ACTION_BUTTON_ENABLED_HELP" = "Un appui lance l'action par défaut. Un appui long ouvre le menu d'actions complet.";
 "REELS_ACTION_BUTTON_REELS_ACTION_BUTTON_TITLE" = "Bouton d'action Reels";
 "REELS_BEHAVIOR_AUTO_SCROLL_DEFAULT_HELP" = "Démarre le défilement automatique des reels activé ou désactivé à chaque lancement. Par défaut conserve le choix d'Instagram. Le bouton dans Reels reste utilisable jusqu'au prochain lancement. Activé suspend aussi « Ne plus lire les reels en boucle ». Fonctionne uniquement sur les comptes auxquels Instagram propose le défilement automatique.";

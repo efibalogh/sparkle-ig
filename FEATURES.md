@@ -28,7 +28,7 @@ marked **(restart)** and prompt for a relaunch when changed.
 ### Behavior
 - **Copy Text**: Long-press text fields across the app to copy them.
 - **Copy Links Without Tracking**: Strips the username path and tracking parameters from copied links.
-- **Hold Send to Copy Link**: Long-press the send/share button to copy the post link. A story viewed inside a highlight copies the highlight's own link, which keeps working after the story expires.
+- **Hold Send to Copy Link**: Long-press the send/share button to copy the post link, including in the long video viewer. A story viewed inside a highlight copies the highlight's own link, which keeps working after the story expires.
 - **Detect Links in Text** *(restart)*: Finds explicit `http://` and `https://` links in comments, post captions, and reel captions, colors them in Instagram's blue and makes them tappable. Nothing is requested from a link until you tap it. Off by default. Tapped links open per Open Links In below.
 - **Open Links In**: Opens links that Instagram would load in its own browser (bios, captions, stories, messages, ads) in an in-app Safari view, the Safari app, or after asking each time, so Instagram's tracking scripts never load on the page. Instagram's `l.instagram.com` redirect and click-tracking parameters (`fbclid`, `igsh`, `utm_*`, ...) are removed before the link is contacted. Meta's own pages, sign-in flows, lead forms, and Instant Experience ads stay in Instagram's browser. Always Ask also offers Instagram's browser. Default keeps Instagram's browser; links tapped in post text open in the in-app Safari view under Default.
 
@@ -236,11 +236,12 @@ One page for the whole tab bar, with a live preview of the bar you are building:
 
 ### Action Button
 - **Reels Action Button**, **Default Tap Action**, **Configure Actions**.
+- **Also Show on Long Videos**: Also adds the button to Instagram's long video viewer in portrait, next to Save. It uses the same actions as Reels, and saved videos are filed under Reels in the Gallery. On by default. Not available in v410.1.0, which has no long video viewer.
 
 ### Behavior
 - **Tap Controls**: `Default`, `Pause/Play`, or `Mute/Unmute`.
 - **Hold to Pause**: Holding a reel pauses it, as it used to, instead of opening the playback menu Instagram is rolling out to some accounts. Holding the sides still plays at 2x.
-- **Playback Controls**: Long press a reel's more button for the same floating playback panel as Stories: speed from 0.5x to 2x, scrubbing, 5 second skips, and pause/play. While a reel plays at another speed, the speed is shown above the action button; tap it to reopen the panel. After pausing from the panel, tapping the reel resumes it. Video reels only.
+- **Playback Controls**: Long press a reel's more button for the same floating playback panel as Stories: speed from 0.5x to 2x, scrubbing, 5 second skips, and pause/play. While a reel plays at another speed, the speed is shown above the action button; tap it to reopen the panel. After pausing from the panel, tapping the reel resumes it. Video reels only. In the long video viewer, long press the more button in the top bar, in portrait or landscape; a speed other than 1x is shown beside the top bar buttons.
 - **Keep Speed For**: `This Video`, `This Session` (until you leave Reels), or `Always`.
 - **Auto Scroll**: `Default`, `On`, or `Off`. Starts Instagram's reels auto scroll in that state every launch; the toggle in Reels still works for the rest of the session. **Disable Scrolling Reels** forces it off. `On` pauses **Stop Looping Reels**. Rows that are overridden are greyed out, and their saved values are kept. Only works on accounts where Instagram has rolled out auto scroll; Instagram decides this per account on its servers.
 - **Stop Looping Reels**: Reels stop on their last frame instead of looping, with Instagram's play button shown. Tap play, or scroll back to the reel, to watch it again from the start. The play button needs tap to pause; with tap set to mute the reel just stops. Other videos keep looping.
@@ -272,7 +273,7 @@ Opens on its own page. While a lock is active, the row that opens it shows what 
 - **Hide Like / Comment / Repost / Reshare / Save Count**.
 
 ### Confirmation
-- **Confirm Like**, **Confirm Double Tap**, **Confirm Reel Refresh**, **Confirm Repost**.
+- **Confirm Like**, **Confirm Double Tap**, **Confirm Reel Refresh**, **Confirm Repost**. Like, double tap and repost also apply in the long video viewer.
 
 ---
 

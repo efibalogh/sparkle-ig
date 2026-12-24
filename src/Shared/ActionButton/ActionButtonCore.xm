@@ -4070,8 +4070,10 @@ void SPKConfigureActionButton(UIButton *button, SPKActionButtonContext *context)
     button.hidden = NO;
 
     NSString *defaultIdentifier = SPKResolvedDefaultActionIdentifier(visibleActions, context.source);
-    UIImage *defaultImage = SPKButtonDefaultImage(defaultIdentifier, context.source, context);
-    SPKSetButtonVisualImage(button, defaultImage, context.source, defaultIdentifier);
+    // Instants already draws the plain white 24pt icon.
+    SPKActionButtonSource iconSource = context.usesInlineIcon ? SPKActionButtonSourceInstants : context.source;
+    UIImage *defaultImage = SPKButtonDefaultImage(defaultIdentifier, iconSource, context);
+    SPKSetButtonVisualImage(button, defaultImage, iconSource, defaultIdentifier);
     BOOL shouldOpenMenuOnTap = [defaultIdentifier isEqualToString:kSPKActionNone];
     SPKActionButtonConfiguration *configuration = [SPKActionButtonConfiguration configurationForSource:context.source
                                                                                             topicTitle:context.settingsTitle ?: SPKActionButtonTopicTitleForSource(context.source)
@@ -4079,7 +4081,7 @@ void SPKConfigureActionButton(UIButton *button, SPKActionButtonContext *context)
                                                                                        defaultSections:SPKActionButtonDefaultSectionsForSource(context.source)];
     // Instants builds its menu contents when it opens (below), so the bulk count is read there
     // instead. Resolving every snap's URLs here ran inside the header's layout pass.
-    BOOL defersMenu = context.source == SPKActionButtonSourceFeed || context.source == SPKActionButtonSourceInstants;
+    BOOL defersMenu = context.defersMenu || context.source == SPKActionButtonSourceFeed || context.source == SPKActionButtonSourceInstants;
     NSUInteger bulkEntryCount = 0;
     if (context.source != SPKActionButtonSourceInstants) {
         id bulkMedia = SPKResolveBulkMediaForContext(context);

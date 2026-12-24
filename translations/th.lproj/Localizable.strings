@@ -2178,6 +2178,8 @@
 "PROFILE_TABS_SQUARE_GRID_TITLE" = "ตารางสี่เหลี่ยมจัตุรัส";
 "PROFILE_TITLE" = "โปรไฟล์";
 "REACTION_CONTEXT_FORMAT" = "บน \"%@\"";
+"REELS_ACTION_BUTTON_ALSO_SHOW_LONG_VIDEOS_HELP" = "แสดงปุ่มดำเนินการในหน้าดูวิดีโอยาวด้วยเช่นกัน โดยอยู่ข้างปุ่มบันทึก และจะซ่อนไว้ในแนวนอน";
+"REELS_ACTION_BUTTON_ALSO_SHOW_LONG_VIDEOS_TITLE" = "แสดงบนวิดีโอยาวด้วย";
 "REELS_ACTION_BUTTON_ENABLED_HELP" = "การแตะจะเรียกใช้การทำงานเริ่มต้น การกดค้างจะเปิดเมนูการทำงานทั้งหมด";
 "REELS_ACTION_BUTTON_REELS_ACTION_BUTTON_TITLE" = "ปุ่มการทำงานของ Reels";
 "REELS_BEHAVIOR_AUTO_SCROLL_DEFAULT_HELP" = "เริ่มการเลื่อนรีลอัตโนมัติแบบเปิดหรือปิดทุกครั้งที่เปิดแอป ค่าเริ่มต้นจะคงตัวเลือกของ Instagram ไว้ ปุ่มสลับใน Reels ยังใช้ได้จนถึงการเปิดครั้งถัดไป เมื่อเปิด \"หยุดเล่นรีลวนซ้ำ\" จะหยุดทำงานด้วย ใช้ได้เฉพาะบัญชีที่ Instagram เปิดให้ใช้การเลื่อนอัตโนมัติ";

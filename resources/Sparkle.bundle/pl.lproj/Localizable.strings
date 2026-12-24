@@ -2178,6 +2178,8 @@
 "PROFILE_TABS_SQUARE_GRID_TITLE" = "Kwadratowa siatka";
 "PROFILE_TITLE" = "Profil";
 "REACTION_CONTEXT_FORMAT" = "W \"%@\"";
+"REELS_ACTION_BUTTON_ALSO_SHOW_LONG_VIDEOS_HELP" = "Pokazuje przycisk akcji także w odtwarzaczu długich filmów, obok przycisku Zapisz. W orientacji poziomej jest ukryty.";
+"REELS_ACTION_BUTTON_ALSO_SHOW_LONG_VIDEOS_TITLE" = "Pokaż także na długich filmach";
 "REELS_ACTION_BUTTON_ENABLED_HELP" = "Dotknięcie wykonuje domyślną akcję. Przytrzymanie otwiera pełne menu akcji.";
 "REELS_ACTION_BUTTON_REELS_ACTION_BUTTON_TITLE" = "Przycisk akcji rolek";
 "REELS_BEHAVIOR_AUTO_SCROLL_DEFAULT_HELP" = "Przy każdym uruchomieniu włącza lub wyłącza automatyczne przewijanie rolek. Domyślnie pozostaje wybór Instagrama. Przełącznik w rolkach działa do następnego uruchomienia. Włączenie wstrzymuje też opcję „Zatrzymaj zapętlanie rolek”. Działa tylko na kontach, na których Instagram oferuje automatyczne przewijanie.";

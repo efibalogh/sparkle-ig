@@ -1,6 +1,7 @@
 #import "SPKPlaybackPanel.h"
 
 #import "../../AssetUtils.h"
+#import "../../InstagramHeaders.h"
 #import "../../Utils.h"
 #import "../UI/SPKChipGlass.h"
 #import "../i18n/SPKStrings.h"
@@ -1118,10 +1119,43 @@ static UIViewPropertyAnimator *SPKPlaybackSpringAnimator(NSTimeInterval duration
 }
 @end
 
-@interface SPKPlaybackPanelRootViewController : UIViewController
+@interface SPKPlaybackPanelRootViewController : UIViewController <IGRotationProvidingRootViewControllerType>
+/// The window the panel opens over, whose orientations it follows.
+@property (nonatomic, weak) UIWindow *sourceWindow;
 @end
 
 @implementation SPKPlaybackPanelRootViewController
+- (UIInterfaceOrientationMask)supportedInterfaceOrientationsForCurrentWindow {
+    UIWindow *sourceWindow = self.sourceWindow;
+    id root = sourceWindow.rootViewController;
+    if ([root respondsToSelector:_cmd])
+        return [(id<IGRotationProvidingRootViewControllerType>)root supportedInterfaceOrientationsForCurrentWindow];
+    UIInterfaceOrientation orientation = sourceWindow.windowScene.interfaceOrientation;
+    return orientation == UIInterfaceOrientationUnknown ? UIInterfaceOrientationMaskPortrait : (1UL << orientation);
+}
+
+- (BOOL)shouldUseSupportedInterfaceOrientationsForOtherWindows {
+    return NO;
+}
+
+- (UIInterfaceOrientationMask)supportedInterfaceOrientations {
+    return [self supportedInterfaceOrientationsForCurrentWindow];
+}
+
+// The button moves when the screen turns, so the panel closes rather than float loose.
+- (void)viewWillTransitionToSize:(CGSize)size withTransitionCoordinator:(id<UIViewControllerTransitionCoordinator>)coordinator {
+    [super viewWillTransitionToSize:size withTransitionCoordinator:coordinator];
+    SPKPlaybackPanelWindow *window = (SPKPlaybackPanelWindow *)self.view.window;
+    SPKPlaybackPanelView *panel = window.panel;
+    if (!panel || CGSizeEqualToSize(size, self.view.bounds.size))
+        return;
+    // UIKit is still rotating this window, so it is taken down on the next turn.
+    dispatch_async(dispatch_get_main_queue(), ^{
+        if (SPKPlaybackPanelIsPresentedForAnchor(panel.anchor))
+            SPKPlaybackPanelDismiss(NO);
+    });
+}
+
 - (void)loadView {
     UIView *view = [UIView new];
     view.backgroundColor = UIColor.clearColor;
@@ -1237,7 +1271,9 @@ static UIViewPropertyAnimator *SPKPlaybackSpringAnimator(NSTimeInterval duration
     self.dismissing = NO;
 
     SPKPlaybackPanelWindow *window = [[SPKPlaybackPanelWindow alloc] initWithWindowScene:scene];
-    window.rootViewController = [SPKPlaybackPanelRootViewController new];
+    SPKPlaybackPanelRootViewController *root = [SPKPlaybackPanelRootViewController new];
+    root.sourceWindow = anchor.window;
+    window.rootViewController = root;
     window.backgroundColor = UIColor.clearColor;
     window.opaque = NO;
     window.windowLevel = UIWindowLevelStatusBar - 1.0;
@@ -1323,8 +1359,10 @@ static UIViewPropertyAnimator *SPKPlaybackSpringAnimator(NSTimeInterval duration
     // Collapse into the view the panel came from while it's still showing, else
     // into the anchor (a source like a speed label can go away at normal speed).
     UIView *home = panel.source;
-    if (!home.window || home.hidden)
-        home = panel.anchor;
+    if (!home.window || home.hidden) {
+        UIView *fallback = panel.target.fallbackSource ? panel.target.fallbackSource() : nil;
+        home = fallback.window && !fallback.hidden ? fallback : panel.anchor;
+    }
     // A home that has left the screen has nowhere to collapse into; shrink in place.
     CGRect targetRect = home.window ? [self anchorRectInPanel:panel anchor:home]
                                     : CGRectInset(panel.bounds, CGRectGetWidth(panel.bounds) * 0.3, CGRectGetHeight(panel.bounds) * 0.3);

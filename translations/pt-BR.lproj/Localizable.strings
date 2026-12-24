@@ -2178,6 +2178,8 @@
 "PROFILE_TABS_SQUARE_GRID_TITLE" = "Grade quadrada";
 "PROFILE_TITLE" = "Perfil";
 "REACTION_CONTEXT_FORMAT" = "Em \"%@\"";
+"REELS_ACTION_BUTTON_ALSO_SHOW_LONG_VIDEOS_HELP" = "Também mostra o botão de ação no visualizador de vídeos longos, ao lado de Salvar. Ele fica oculto no modo paisagem.";
+"REELS_ACTION_BUTTON_ALSO_SHOW_LONG_VIDEOS_TITLE" = "Também Mostrar em Vídeos Longos";
 "REELS_ACTION_BUTTON_ENABLED_HELP" = "Um toque executa a ação padrão. Um toque longo abre o menu de ações completo.";
 "REELS_ACTION_BUTTON_REELS_ACTION_BUTTON_TITLE" = "Botão de Ação de Reels";
 "REELS_BEHAVIOR_AUTO_SCROLL_DEFAULT_HELP" = "Inicia a rolagem automática dos reels ativada ou desativada a cada abertura. Padrão mantém a escolha do Instagram. O botão nos Reels continua funcionando até a próxima abertura. Ativado também pausa \"Parar de repetir reels\". Só funciona em contas em que o Instagram oferece a rolagem automática.";

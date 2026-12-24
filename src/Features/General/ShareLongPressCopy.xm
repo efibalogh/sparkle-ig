@@ -5,6 +5,7 @@
 #import "../../Shared/Stories/SPKStoryContext.h"
 #import "../../Utils.h"
 #import "../../App/SPKPerfMeter.h"
+#import "../Reels/SPKLongformViewer.h"
 
 static const void *kSPKShareCopyLongPressAssocKey = &kSPKShareCopyLongPressAssocKey;
 static NSHashTable<UIGestureRecognizer *> *SPKShareCopyLongPressRecognizers(void) {
@@ -418,7 +419,29 @@ static NSURL *SPKShareURLFromViewHierarchy(UIView *view, BOOL canonicalOnly) {
     return canonicalOnly ? SPKShareCanonicalPostOrReelURLFromObjectAtDepth(controller, 0) : SPKShareURLFromObjectAtDepth(controller, 0);
 }
 
+// The long video viewer is Swift, whose ivars carry no type encoding, so the hierarchy walk
+// finds nothing there. Its videos are reels and take a reel link.
+static NSURL *SPKShareLongformURLForView(UIView *view) {
+    id media = SPKLongformMediaForViewer(SPKLongformViewerForView(view));
+    if (!media)
+        return nil;
+    NSString *code = SPKShareStringForSelectorOrIvar(media, @"code");
+    if (code.length == 0) {
+        NSString *pk = SPKShareMediaIDFromObject(media);
+        code = pk.length > 0 ? SPKInstagramShortcodeForMediaPK(pk) : nil;
+    }
+    if (code.length == 0)
+        return nil;
+    return [NSURL URLWithString:[NSString stringWithFormat:@"https://www.instagram.com/reel/%@/", code]];
+}
+
 static NSURL *SPKShareURLFromView(UIView *view) {
+    NSURL *longformURL = SPKShareLongformURLForView(view);
+    if (longformURL) {
+        SPKLog(@"General", @"[Sparkle ShareCopy] Using long-form viewer URL: %@", longformURL.absoluteString);
+        return longformURL;
+    }
+
     UIView *storyOverlay = SPKShareStoryOverlayForView(view);
     SPKLog(@"General", @"[Sparkle ShareCopy] Resolving link for view=%@ storyOverlay=%@", SPKShareDebugViewName(view), SPKShareDebugViewName(storyOverlay));
 
@@ -702,10 +725,25 @@ SPKCopyShareURLForView((UIView *)self);
 
 %end
 
+// Only the send button itself: a wider scan could also match the action button beside it.
+%group SPKShareLongPressCopyLongformHooks
+%hook IGLongformVideoUFIFooterView
+- (void)layoutSubviews {
+    %orig;
+    id sendButton = [SPKUtils getIvarForObj:self name:"reshareButton"];
+    if ([sendButton isKindOfClass:[UIView class]])
+        SPKInstallShareLongPressOnView(sendButton);
+}
+%end
+%end
+
 extern "C" void SPKInstallShareLongPressCopyHooksIfNeeded(void) {
     static dispatch_once_t onceToken;
     dispatch_once(&onceToken, ^{
         %init(SPKShareLongPressCopyHooks, IGSundialViewerVerticalUFI = SPKReelsVerticalUFIClass());
+        Class longformFooterClass = SPKLongformFooterClass();
+        if (longformFooterClass)
+            %init(SPKShareLongPressCopyLongformHooks, IGLongformVideoUFIFooterView = longformFooterClass);
         Class overlayClass = objc_getClass("IGStoryFullscreenOverlayView");
         SEL barItemsSelector = NSSelectorFromString(@"foldedDuoVerticalBarItems");
         if (overlayClass && class_getInstanceMethod(overlayClass, barItemsSelector))

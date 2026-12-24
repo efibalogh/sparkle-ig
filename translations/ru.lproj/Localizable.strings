@@ -2178,6 +2178,8 @@
 "PROFILE_TABS_SQUARE_GRID_TITLE" = "Квадратная сетка";
 "PROFILE_TITLE" = "Профиль";
 "REACTION_CONTEXT_FORMAT" = "На \"%@\"";
+"REELS_ACTION_BUTTON_ALSO_SHOW_LONG_VIDEOS_HELP" = "Также показывает кнопку действий при просмотре длинных видео, рядом с кнопкой сохранения. В горизонтальной ориентации она скрыта.";
+"REELS_ACTION_BUTTON_ALSO_SHOW_LONG_VIDEOS_TITLE" = "Также показать на длинных видео";
 "REELS_ACTION_BUTTON_ENABLED_HELP" = "Нажатие выполняет действие по умолчанию. Долгое нажатие открывает полное меню действий.";
 "REELS_ACTION_BUTTON_REELS_ACTION_BUTTON_TITLE" = "Кнопка действия Reels";
 "REELS_BEHAVIOR_AUTO_SCROLL_DEFAULT_HELP" = "Запускает автопрокрутку Reels включённой или выключенной при каждом запуске. По умолчанию сохраняется выбор Instagram. Переключатель в Reels работает до следующего запуска. Вкл. также приостанавливает «Не повторять Reels». Работает только в аккаунтах, где Instagram предлагает автопрокрутку.";
