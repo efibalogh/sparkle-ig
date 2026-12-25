@@ -474,23 +474,29 @@ static NSArray *spkSundialFilterAndLimit(NSArray *list, id dataSource) {
 
 %group SPKFeedEndDemarcatorHooks
 
+static void SPKHideEndOfFeedTitle(id cell) {
+    if (![SPKUtils getBoolPref:@"feed_hide_suggested_posts"])
+        return;
+
+    UILabel *titleLabel = [SPKUtils getIvarForObj:cell name:"_titleLabel"];
+    if (![titleLabel isKindOfClass:UILabel.class])
+        return;
+
+    SPKLog(@"General", @"[Sparkle] Hiding end of feed message");
+    titleLabel.text = @"";
+}
+
 // Hide "suggested for you" text at end of feed
 %hook IGEndOfFeedDemarcatorCellTopOfFeed
-- (void)configureWithViewConfig:(id)arg1 {
+- (void)configureWithViewConfig:(id)config {
     %orig;
+    SPKHideEndOfFeedTitle(self);
+}
 
-    if ([SPKUtils getBoolPref:@"feed_hide_suggested_posts"]) {
-        SPKLog(@"General", @"[Sparkle] Hiding end of feed message");
-
-        // Hide suggested for you text
-        UILabel *_titleLabel = MSHookIvar<UILabel *>(self, "_titleLabel");
-
-        if (_titleLabel != nil) {
-            [_titleLabel setText:@""];
-        }
-    }
-
-    return;
+// IG 460 added the mediaConsumerRoot: argument.
+- (void)configureWithViewConfig:(id)config mediaConsumerRoot:(id)root {
+    %orig;
+    SPKHideEndOfFeedTitle(self);
 }
 %end
 
