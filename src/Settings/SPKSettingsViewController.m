@@ -601,6 +601,12 @@ static CGFloat SPKSettingsHeaderTextCenterOffsetFromBottom(void) {
     if (subtitle.length) {
         cellContentConfig.secondaryText = subtitle;
         cellContentConfig.textToSecondaryTextVerticalPadding = 4.5;
+        // Value rows show the subtitle beside the title, where it keeps the
+        // default value size.
+        if (row.type != SPKTableCellValue) {
+            cellContentConfig.secondaryTextProperties.font = [SPKFont fontForStyle:SPKFontStyleFootnote];
+            cellContentConfig.secondaryTextProperties.adjustsFontForContentSizeCategory = YES;
+        }
     }
 
     // Icon

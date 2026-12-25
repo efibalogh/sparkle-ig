@@ -451,7 +451,7 @@ static NSArray *SPKGateVisibleState(NSArray<NSDictionary *> *gates) {
 
     NSMutableAttributedString *secondary = [[NSMutableAttributedString alloc]
         initWithString:statusText
-            attributes:@{NSFontAttributeName : [SPKFont fontForStyle:SPKFontStyleSubheadline], NSForegroundColorAttributeName : statusColor}];
+            attributes:@{NSFontAttributeName : [SPKFont fontForStyle:SPKFontStyleFootnote], NSForegroundColorAttributeName : statusColor}];
     [secondary appendAttributedString:[[NSAttributedString alloc]
                                           initWithString:[@"\n" stringByAppendingString:symbol]
                                               attributes:@{
