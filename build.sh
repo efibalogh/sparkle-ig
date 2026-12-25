@@ -62,7 +62,6 @@ ensure_flexing_submodule() {
 
 build_flex_library() {
     echo -e '\033[1m\033[32mBuilding libFLEX.dylib...\033[0m'
-    make -C "$ROOT_DIR/modules/FLEXing/libflex" clean
     make -C "$ROOT_DIR/modules/FLEXing/libflex" DEBUG=0 FINALPACKAGE=1
 }
 
@@ -138,32 +137,37 @@ sideload_fix_dylib_path() {
     return 1
 }
 
-copy_flex_library_into_ipa() {
-    local input_ipa="$1"
-    local output_ipa="$2"
-    local libflex_path="$3"
-    local temp_dir
-    temp_dir="$(mktemp -d "${TMPDIR:-/tmp}/sparkle-flex-ipa.XXXXXX")"
+# Every IPA step below edits one extracted copy of the app in place. Unpacking and
+# repacking 700 MB costs far more than the edits, so it happens once per build.
+IPA_WORK_DIR=""
+SPARKLE_BUNDLE_STAGE_ROOT=""
 
-    unzip -q "$input_ipa" -d "$temp_dir"
-
-    local app_dir
-    app_dir="$(find "$temp_dir/Payload" -maxdepth 1 -type d -name "*.app" | head -n 1)"
-    if [ -z "$app_dir" ]; then
-        echo -e '\033[1m\033[0;31mCould not find Payload/*.app in IPA.\033[0m'
-        rm -rf "$temp_dir"
-        exit 1
+cleanup_ipa_build() {
+    if [ -n "$IPA_WORK_DIR" ]; then
+        rm -rf "$IPA_WORK_DIR"
     fi
+    if [ -n "$SPARKLE_BUNDLE_STAGE_ROOT" ]; then
+        rm -rf "$SPARKLE_BUNDLE_STAGE_ROOT"
+    fi
+}
+
+# Args: directory holding Payload. Echoes the path of the app inside it.
+payload_app_dir() {
+    local app_dir
+    app_dir="$(find "$1/Payload" -maxdepth 1 -type d -name "*.app" | head -n 1)"
+    if [ -z "$app_dir" ]; then
+        echo -e '\033[1m\033[0;31mCould not find Payload/*.app in IPA.\033[0m' >&2
+        return 1
+    fi
+    echo "$app_dir"
+}
+
+copy_flex_library_into_app() {
+    local app_dir="$1"
+    local libflex_path="$2"
 
     mkdir -p "$app_dir/Frameworks"
     ditto "$libflex_path" "$app_dir/Frameworks/libFLEX.dylib"
-
-    rm -f "$output_ipa"
-    (
-        cd "$temp_dir"
-        zip -qry "$output_ipa" Payload
-    )
-    rm -rf "$temp_dir"
 }
 
 # Cyan copies an injected .deb twice: the resource bundle lands in the app root
@@ -171,58 +175,19 @@ copy_flex_library_into_ipa() {
 # Frameworks/. Only the hoisted copies sit where a sideload signer will re-sign
 # them, so the ones left in the bundle are dead weight that the loader must
 # never reach for.
-prune_bundled_ffmpeg_frameworks_from_ipa() {
-    local input_ipa="$1"
-    local output_ipa="$2"
-    local temp_dir
-    local app_dir
-    temp_dir="$(mktemp -d "${TMPDIR:-/tmp}/sparkle-ffmpeg-prune.XXXXXX")"
-
-    unzip -q "$input_ipa" -d "$temp_dir"
-    app_dir="$(find "$temp_dir/Payload" -maxdepth 1 -type d -name "*.app" | head -n 1)"
-    if [ -z "$app_dir" ]; then
-        echo -e '\033[1m\033[0;31mCould not find Payload/*.app in IPA.\033[0m'
-        rm -rf "$temp_dir"
-        exit 1
-    fi
+prune_bundled_ffmpeg_frameworks() {
+    local app_dir="$1"
 
     find "$app_dir/Sparkle.bundle" -mindepth 1 -maxdepth 1 -type d -name 'spk.*.framework' -exec rm -rf {} + 2>/dev/null || true
-
-    rm -f "$output_ipa"
-    (
-        cd "$temp_dir"
-        zip -qry "$output_ipa" Payload
-    )
-    rm -rf "$temp_dir"
 }
 
 strip_appex_bundles() {
-    local input_ipa="$1"
-    local output_ipa="$2"
-    local temp_dir
-    local app_dir
+    local app_dir="$1"
     local appex_count
-    temp_dir="$(mktemp -d "${TMPDIR:-/tmp}/sparkle-strip-appex.XXXXXX")"
-
-    unzip -q "$input_ipa" -d "$temp_dir"
-
-    app_dir="$(find "$temp_dir/Payload" -maxdepth 1 -type d -name "*.app" | head -n 1)"
-    if [ -z "$app_dir" ]; then
-        echo -e '\033[1m\033[0;31mCould not find Payload/*.app in IPA.\033[0m'
-        rm -rf "$temp_dir"
-        exit 1
-    fi
 
     appex_count="$(find "$app_dir" -type d -name "*.appex" | wc -l | tr -d ' ')"
     find "$app_dir" -type d -name "*.appex" -prune -exec rm -rf {} +
     echo -e "\033[1m\033[0;33mStripped ${appex_count} app extension bundle(s).\033[0m"
-
-    rm -f "$output_ipa"
-    (
-        cd "$temp_dir"
-        zip -qry "$output_ipa" Payload
-    )
-    rm -rf "$temp_dir"
 }
 
 # The URL scheme only this install answers. Every Instagram copy registers the
@@ -290,36 +255,21 @@ build_safari_extension_handler() {
 }
 
 embed_safari_extension() {
-    local input_ipa="$1"
-    local output_ipa="$2"
+    local app_dir="$1"
     local scheme
     scheme="$(sparkle_private_url_scheme)"
     local appex_src="$ROOT_DIR/modules/OpenInSparkleSafariExtension.appex"
-    local temp_dir
-    local app_dir
 
     [ -d "$appex_src" ] || {
         echo -e "\033[1m\033[0;31mSafari extension source not found at ${appex_src}\033[0m"
         return 1
     }
 
-    temp_dir="$(mktemp -d "${TMPDIR:-/tmp}/sparkle-embed-safari.XXXXXX")"
-
-    unzip -q "$input_ipa" -d "$temp_dir"
-
-    app_dir="$(find "$temp_dir/Payload" -maxdepth 1 -type d -name "*.app" | head -n 1)"
-    if [ -z "$app_dir" ]; then
-        echo -e '\033[1m\033[0;31mCould not find Payload/*.app in IPA.\033[0m'
-        rm -rf "$temp_dir"
-        exit 1
-    fi
-
     mkdir -p "$app_dir/PlugIns"
     rm -rf "$app_dir/PlugIns/OpenInSparkleSafariExtension.appex"
     cp -R "$appex_src" "$app_dir/PlugIns/"
     build_safari_extension_handler "$app_dir/PlugIns/OpenInSparkleSafariExtension.appex" || {
         echo -e '\033[1m\033[0;31mCould not build the Safari extension executable.\033[0m'
-        rm -rf "$temp_dir"
         exit 1
     }
 
@@ -329,7 +279,6 @@ embed_safari_extension() {
             "$app_dir/PlugIns/OpenInSparkleSafariExtension.appex/content.js"
         grep -q "var APP_SCHEME = \"${scheme}\";" "$app_dir/PlugIns/OpenInSparkleSafariExtension.appex/content.js" || {
             echo -e '\033[1m\033[0;31mCould not set the URL scheme in the Safari extension.\033[0m'
-            rm -rf "$temp_dir"
             exit 1
         }
     fi
@@ -337,42 +286,15 @@ embed_safari_extension() {
     if [ "${OPT_PATCH:-0}" -eq 0 ]; then
         echo -e '\033[1m\033[0;33mWithout --patch nothing answers that scheme, so the Safari extension will not open the app.\033[0m'
     fi
-
-    rm -f "$output_ipa"
-    (
-        cd "$temp_dir"
-        zip -qry "$output_ipa" Payload
-    )
-    rm -rf "$temp_dir"
 }
 
 inject_custom_icons() {
-    local input_ipa="$1"
-    local output_ipa="$2"
-    local temp_dir
-    temp_dir="$(mktemp -d "${TMPDIR:-/tmp}/sparkle-icons-ipa.XXXXXX")"
-
-    unzip -q "$input_ipa" -d "$temp_dir"
-
-    local app_dir
-    app_dir="$(find "$temp_dir/Payload" -maxdepth 1 -type d -name "*.app" | head -n 1)"
-    if [ -z "$app_dir" ]; then
-        echo -e '\033[1m\033[0;31mCould not find Payload/*.app in IPA.\033[0m'
-        rm -rf "$temp_dir"
-        exit 1
-    fi
+    local app_dir="$1"
 
     echo -e '\033[1m\033[32mInjecting Sparkle app icons...\033[0m'
 
     # Icon Composer packages, spliced into Instagram's own Assets.car.
     "$ROOT_DIR/tools/splice-glass-icons.sh" "$app_dir"
-
-    rm -f "$output_ipa"
-    (
-        cd "$temp_dir"
-        zip -qry "$output_ipa" Payload
-    )
-    rm -rf "$temp_dir"
 }
 
 # Rename the freshly built .deb to Sparkle_v<version>_<rootless|rootful>.deb.
@@ -496,11 +418,13 @@ then
         exit 1
     fi
 
-    MAKEARGS='DEBUG=0 FINALPACKAGE=1'
-    COMPRESSION=9
+    # The deb built here is only an input to Cyan, so it is packed quickly
+    # rather than small. The rootless and rootful builds keep full compression.
+    MAKEARGS='DEBUG=0 FINALPACKAGE=1 THEOS_PLATFORM_DEB_COMPRESSION_LEVEL=1'
+    COMPRESSION=6
     if [ "$OPT_DEV" -eq 1 ]; then
         MAKEARGS='DEV=1'
-        COMPRESSION=0
+        COMPRESSION=1
     fi
 
     if [ "$OPT_FLEX" -eq 1 ]; then
@@ -559,8 +483,9 @@ then
         exit 0
     fi
 
+    trap cleanup_ipa_build EXIT
+
     SPARKLE_DEB=""
-    SPARKLE_BUNDLE_STAGE_ROOT=""
     SPARKLE_BUNDLE_PATH=""
     BUNDLE_FFMPEG_PATH=""
     LIBFLEXPATH=""
@@ -605,37 +530,30 @@ then
     IG_VERSION="$(ig_app_version "packages/${ipaFile}")"
     OUTPUT_IPA="$(sparkle_sideload_output_ipa)"
     ipa_out="$ROOT_DIR/packages/${OUTPUT_IPA}"
-    ipa_stage_input="$ROOT_DIR/packages/.sparkle-build-stage-input.ipa"
-    ipa_flex_tmp="$ROOT_DIR/packages/.sparkle-build-tmp-flex.ipa"
-    ipa_strip_tmp="$ROOT_DIR/packages/.sparkle-build-tmp-strip.ipa"
-    ipa_icons_tmp="$ROOT_DIR/packages/.sparkle-build-tmp-icons.ipa"
-    ipa_ffmpeg_tmp="$ROOT_DIR/packages/.sparkle-build-tmp-ffmpeg.ipa"
-    rm -f "$ipa_out" "$ipa_stage_input" "$ipa_flex_tmp" "$ipa_strip_tmp" "$ipa_icons_tmp" "$ipa_ffmpeg_tmp"
+    rm -f "$ipa_out"
 
-    cp "packages/${ipaFile}" "$ipa_stage_input"
+    echo -e '\033[1m\033[32mExtracting the Instagram IPA...\033[0m'
+    IPA_WORK_DIR="$(mktemp -d "${TMPDIR:-/tmp}/sparkle-ipa.XXXXXX")"
+    payload_root="$IPA_WORK_DIR/input"
+    unzip -q "packages/${ipaFile}" -d "$payload_root"
+    app_dir="$(payload_app_dir "$payload_root")"
 
     if [ "$OPT_FLEX" -eq 1 ]; then
         echo -e '\033[1m\033[32mInjecting libFLEX.dylib...\033[0m'
-        copy_flex_library_into_ipa "$ipa_stage_input" "$ipa_flex_tmp" "$LIBFLEXPATH"
-        mv -f "$ipa_flex_tmp" "$ipa_stage_input"
+        copy_flex_library_into_app "$app_dir" "$LIBFLEXPATH"
     fi
 
     if [ "$OPT_STRIP_EXTENSIONS" -eq 1 ]; then
         echo -e '\033[1m\033[32mStripping app extensions...\033[0m'
-        strip_appex_bundles "$ipa_stage_input" "$ipa_strip_tmp"
-        mv -f "$ipa_strip_tmp" "$ipa_stage_input"
+        strip_appex_bundles "$app_dir"
     else
         echo -e '\033[1m\033[32mEmbedding Safari extension and registering the app URL scheme...\033[0m'
-        ipa_embed_tmp="$ROOT_DIR/packages/.sparkle-build-tmp-embed.ipa"
-        embed_safari_extension "$ipa_stage_input" "$ipa_embed_tmp"
-        mv -f "$ipa_embed_tmp" "$ipa_stage_input"
+        embed_safari_extension "$app_dir"
     fi
 
     # Inject Sparkle alternate icons
-    inject_custom_icons "$ipa_stage_input" "$ipa_icons_tmp"
-    mv -f "$ipa_icons_tmp" "$ipa_stage_input"
+    inject_custom_icons "$app_dir"
 
-    echo -e '\033[1m\033[32mCreating the IPA file...\033[0m'
     CYAN_FILES=()
     if [ "$OPT_INJECT" -eq 1 ]; then
         CYAN_FILES+=("$SPARKLE_DEB")
@@ -653,25 +571,28 @@ then
     fi
 
     if [ "${#CYAN_FILES[@]}" -gt 0 ]; then
+        echo -e '\033[1m\033[32mInjecting with Cyan...\033[0m'
+        # Given an .app, Cyan skips its own zip handling. The output has to be a
+        # path that does not exist yet, or Cyan stops to ask about overwriting.
+        cyan_root="$IPA_WORK_DIR/output"
+        cyan_app_dir="$cyan_root/Payload/$(basename "$app_dir")"
         if [ -n "$OPT_BUNDLE_ID" ]; then
-            cyan -i "$ipa_stage_input" -o "$ipa_out" -f "${CYAN_FILES[@]}" -c "$COMPRESSION" -du -b "$OPT_BUNDLE_ID"
+            cyan -i "$app_dir" -o "$cyan_app_dir" -f "${CYAN_FILES[@]}" -du -b "$OPT_BUNDLE_ID"
         else
-            cyan -i "$ipa_stage_input" -o "$ipa_out" -f "${CYAN_FILES[@]}" -c "$COMPRESSION" -du
+            cyan -i "$app_dir" -o "$cyan_app_dir" -f "${CYAN_FILES[@]}" -du
         fi
-    else
-        cp "$ipa_stage_input" "$ipa_out"
+        rm -rf "$payload_root"
+        payload_root="$cyan_root"
+        app_dir="$cyan_app_dir"
     fi
 
     if [ "$OPT_INJECT" -eq 1 ] && [ "$OPT_NO_FFMPEG" -eq 0 ]; then
         echo -e '\033[1m\033[32mPruning duplicate FFmpeg frameworks...\033[0m'
-        prune_bundled_ffmpeg_frameworks_from_ipa "$ipa_out" "$ipa_ffmpeg_tmp"
-        mv -f "$ipa_ffmpeg_tmp" "$ipa_out"
+        prune_bundled_ffmpeg_frameworks "$app_dir"
     fi
 
-    rm -f "$ipa_stage_input"
-    if [ -n "$SPARKLE_BUNDLE_STAGE_ROOT" ]; then
-        rm -rf "$SPARKLE_BUNDLE_STAGE_ROOT"
-    fi
+    echo -e '\033[1m\033[32mCreating the IPA file...\033[0m'
+    "$ROOT_DIR/tools/zip-ipa.py" "$payload_root" "$ipa_out" "$COMPRESSION"
 
     if [ "$OPT_PATCH" -eq 1 ] && [ "$OPT_STRIP_EXTENSIONS" -eq 0 ]; then
         echo -e '\033[1m\033[32mPatching IPA for sideloading...\033[0m'
