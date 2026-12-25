@@ -1935,7 +1935,7 @@
 "MESSAGES_MESSAGING_MARK_SEEN_ON_TYPING_HELP" = "Markiert e Chat als gseh, wenn du aafangsch e Antwort z'tippe.";
 "MESSAGES_MESSAGING_PREVIEW_LOAD_OLDER_HELP" = "Wenn du i dr Vorschau ufe scrollsch, wärde älteri Nachrichte wie im offene Chat vo Instagram glade. Wenn us, zeigt d Vorschau nume d Nachrichte, wo scho uf dim Grät sind.";
 "MESSAGES_MESSAGING_PREVIEW_LOAD_OLDER_TITLE" = "Älteri Nachrichte lade";
-"MESSAGES_MESSAGING_PREVIEW_SCROLL_HELP" = "Zieh d Chat-Vorschau ufe oder abe, zum früecheri Nachrichte läse, ohni dr Chat z öffne.";
+"MESSAGES_MESSAGING_PREVIEW_SCROLL_HELP" = "Zieh d Chat-Vorschau ufe oder abe, zum früecheri Nachrichte läse, ohni dr Chat z öffne. Tipp nach em Scrolle druf, zum dr Chat bi dere Nachricht z öffne.";
 "MESSAGES_MESSAGING_PREVIEW_SCROLL_TITLE" = "Vorschau scrolle";
 "MESSAGES_MESSAGING_PREVIEW_SIZE_HELP" = "Wie höch d Chat-Vorschau im Langdruck-Menü isch.";
 "MESSAGES_MESSAGING_PREVIEW_SIZE_LARGE" = "Gross";

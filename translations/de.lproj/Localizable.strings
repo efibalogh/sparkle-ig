@@ -1935,7 +1935,7 @@
 "MESSAGES_MESSAGING_MARK_SEEN_ON_TYPING_HELP" = "Markiert einen Chat als gelesen, wenn du eine Antwort zu tippen beginnst.";
 "MESSAGES_MESSAGING_PREVIEW_LOAD_OLDER_HELP" = "Wenn du in der Vorschau nach oben scrollst, werden ältere Nachrichten wie im geöffneten Chat von Instagram geladen. Wenn aus, zeigt die Vorschau nur die Nachrichten, die schon auf deinem Gerät sind.";
 "MESSAGES_MESSAGING_PREVIEW_LOAD_OLDER_TITLE" = "Ältere Nachrichten laden";
-"MESSAGES_MESSAGING_PREVIEW_SCROLL_HELP" = "Ziehe die Chat-Vorschau nach oben oder unten, um frühere Nachrichten zu lesen, ohne den Chat zu öffnen.";
+"MESSAGES_MESSAGING_PREVIEW_SCROLL_HELP" = "Ziehe die Chat-Vorschau nach oben oder unten, um frühere Nachrichten zu lesen, ohne den Chat zu öffnen. Tippe nach dem Scrollen darauf, um den Chat bei dieser Nachricht zu öffnen.";
 "MESSAGES_MESSAGING_PREVIEW_SCROLL_TITLE" = "Vorschau scrollen";
 "MESSAGES_MESSAGING_PREVIEW_SIZE_HELP" = "Wie hoch die Chat-Vorschau im Langdruck-Menü ist.";
 "MESSAGES_MESSAGING_PREVIEW_SIZE_LARGE" = "Groß";

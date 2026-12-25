@@ -1935,7 +1935,7 @@
 "MESSAGES_MESSAGING_MARK_SEEN_ON_TYPING_HELP" = "وقتی شروع به تایپ پاسخ می‌کنید، چت را به‌عنوان دیده‌شده علامت می‌زند.";
 "MESSAGES_MESSAGING_PREVIEW_LOAD_OLDER_HELP" = "وقتی در پیش‌نمایش به بالا پیمایش می‌کنید، پیام‌های قدیمی‌تر مانند گفتگوی باز از اینستاگرام دریافت می‌شوند. اگر خاموش باشد، پیش‌نمایش فقط پیام‌هایی را نشان می‌دهد که از قبل روی دستگاه شما هستند.";
 "MESSAGES_MESSAGING_PREVIEW_LOAD_OLDER_TITLE" = "بارگیری پیام‌های قدیمی‌تر";
-"MESSAGES_MESSAGING_PREVIEW_SCROLL_HELP" = "پیش‌نمایش گفتگو را به بالا یا پایین بکشید تا پیام‌های قبلی را بدون باز کردن گفتگو بخوانید.";
+"MESSAGES_MESSAGING_PREVIEW_SCROLL_HELP" = "پیش‌نمایش گفتگو را به بالا یا پایین بکشید تا پیام‌های قبلی را بدون باز کردن گفتگو بخوانید. پس از پیمایش روی آن ضربه بزنید تا گفتگو در همان پیام باز شود.";
 "MESSAGES_MESSAGING_PREVIEW_SCROLL_TITLE" = "پیمایش پیش‌نمایش";
 "MESSAGES_MESSAGING_PREVIEW_SIZE_HELP" = "ارتفاع پیش‌نمایش گفتگو در منوی نگه‌داشتن.";
 "MESSAGES_MESSAGING_PREVIEW_SIZE_LARGE" = "بزرگ";

@@ -1935,7 +1935,7 @@
 "MESSAGES_MESSAGING_MARK_SEEN_ON_TYPING_HELP" = "Marks a chat as seen when you start typing a reply.";
 "MESSAGES_MESSAGING_PREVIEW_LOAD_OLDER_HELP" = "As you scroll up through the preview, older messages are fetched from Instagram, as in the open chat. When off, the preview shows only the messages already on your device.";
 "MESSAGES_MESSAGING_PREVIEW_LOAD_OLDER_TITLE" = "Load Older Messages";
-"MESSAGES_MESSAGING_PREVIEW_SCROLL_HELP" = "Drag up or down on the chat preview to read earlier messages without opening the chat.";
+"MESSAGES_MESSAGING_PREVIEW_SCROLL_HELP" = "Drag up or down on the chat preview to read earlier messages without opening the chat. Tap it after scrolling to open the chat at that message.";
 "MESSAGES_MESSAGING_PREVIEW_SCROLL_TITLE" = "Scroll Preview";
 "MESSAGES_MESSAGING_PREVIEW_SIZE_HELP" = "How tall the chat preview in the long-press menu is.";
 "MESSAGES_MESSAGING_PREVIEW_SIZE_LARGE" = "Large";

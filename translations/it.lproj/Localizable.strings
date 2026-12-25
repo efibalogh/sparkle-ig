@@ -1935,7 +1935,7 @@
 "MESSAGES_MESSAGING_MARK_SEEN_ON_TYPING_HELP" = "Segna una chat come letta quando inizi a scrivere una risposta.";
 "MESSAGES_MESSAGING_PREVIEW_LOAD_OLDER_HELP" = "Scorrendo verso l'alto nell'anteprima, i messaggi precedenti vengono caricati da Instagram, come nella chat aperta. Se disattivato, l'anteprima mostra solo i messaggi già presenti sul dispositivo.";
 "MESSAGES_MESSAGING_PREVIEW_LOAD_OLDER_TITLE" = "Carica messaggi precedenti";
-"MESSAGES_MESSAGING_PREVIEW_SCROLL_HELP" = "Trascina l'anteprima della chat in su o in giù per leggere i messaggi precedenti senza aprire la chat.";
+"MESSAGES_MESSAGING_PREVIEW_SCROLL_HELP" = "Trascina l'anteprima della chat in su o in giù per leggere i messaggi precedenti senza aprire la chat. Toccala dopo aver fatto scorrere per aprire la chat a quel messaggio.";
 "MESSAGES_MESSAGING_PREVIEW_SCROLL_TITLE" = "Scorri anteprima";
 "MESSAGES_MESSAGING_PREVIEW_SIZE_HELP" = "Altezza dell'anteprima della chat nel menu a pressione prolungata.";
 "MESSAGES_MESSAGING_PREVIEW_SIZE_LARGE" = "Grande";

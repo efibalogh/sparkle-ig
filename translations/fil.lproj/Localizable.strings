@@ -1935,7 +1935,7 @@
 "MESSAGES_MESSAGING_MARK_SEEN_ON_TYPING_HELP" = "Ina-mark ang chat bilang seen kapag nagsimula kang mag-type ng sagot.";
 "MESSAGES_MESSAGING_PREVIEW_LOAD_OLDER_HELP" = "Habang nag-i-scroll ka pataas sa preview, kinukuha mula sa Instagram ang mas lumang mga mensahe, gaya sa nakabukas na chat. Kapag naka-off, ang mga mensaheng nasa device mo na lang ang ipinapakita ng preview.";
 "MESSAGES_MESSAGING_PREVIEW_LOAD_OLDER_TITLE" = "I-load ang Mas Lumang Mensahe";
-"MESSAGES_MESSAGING_PREVIEW_SCROLL_HELP" = "I-drag pataas o pababa ang preview ng chat para mabasa ang mga naunang mensahe nang hindi binubuksan ang chat.";
+"MESSAGES_MESSAGING_PREVIEW_SCROLL_HELP" = "I-drag pataas o pababa ang preview ng chat para mabasa ang mga naunang mensahe nang hindi binubuksan ang chat. I-tap ito pagkatapos mag-scroll para mabuksan ang chat sa mensaheng iyon.";
 "MESSAGES_MESSAGING_PREVIEW_SCROLL_TITLE" = "I-scroll ang Preview";
 "MESSAGES_MESSAGING_PREVIEW_SIZE_HELP" = "Gaano kataas ang preview ng chat sa long-press menu.";
 "MESSAGES_MESSAGING_PREVIEW_SIZE_LARGE" = "Malaki";

@@ -1935,7 +1935,7 @@
 "MESSAGES_MESSAGING_MARK_SEEN_ON_TYPING_HELP" = "Marque une discussion comme lue quand vous commencez à écrire une réponse.";
 "MESSAGES_MESSAGING_PREVIEW_LOAD_OLDER_HELP" = "Quand tu fais défiler l'aperçu vers le haut, les messages plus anciens sont chargés depuis Instagram, comme dans la discussion ouverte. Désactivé, l'aperçu n'affiche que les messages déjà présents sur ton appareil.";
 "MESSAGES_MESSAGING_PREVIEW_LOAD_OLDER_TITLE" = "Charger les anciens messages";
-"MESSAGES_MESSAGING_PREVIEW_SCROLL_HELP" = "Fais glisser l'aperçu de la discussion vers le haut ou le bas pour lire les messages précédents sans ouvrir la discussion.";
+"MESSAGES_MESSAGING_PREVIEW_SCROLL_HELP" = "Fais glisser l'aperçu de la discussion vers le haut ou le bas pour lire les messages précédents sans ouvrir la discussion. Touche-le après avoir fait défiler pour ouvrir la discussion à ce message.";
 "MESSAGES_MESSAGING_PREVIEW_SCROLL_TITLE" = "Faire défiler l'aperçu";
 "MESSAGES_MESSAGING_PREVIEW_SIZE_HELP" = "Hauteur de l'aperçu de la discussion dans le menu d'appui long.";
 "MESSAGES_MESSAGING_PREVIEW_SIZE_LARGE" = "Grand";

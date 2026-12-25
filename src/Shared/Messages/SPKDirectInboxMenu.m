@@ -150,6 +150,12 @@ void SPKDirectInboxMenuSetPreviewDecorator(SPKDirectInboxPreviewDecorator decora
     SPKDirectInboxMenuPreviewDecorator = [decorator copy];
 }
 
+static SPKDirectInboxPreviewCommitHandler SPKDirectInboxMenuPreviewCommitHandler;
+
+void SPKDirectInboxMenuSetPreviewCommitHandler(SPKDirectInboxPreviewCommitHandler handler) {
+    SPKDirectInboxMenuPreviewCommitHandler = [handler copy];
+}
+
 static id SPKDirectInboxMenuWrapConfigurationForViewModel(id viewModel, id configuration) {
     if (SPKDirectInboxMenuEntries.count == 0 && SPKDirectInboxMenuTransformerEntries.count == 0 &&
         !SPKDirectInboxMenuPreviewProvider && !SPKDirectInboxMenuPreviewDecorator)
@@ -319,6 +325,10 @@ static BOOL SPKDirectInboxMenuOpenPreviewedThread(id coordinator, id viewModel, 
     SEL recordSelector = NSSelectorFromString(@"recordRowMenuPreviewCommitted");
     if ([coordinator respondsToSelector:recordSelector])
         ((void (*)(id, SEL))objc_msgSend)(coordinator, recordSelector);
+
+    NSString *threadId = SPKDirectThreadContextFromInboxViewModel(viewModel).threadId;
+    if (SPKDirectInboxMenuPreviewCommitHandler && threadId.length > 0)
+        SPKDirectInboxMenuPreviewCommitHandler(animator.previewViewController, threadId);
 
     __weak id weakOpener = opener;
     [animator addCompletion:^{

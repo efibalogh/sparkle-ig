@@ -1935,7 +1935,7 @@
 "MESSAGES_MESSAGING_MARK_SEEN_ON_TYPING_HELP" = "Oznacza czat jako odczytany, gdy zaczniesz pisać odpowiedź.";
 "MESSAGES_MESSAGING_PREVIEW_LOAD_OLDER_HELP" = "Gdy przewijasz podgląd w górę, starsze wiadomości są pobierane z Instagrama, tak jak w otwartym czacie. Po wyłączeniu podgląd pokazuje tylko wiadomości zapisane już na urządzeniu.";
 "MESSAGES_MESSAGING_PREVIEW_LOAD_OLDER_TITLE" = "Wczytuj starsze wiadomości";
-"MESSAGES_MESSAGING_PREVIEW_SCROLL_HELP" = "Przeciągnij podgląd czatu w górę lub w dół, aby czytać wcześniejsze wiadomości bez otwierania czatu.";
+"MESSAGES_MESSAGING_PREVIEW_SCROLL_HELP" = "Przeciągnij podgląd czatu w górę lub w dół, aby czytać wcześniejsze wiadomości bez otwierania czatu. Stuknij go po przewinięciu, aby otworzyć czat na tej wiadomości.";
 "MESSAGES_MESSAGING_PREVIEW_SCROLL_TITLE" = "Przewijanie podglądu";
 "MESSAGES_MESSAGING_PREVIEW_SIZE_HELP" = "Wysokość podglądu czatu w menu po przytrzymaniu.";
 "MESSAGES_MESSAGING_PREVIEW_SIZE_LARGE" = "Duży";

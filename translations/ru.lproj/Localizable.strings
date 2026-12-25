@@ -1935,7 +1935,7 @@
 "MESSAGES_MESSAGING_MARK_SEEN_ON_TYPING_HELP" = "Отмечает чат прочитанным, когда вы начинаете печатать ответ.";
 "MESSAGES_MESSAGING_PREVIEW_LOAD_OLDER_HELP" = "При прокрутке превью вверх более старые сообщения загружаются из Instagram, как в открытом чате. Если выключено, превью показывает только сообщения, которые уже есть на устройстве.";
 "MESSAGES_MESSAGING_PREVIEW_LOAD_OLDER_TITLE" = "Загружать старые сообщения";
-"MESSAGES_MESSAGING_PREVIEW_SCROLL_HELP" = "Перетаскивайте превью чата вверх или вниз, чтобы читать более ранние сообщения, не открывая чат.";
+"MESSAGES_MESSAGING_PREVIEW_SCROLL_HELP" = "Перетаскивайте превью чата вверх или вниз, чтобы читать более ранние сообщения, не открывая чат. Коснитесь его после прокрутки, чтобы открыть чат на этом сообщении.";
 "MESSAGES_MESSAGING_PREVIEW_SCROLL_TITLE" = "Прокрутка превью";
 "MESSAGES_MESSAGING_PREVIEW_SIZE_HELP" = "Высота превью чата в меню долгого нажатия.";
 "MESSAGES_MESSAGING_PREVIEW_SIZE_LARGE" = "Большой";

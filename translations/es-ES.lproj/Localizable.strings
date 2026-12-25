@@ -1935,7 +1935,7 @@
 "MESSAGES_MESSAGING_MARK_SEEN_ON_TYPING_HELP" = "Marca un chat como visto cuando empiezas a escribir una respuesta.";
 "MESSAGES_MESSAGING_PREVIEW_LOAD_OLDER_HELP" = "Al desplazarte hacia arriba en la vista previa, los mensajes anteriores se cargan desde Instagram, como en el chat abierto. Si está desactivado, la vista previa muestra solo los mensajes que ya están en tu dispositivo.";
 "MESSAGES_MESSAGING_PREVIEW_LOAD_OLDER_TITLE" = "Cargar mensajes anteriores";
-"MESSAGES_MESSAGING_PREVIEW_SCROLL_HELP" = "Arrastra la vista previa del chat hacia arriba o hacia abajo para leer mensajes anteriores sin abrir el chat.";
+"MESSAGES_MESSAGING_PREVIEW_SCROLL_HELP" = "Arrastra la vista previa del chat hacia arriba o hacia abajo para leer mensajes anteriores sin abrir el chat. Tócala después de desplazarte para abrir el chat en ese mensaje.";
 "MESSAGES_MESSAGING_PREVIEW_SCROLL_TITLE" = "Desplazar vista previa";
 "MESSAGES_MESSAGING_PREVIEW_SIZE_HELP" = "Altura de la vista previa del chat en el menú al mantener pulsado.";
 "MESSAGES_MESSAGING_PREVIEW_SIZE_LARGE" = "Grande";

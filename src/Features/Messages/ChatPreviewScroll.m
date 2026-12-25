@@ -2,6 +2,7 @@
 #import <objc/message.h>
 #import <objc/runtime.h>
 
+#import "ChatPreviewOpenAtMessage.h"
 #import "../../Shared/Messages/SPKDirectInboxMenu.h"
 #import "../../Utils.h"
 #import "../../Settings/SPKPreferenceAvailability.h"
@@ -529,6 +530,42 @@ static id SPKMessagePreviewObjectIvar(id object, const char *name) {
     return self.flipped ? range - progress : progress;
 }
 
+/// The server id of the message in the middle of the preview, or nil while the
+/// preview is at the newest messages, where a chat opens anyway. The middle is where
+/// Instagram puts a message it opens a chat at.
+- (NSString *)scrolledToMessageId {
+    UICollectionView *list = (UICollectionView *)self.list;
+    SEL objectSelector = NSSelectorFromString(@"objectAtSection:");
+    if (![list isKindOfClass:[UICollectionView class]] || ![(id)list.dataSource respondsToSelector:objectSelector])
+        return nil;
+    CGFloat height = CGRectGetHeight(list.bounds);
+    if ([self listRange] - [self distanceToOldest] < height * 0.5)
+        return nil;
+
+    CGFloat middle = list.contentOffset.y + height * 0.5;
+    NSString *closestId = nil;
+    CGFloat closestDistance = CGFLOAT_MAX;
+    for (NSIndexPath *indexPath in list.indexPathsForVisibleItems) {
+        CGRect frame = [list layoutAttributesForItemAtIndexPath:indexPath].frame;
+        CGFloat distance = MAX(0, MAX(CGRectGetMinY(frame) - middle, middle - CGRectGetMaxY(frame)));
+        if (CGRectIsEmpty(frame) || distance >= closestDistance)
+            continue;
+        // Date headers and separators have no message behind them, and a message
+        // still being sent has no server id.
+        id item = ((id (*)(id, SEL, NSInteger))objc_msgSend)(list.dataSource, objectSelector, indexPath.section);
+        NSString *serverId = nil;
+        @try {
+            serverId = [item valueForKeyPath:@"messageMetadata.key.serverId"];
+        } @catch (__unused NSException *exception) {
+        }
+        if (![serverId isKindOfClass:[NSString class]] || serverId.length == 0)
+            continue;
+        closestId = serverId;
+        closestDistance = distance;
+    }
+    return closestId;
+}
+
 - (void)loadOlderMessagesIfNeeded {
     UIScrollView *list = self.list;
     if (!list || ![SPKUtils getBoolPref:kSPKMessagePreviewLoadOlderKey])
@@ -705,6 +742,10 @@ void SPKInstallChatPreviewScrollHooksIfNeeded(void) {
         SPKDirectInboxMenuSetPreviewDecorator(^(UIViewController *preview, SPKDirectThreadContext *context) {
             (void)context;
             SPKMessagePreviewDecorate(preview);
+        });
+        SPKDirectInboxMenuSetPreviewCommitHandler(^(UIViewController *preview, NSString *threadId) {
+            SPKMessagePreviewScroller *scroller = objc_getAssociatedObject(preview, kSPKMessagePreviewScrollerKey);
+            SPKChatPreviewOpenThreadAtMessage(threadId, [scroller scrolledToMessageId]);
         });
         SPKDirectInboxMenuInstallHooksIfNeeded();
     });

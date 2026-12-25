@@ -19,6 +19,10 @@ typedef UIViewController *_Nullable (^SPKDirectInboxPreviewProvider)(SPKDirectTh
 /// built it.
 typedef void (^SPKDirectInboxPreviewDecorator)(UIViewController *preview, SPKDirectThreadContext *context);
 
+/// Told that a preview Sparkle supplied was tapped, while it is still on screen and
+/// before the chat it shows is opened.
+typedef void (^SPKDirectInboxPreviewCommitHandler)(UIViewController *preview, NSString *threadId);
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -50,6 +54,10 @@ void SPKDirectInboxMenuSetPreviewProvider(SPKDirectInboxPreviewProvider provider
 /// after it is built. A later call replaces it. Read preferences inside it: it runs
 /// on every long press.
 void SPKDirectInboxMenuSetPreviewDecorator(SPKDirectInboxPreviewDecorator decorator);
+
+/// Registers the handler run when a preview Sparkle supplied is tapped. A later call
+/// replaces it.
+void SPKDirectInboxMenuSetPreviewCommitHandler(SPKDirectInboxPreviewCommitHandler handler);
 
 /// Installs the shared hook. Idempotent, and safe to call before any provider is
 /// registered: with no providers the menu is returned untouched.

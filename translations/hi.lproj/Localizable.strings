@@ -1935,7 +1935,7 @@
 "MESSAGES_MESSAGING_MARK_SEEN_ON_TYPING_HELP" = "जब आप जवाब टाइप करना शुरू करते हैं तो चैट को देखा गया चिह्नित करता है।";
 "MESSAGES_MESSAGING_PREVIEW_LOAD_OLDER_HELP" = "प्रीव्यू में ऊपर स्क्रॉल करने पर पुराने संदेश खुली चैट की तरह Instagram से लाए जाते हैं। बंद होने पर प्रीव्यू केवल वही संदेश दिखाता है जो पहले से आपके डिवाइस पर हैं।";
 "MESSAGES_MESSAGING_PREVIEW_LOAD_OLDER_TITLE" = "पुराने संदेश लोड करें";
-"MESSAGES_MESSAGING_PREVIEW_SCROLL_HELP" = "चैट खोले बिना पिछले संदेश पढ़ने के लिए चैट प्रीव्यू को ऊपर या नीचे खींचें।";
+"MESSAGES_MESSAGING_PREVIEW_SCROLL_HELP" = "चैट खोले बिना पिछले संदेश पढ़ने के लिए चैट प्रीव्यू को ऊपर या नीचे खींचें। स्क्रॉल करने के बाद उस संदेश पर चैट खोलने के लिए इसे टैप करें।";
 "MESSAGES_MESSAGING_PREVIEW_SCROLL_TITLE" = "प्रीव्यू स्क्रॉल करें";
 "MESSAGES_MESSAGING_PREVIEW_SIZE_HELP" = "लंबे समय तक दबाने वाले मेनू में चैट प्रीव्यू की ऊंचाई।";
 "MESSAGES_MESSAGING_PREVIEW_SIZE_LARGE" = "बड़ा";

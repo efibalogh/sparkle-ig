@@ -1935,7 +1935,7 @@
 "MESSAGES_MESSAGING_MARK_SEEN_ON_TYPING_HELP" = "Marchează o conversație ca văzută când începi să scrii un răspuns.";
 "MESSAGES_MESSAGING_PREVIEW_LOAD_OLDER_HELP" = "Când derulezi în sus în previzualizare, mesajele mai vechi sunt încărcate de pe Instagram, ca în conversația deschisă. Când este dezactivat, previzualizarea arată doar mesajele aflate deja pe dispozitiv.";
 "MESSAGES_MESSAGING_PREVIEW_LOAD_OLDER_TITLE" = "Încarcă mesajele mai vechi";
-"MESSAGES_MESSAGING_PREVIEW_SCROLL_HELP" = "Trage previzualizarea conversației în sus sau în jos pentru a citi mesajele anterioare fără a deschide conversația.";
+"MESSAGES_MESSAGING_PREVIEW_SCROLL_HELP" = "Trage previzualizarea conversației în sus sau în jos pentru a citi mesajele anterioare fără a deschide conversația. Atinge-o după derulare pentru a deschide conversația la acel mesaj.";
 "MESSAGES_MESSAGING_PREVIEW_SCROLL_TITLE" = "Derulare previzualizare";
 "MESSAGES_MESSAGING_PREVIEW_SIZE_HELP" = "Înălțimea previzualizării conversației în meniul de apăsare lungă.";
 "MESSAGES_MESSAGING_PREVIEW_SIZE_LARGE" = "Mare";

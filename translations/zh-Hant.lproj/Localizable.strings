@@ -1935,7 +1935,7 @@
 "MESSAGES_MESSAGING_MARK_SEEN_ON_TYPING_HELP" = "當你開始輸入回覆時,將聊天標示為已讀。";
 "MESSAGES_MESSAGING_PREVIEW_LOAD_OLDER_HELP" = "在預覽中向上捲動時，會像在開啟的聊天中一樣從 Instagram 取得較早的訊息。關閉後，預覽只會顯示裝置上已有的訊息。";
 "MESSAGES_MESSAGING_PREVIEW_LOAD_OLDER_TITLE" = "載入較早的訊息";
-"MESSAGES_MESSAGING_PREVIEW_SCROLL_HELP" = "上下拖曳聊天預覽，不必開啟聊天即可閱讀先前的訊息。";
+"MESSAGES_MESSAGING_PREVIEW_SCROLL_HELP" = "上下拖曳聊天預覽，不必開啟聊天即可閱讀先前的訊息。捲動後點一下預覽，即可在該訊息處開啟聊天。";
 "MESSAGES_MESSAGING_PREVIEW_SCROLL_TITLE" = "捲動預覽";
 "MESSAGES_MESSAGING_PREVIEW_SIZE_HELP" = "長按選單中聊天預覽的高度。";
 "MESSAGES_MESSAGING_PREVIEW_SIZE_LARGE" = "大";

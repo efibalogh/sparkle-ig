@@ -1935,7 +1935,7 @@
 "MESSAGES_MESSAGING_MARK_SEEN_ON_TYPING_HELP" = "Pažymi pokalbį kaip matytą, kai pradedate rašyti atsakymą.";
 "MESSAGES_MESSAGING_PREVIEW_LOAD_OLDER_HELP" = "Slenkant peržiūrą aukštyn, senesnės žinutės įkeliamos iš Instagram, kaip atidarytame pokalbyje. Išjungus peržiūroje rodomos tik jau įrenginyje esančios žinutės.";
 "MESSAGES_MESSAGING_PREVIEW_LOAD_OLDER_TITLE" = "Įkelti senesnes žinutes";
-"MESSAGES_MESSAGING_PREVIEW_SCROLL_HELP" = "Vilkite pokalbio peržiūrą aukštyn arba žemyn, kad perskaitytumėte ankstesnes žinutes neatidarę pokalbio.";
+"MESSAGES_MESSAGING_PREVIEW_SCROLL_HELP" = "Vilkite pokalbio peržiūrą aukštyn arba žemyn, kad perskaitytumėte ankstesnes žinutes neatidarę pokalbio. Paslinkę bakstelėkite ją, kad pokalbis būtų atidarytas ties ta žinute.";
 "MESSAGES_MESSAGING_PREVIEW_SCROLL_TITLE" = "Slinkti peržiūrą";
 "MESSAGES_MESSAGING_PREVIEW_SIZE_HELP" = "Pokalbio peržiūros aukštis ilgo paspaudimo meniu.";
 "MESSAGES_MESSAGING_PREVIEW_SIZE_LARGE" = "Didelis";

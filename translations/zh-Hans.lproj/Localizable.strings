@@ -1935,7 +1935,7 @@
 "MESSAGES_MESSAGING_MARK_SEEN_ON_TYPING_HELP" = "在你开始输入回复时将聊天标为已读。";
 "MESSAGES_MESSAGING_PREVIEW_LOAD_OLDER_HELP" = "在预览中向上滚动时，会像在打开的聊天中一样从 Instagram 获取更早的消息。关闭后，预览只显示设备上已有的消息。";
 "MESSAGES_MESSAGING_PREVIEW_LOAD_OLDER_TITLE" = "加载更早的消息";
-"MESSAGES_MESSAGING_PREVIEW_SCROLL_HELP" = "上下拖动聊天预览，无需打开聊天即可阅读之前的消息。";
+"MESSAGES_MESSAGING_PREVIEW_SCROLL_HELP" = "上下拖动聊天预览，无需打开聊天即可阅读之前的消息。滚动后点按预览，即可在该消息处打开聊天。";
 "MESSAGES_MESSAGING_PREVIEW_SCROLL_TITLE" = "滚动预览";
 "MESSAGES_MESSAGING_PREVIEW_SIZE_HELP" = "长按菜单中聊天预览的高度。";
 "MESSAGES_MESSAGING_PREVIEW_SIZE_LARGE" = "大";

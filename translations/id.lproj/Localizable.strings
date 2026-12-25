@@ -1935,7 +1935,7 @@
 "MESSAGES_MESSAGING_MARK_SEEN_ON_TYPING_HELP" = "Menandai obrolan sebagai dilihat saat Anda mulai mengetik balasan.";
 "MESSAGES_MESSAGING_PREVIEW_LOAD_OLDER_HELP" = "Saat Anda menggulir ke atas di pratinjau, pesan lama diambil dari Instagram seperti di obrolan yang terbuka. Jika nonaktif, pratinjau hanya menampilkan pesan yang sudah ada di perangkat Anda.";
 "MESSAGES_MESSAGING_PREVIEW_LOAD_OLDER_TITLE" = "Muat Pesan Lama";
-"MESSAGES_MESSAGING_PREVIEW_SCROLL_HELP" = "Seret pratinjau obrolan ke atas atau bawah untuk membaca pesan sebelumnya tanpa membuka obrolan.";
+"MESSAGES_MESSAGING_PREVIEW_SCROLL_HELP" = "Seret pratinjau obrolan ke atas atau bawah untuk membaca pesan sebelumnya tanpa membuka obrolan. Ketuk setelah menggulir untuk membuka obrolan di pesan tersebut.";
 "MESSAGES_MESSAGING_PREVIEW_SCROLL_TITLE" = "Gulir Pratinjau";
 "MESSAGES_MESSAGING_PREVIEW_SIZE_HELP" = "Seberapa tinggi pratinjau obrolan di menu tekan lama.";
 "MESSAGES_MESSAGING_PREVIEW_SIZE_LARGE" = "Besar";

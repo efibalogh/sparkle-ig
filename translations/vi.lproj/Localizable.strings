@@ -1935,7 +1935,7 @@
 "MESSAGES_MESSAGING_MARK_SEEN_ON_TYPING_HELP" = "Đánh dấu đoạn chat là đã xem khi bạn bắt đầu nhập câu trả lời.";
 "MESSAGES_MESSAGING_PREVIEW_LOAD_OLDER_HELP" = "Khi bạn cuộn lên trong bản xem trước, tin nhắn cũ hơn sẽ được tải từ Instagram, giống như trong cuộc trò chuyện đang mở. Khi tắt, bản xem trước chỉ hiển thị tin nhắn đã có trên thiết bị của bạn.";
 "MESSAGES_MESSAGING_PREVIEW_LOAD_OLDER_TITLE" = "Tải tin nhắn cũ hơn";
-"MESSAGES_MESSAGING_PREVIEW_SCROLL_HELP" = "Kéo bản xem trước cuộc trò chuyện lên hoặc xuống để đọc tin nhắn cũ hơn mà không cần mở cuộc trò chuyện.";
+"MESSAGES_MESSAGING_PREVIEW_SCROLL_HELP" = "Kéo bản xem trước cuộc trò chuyện lên hoặc xuống để đọc tin nhắn cũ hơn mà không cần mở cuộc trò chuyện. Chạm vào bản xem trước sau khi cuộn để mở cuộc trò chuyện tại tin nhắn đó.";
 "MESSAGES_MESSAGING_PREVIEW_SCROLL_TITLE" = "Cuộn bản xem trước";
 "MESSAGES_MESSAGING_PREVIEW_SIZE_HELP" = "Chiều cao của bản xem trước cuộc trò chuyện trong menu nhấn giữ.";
 "MESSAGES_MESSAGING_PREVIEW_SIZE_LARGE" = "Lớn";

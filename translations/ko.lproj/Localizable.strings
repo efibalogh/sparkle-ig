@@ -1935,7 +1935,7 @@
 "MESSAGES_MESSAGING_MARK_SEEN_ON_TYPING_HELP" = "답장 입력을 시작하면 채팅을 읽음으로 표시합니다.";
 "MESSAGES_MESSAGING_PREVIEW_LOAD_OLDER_HELP" = "미리보기에서 위로 스크롤하면 열린 채팅에서처럼 Instagram에서 이전 메시지를 가져옵니다. 끄면 미리보기에 기기에 이미 있는 메시지만 표시됩니다.";
 "MESSAGES_MESSAGING_PREVIEW_LOAD_OLDER_TITLE" = "이전 메시지 불러오기";
-"MESSAGES_MESSAGING_PREVIEW_SCROLL_HELP" = "채팅 미리보기를 위아래로 드래그하면 채팅을 열지 않고 이전 메시지를 읽을 수 있습니다.";
+"MESSAGES_MESSAGING_PREVIEW_SCROLL_HELP" = "채팅 미리보기를 위아래로 드래그하면 채팅을 열지 않고 이전 메시지를 읽을 수 있습니다. 스크롤한 후 탭하면 해당 메시지 위치에서 채팅이 열립니다.";
 "MESSAGES_MESSAGING_PREVIEW_SCROLL_TITLE" = "미리보기 스크롤";
 "MESSAGES_MESSAGING_PREVIEW_SIZE_HELP" = "길게 누르기 메뉴에 표시되는 채팅 미리보기의 높이입니다.";
 "MESSAGES_MESSAGING_PREVIEW_SIZE_LARGE" = "크게";

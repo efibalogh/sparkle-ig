@@ -1935,7 +1935,7 @@
 "MESSAGES_MESSAGING_MARK_SEEN_ON_TYPING_HELP" = "يحدد المحادثة كمشاهدة عند البدء بكتابة رد.";
 "MESSAGES_MESSAGING_PREVIEW_LOAD_OLDER_HELP" = "عند التمرير لأعلى في المعاينة، تُجلب الرسائل الأقدم من Instagram كما في الدردشة المفتوحة. عند الإيقاف، تعرض المعاينة الرسائل الموجودة على جهازك فقط.";
 "MESSAGES_MESSAGING_PREVIEW_LOAD_OLDER_TITLE" = "تحميل الرسائل الأقدم";
-"MESSAGES_MESSAGING_PREVIEW_SCROLL_HELP" = "اسحب معاينة الدردشة لأعلى أو لأسفل لقراءة الرسائل السابقة دون فتح الدردشة.";
+"MESSAGES_MESSAGING_PREVIEW_SCROLL_HELP" = "اسحب معاينة الدردشة لأعلى أو لأسفل لقراءة الرسائل السابقة دون فتح الدردشة. اضغط عليها بعد التمرير لفتح الدردشة عند تلك الرسالة.";
 "MESSAGES_MESSAGING_PREVIEW_SCROLL_TITLE" = "تمرير المعاينة";
 "MESSAGES_MESSAGING_PREVIEW_SIZE_HELP" = "ارتفاع معاينة الدردشة في قائمة الضغط المطوّل.";
 "MESSAGES_MESSAGING_PREVIEW_SIZE_LARGE" = "كبير";

@@ -1935,7 +1935,7 @@
 "MESSAGES_MESSAGING_MARK_SEEN_ON_TYPING_HELP" = "Yanıt yazmaya başladığında sohbeti görüldü olarak işaretler.";
 "MESSAGES_MESSAGING_PREVIEW_LOAD_OLDER_HELP" = "Önizlemede yukarı kaydırdıkça eski mesajlar, açık sohbette olduğu gibi Instagram'dan yüklenir. Kapalıyken önizleme yalnızca cihazında zaten bulunan mesajları gösterir.";
 "MESSAGES_MESSAGING_PREVIEW_LOAD_OLDER_TITLE" = "Eski Mesajları Yükle";
-"MESSAGES_MESSAGING_PREVIEW_SCROLL_HELP" = "Sohbeti açmadan önceki mesajları okumak için sohbet önizlemesini yukarı veya aşağı sürükle.";
+"MESSAGES_MESSAGING_PREVIEW_SCROLL_HELP" = "Sohbeti açmadan önceki mesajları okumak için sohbet önizlemesini yukarı veya aşağı sürükle. Kaydırdıktan sonra dokunarak sohbeti o mesajda aç.";
 "MESSAGES_MESSAGING_PREVIEW_SCROLL_TITLE" = "Önizlemeyi Kaydır";
 "MESSAGES_MESSAGING_PREVIEW_SIZE_HELP" = "Uzun basma menüsündeki sohbet önizlemesinin yüksekliği.";
 "MESSAGES_MESSAGING_PREVIEW_SIZE_LARGE" = "Büyük";

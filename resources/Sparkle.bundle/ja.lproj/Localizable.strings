@@ -1935,7 +1935,7 @@
 "MESSAGES_MESSAGING_MARK_SEEN_ON_TYPING_HELP" = "返信の入力を始めるとチャットを既読にします。";
 "MESSAGES_MESSAGING_PREVIEW_LOAD_OLDER_HELP" = "プレビューを上にスクロールすると、開いたチャットと同じようにInstagramから以前のメッセージを取得します。オフにすると、プレビューにはデバイスにあるメッセージだけが表示されます。";
 "MESSAGES_MESSAGING_PREVIEW_LOAD_OLDER_TITLE" = "以前のメッセージを読み込む";
-"MESSAGES_MESSAGING_PREVIEW_SCROLL_HELP" = "チャットのプレビューを上下にドラッグすると、チャットを開かずに以前のメッセージを読めます。";
+"MESSAGES_MESSAGING_PREVIEW_SCROLL_HELP" = "チャットのプレビューを上下にドラッグすると、チャットを開かずに以前のメッセージを読めます。スクロールしたあとにタップすると、そのメッセージの位置でチャットが開きます。";
 "MESSAGES_MESSAGING_PREVIEW_SCROLL_TITLE" = "プレビューをスクロール";
 "MESSAGES_MESSAGING_PREVIEW_SIZE_HELP" = "長押しメニューに表示されるチャットプレビューの高さです。";
 "MESSAGES_MESSAGING_PREVIEW_SIZE_LARGE" = "大";

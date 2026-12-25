@@ -1935,7 +1935,7 @@
 "MESSAGES_MESSAGING_MARK_SEEN_ON_TYPING_HELP" = "ทำเครื่องหมายแชทว่าเห็นแล้วเมื่อคุณเริ่มพิมพ์คำตอบ";
 "MESSAGES_MESSAGING_PREVIEW_LOAD_OLDER_HELP" = "เมื่อเลื่อนขึ้นในตัวอย่าง ข้อความเก่าจะถูกโหลดจาก Instagram เหมือนในแชทที่เปิดอยู่ หากปิด ตัวอย่างจะแสดงเฉพาะข้อความที่อยู่ในอุปกรณ์ของคุณแล้ว";
 "MESSAGES_MESSAGING_PREVIEW_LOAD_OLDER_TITLE" = "โหลดข้อความเก่า";
-"MESSAGES_MESSAGING_PREVIEW_SCROLL_HELP" = "ลากตัวอย่างแชทขึ้นหรือลงเพื่ออ่านข้อความก่อนหน้าโดยไม่ต้องเปิดแชท";
+"MESSAGES_MESSAGING_PREVIEW_SCROLL_HELP" = "ลากตัวอย่างแชทขึ้นหรือลงเพื่ออ่านข้อความก่อนหน้าโดยไม่ต้องเปิดแชท แตะหลังจากเลื่อนเพื่อเปิดแชทที่ข้อความนั้น";
 "MESSAGES_MESSAGING_PREVIEW_SCROLL_TITLE" = "เลื่อนตัวอย่าง";
 "MESSAGES_MESSAGING_PREVIEW_SIZE_HELP" = "ความสูงของตัวอย่างแชทในเมนูกดค้าง";
 "MESSAGES_MESSAGING_PREVIEW_SIZE_LARGE" = "ใหญ่";
