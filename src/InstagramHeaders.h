@@ -526,6 +526,7 @@
 // notification that arrives while the app is in the foreground; it recognizes only
 // its own, so anything else is presented as nothing at all.
 @interface IGAppCoordinator : NSObject
++ (instancetype)sharedInstance;
 - (void)userNotificationCenter:(id)center willPresentNotification:(id)notification withCompletionHandler:(id)handler;
 - (BOOL)application:(id)application openURL:(NSURL *)url options:(id)options;
 - (void)scene:(id)scene willConnectToSession:(id)session options:(id)options window:(id)window;
@@ -1104,6 +1105,7 @@
 @end
 
 @interface IGMainAppSurfaceIntent : NSObject
++ (id)timeline;
 - (id)tabStringFromSurfaceIntent;
 @end
 
@@ -1439,6 +1441,7 @@ typedef FLEXAlertAction *_Nonnull (^FLEXAlertActionHandler)(void (^handler)(NSAr
 @end
 
 @interface IGAccountSwitcher : NSObject
+- (BOOL)canSwitchAccounts;
 - (long long)switchToUser:(id)user destinationAppSurface:(id)surface destinationURL:(id)url entryPoint:(long long)point loggingData:(id)data;
 - (long long)switchToUserWithPK:(id)pk destinationAppSurface:(id)surface destinationURL:(id)url entryPoint:(long long)point loggingData:(id)data;
 @end

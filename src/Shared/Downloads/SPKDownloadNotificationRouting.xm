@@ -3,11 +3,12 @@
 #import <objc/runtime.h>
 
 #import "../../Utils.h"
+#import "../Messages/SPKPresenceNotificationRouting.h"
 #import "SPKDownloadBackgroundKeeper.h"
 #import "SPKDownloadService.h"
 
 // Tapping the "Downloads finished" notification has to open Sparkle's download
-// history, and the only callback that reports the tap is
+// history, tapping an activity notification has to open its chat, and the only callback that reports the tap is
 // -userNotificationCenter:didReceiveNotificationResponse:withCompletionHandler:
 // on Instagram's own notification delegate. That delegate is an Instagram class
 // whose name changes between versions, so it is reached through the setter that
@@ -15,8 +16,6 @@
 // swizzled once, and everything that is not ours is passed straight through.
 
 extern "C" NSString *const kSPKDownloadFinishedNotificationMarker;
-
-static IMP spk_originalDidReceiveResponse = NULL;
 
 static BOOL SPKResponseIsDownloadFinished(UNNotificationResponse *response) {
     if (![response isKindOfClass:UNNotificationResponse.class])
@@ -45,34 +44,28 @@ static void SPKOpenDownloadsForNotification(void) {
                                                                       }];
 }
 
-static void spk_didReceiveNotificationResponse(id self,
-                                               SEL _cmd,
-                                               UNUserNotificationCenter *center,
-                                               UNNotificationResponse *response,
-                                               void (^completionHandler)(void)) {
+typedef void (*SPKDidReceiveResponseIMP)(id, SEL, UNUserNotificationCenter *, UNNotificationResponse *, void (^)(void));
+
+// Returns YES when the tapped notification was one of Sparkle's and has been handled.
+static BOOL SPKHandleNotificationResponse(UNNotificationResponse *response) {
     if (SPKResponseIsDownloadFinished(response)) {
         SPKOpenDownloadsForNotification();
-        if (completionHandler)
-            completionHandler();
-        return;
+        return YES;
     }
-    if (spk_originalDidReceiveResponse) {
-        ((void (*)(id, SEL, UNUserNotificationCenter *, UNNotificationResponse *, void (^)(void)))spk_originalDidReceiveResponse)(self, _cmd, center, response, completionHandler);
-        return;
-    }
-    // Instagram's delegate did not implement the callback, so nothing else is
-    // waiting on it; the contract still has to be satisfied.
-    if (completionHandler)
-        completionHandler();
+    if (![response isKindOfClass:UNNotificationResponse.class])
+        return NO;
+    return SPKPresenceHandleNotificationTap(response.notification.request.content.userInfo);
 }
 
 static void SPKInstallResponseHookOnDelegate(id delegate) {
     if (!delegate)
         return;
     static NSHashTable *hookedClasses = nil;
+    static NSMutableSet<NSValue *> *installedIMPs = nil;
     static dispatch_once_t once;
     dispatch_once(&once, ^{
         hookedClasses = [NSHashTable hashTableWithOptions:NSPointerFunctionsOpaqueMemory | NSPointerFunctionsOpaquePersonality];
+        installedIMPs = [NSMutableSet set];
     });
     Class cls = object_getClass(delegate);
     if (!cls)
@@ -81,14 +74,31 @@ static void SPKInstallResponseHookOnDelegate(id delegate) {
         if ([hookedClasses containsObject:cls])
             return;
         [hookedClasses addObject:cls];
-    }
 
-    SEL selector = @selector(userNotificationCenter:didReceiveNotificationResponse:withCompletionHandler:);
-    Method existing = class_getInstanceMethod(cls, selector);
-    if (existing) {
-        spk_originalDidReceiveResponse = method_setImplementation(existing, (IMP)spk_didReceiveNotificationResponse);
-    } else {
-        class_addMethod(cls, selector, (IMP)spk_didReceiveNotificationResponse, "v@:@@@?");
+        SEL selector = @selector(userNotificationCenter:didReceiveNotificationResponse:withCompletionHandler:);
+        Method existing = class_getInstanceMethod(cls, selector);
+        // Inherited from a class that is already hooked.
+        if (existing && [installedIMPs containsObject:[NSValue valueWithPointer:(const void *)method_getImplementation(existing)]])
+            return;
+
+        // Each class keeps its own original, so hooking a second delegate class
+        // cannot redirect the first one's calls.
+        SPKDidReceiveResponseIMP original = existing ? (SPKDidReceiveResponseIMP)method_getImplementation(existing) : NULL;
+        IMP replacement = imp_implementationWithBlock(^(id receiver, UNUserNotificationCenter *center, UNNotificationResponse *response, void (^completionHandler)(void)) {
+            if (!SPKHandleNotificationResponse(response) && original) {
+                original(receiver, selector, center, response, completionHandler);
+                return;
+            }
+            // Either handled here, or Instagram's delegate never implemented the
+            // callback; the contract still has to be satisfied.
+            if (completionHandler)
+                completionHandler();
+        });
+        [installedIMPs addObject:[NSValue valueWithPointer:(const void *)replacement]];
+        if (existing)
+            method_setImplementation(existing, replacement);
+        else
+            class_addMethod(cls, selector, replacement, "v@:@@@?");
     }
     SPKLog(@"Downloads", @"notification response routing installed on %@", NSStringFromClass(cls));
 }

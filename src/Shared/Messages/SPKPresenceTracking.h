@@ -67,7 +67,10 @@ void SPKPresenceHandleUpdate(NSString *_Nullable pk, BOOL isActive, double lastA
 ///
 /// Only the start of a burst is surfaced. The end of one is either a sent message
 /// or a timeout, neither of which is worth a notification.
-void SPKPresenceHandleTypingSnapshot(NSDictionary<NSString *, NSDictionary *> *_Nullable activeByThreadAndPK);
+///
+/// `accountPK` is the signed-in account the snapshot belongs to: each has its own typing
+/// service, and inactive ones keep receiving. Nil falls back to the active account.
+void SPKPresenceHandleTypingSnapshot(NSDictionary<NSString *, NSDictionary *> *_Nullable activeByThreadAndPK, NSString *_Nullable accountPK);
 
 /// Called after Instagram applies a batch of Direct cache updates. Extracts remote
 /// seen-watermark advances and only surfaces one when the cursor crossed a message

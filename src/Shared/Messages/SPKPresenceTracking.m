@@ -13,6 +13,7 @@
 #import "SPKDirectSeenContext.h"
 #import "../../Features/Messages/AccurateActiveStatus.h"
 #import "SPKDirectUserResolver.h"
+#import "SPKPresenceNotificationRouting.h"
 
 #import "../../InstagramHeaders.h"
 #import "../Account/SPKAccountManager.h"
@@ -60,8 +61,10 @@ static const NSTimeInterval kSPKPresenceReadCooldown = 5.0;
 // Set when the hook installs and refreshed on foreground, since both are followed by
 // a replay of already-known state.
 static NSTimeInterval SPKPresenceStreamStartedAt = 0;
-static __weak id sSPKPresenceDirectApplicator = nil;
-static NSString *sSPKPresenceDirectApplicatorOwnerPK = nil;
+// Every signed-in account keeps its own Direct connection, so events and thread data
+// for an inactive account arrive alongside the active one's. Keyed by account pk.
+// Guarded by @synchronized on the presence queue object.
+static NSMapTable<NSString *, id> *sSPKPresenceDirectApplicators = nil;
 
 void SPKPresenceNoteStreamStarted(void) {
     SPKPresenceStreamStartedAt = [NSDate date].timeIntervalSince1970;
@@ -225,18 +228,24 @@ void SPKPresenceRequestNotificationAuthorization(void) {
 // only posted when it is not: filing a second copy of something the user just watched
 // slide across the screen only clutters Notification Center. There is no background
 // keepalive, so this covers the window before iOS suspends IG rather than indefinitely.
+//
+// `threadID` is what a tap opens and what clears the notification once that chat is
+// read. `ownerPK` is the account the event reached, or nil for the active one. `isGroup` only decides whether it is stacked under the chat.
 static void SPKPresencePostLocalNotification(NSString *title,
                                              NSString *subtitle,
                                              NSString *body,
-                                             NSString *threadID) {
+                                             NSString *pk,
+                                             NSString *threadID,
+                                             NSString *ownerPK,
+                                             BOOL isGroup) {
     UNMutableNotificationContent *content = [UNMutableNotificationContent new];
     content.title = title;
     if (subtitle.length > 0)
         content.subtitle = subtitle;
     content.body = body ?: @"";
-    content.userInfo = @{kSPKPresenceNotificationMarker : @YES};
+    content.userInfo = SPKPresenceNotificationUserInfo(pk, threadID, ownerPK);
     content.sound = UNNotificationSound.defaultSound;
-    if (threadID.length > 0)
+    if (isGroup && threadID.length > 0)
         content.threadIdentifier = threadID;
 
     UNNotificationRequest *request = [UNNotificationRequest requestWithIdentifier:[NSUUID UUID].UUIDString
@@ -250,7 +259,9 @@ static void SPKPresencePostLocalNotification(NSString *title,
                                                         }];
 }
 
+static id SPKPresenceApplicatorForAccount(NSString *ownerPK);
 static BOOL SPKPresenceUserMuted(NSString *pk);
+static NSString *SPKPresenceOneToOneThreadID(NSString *pk);
 
 // Muting is a statement about not hearing from someone, so it silences every kind of
 // activity alert: the thread an event came from being muted, or the user's own 1:1
@@ -275,13 +286,13 @@ static NSString *SPKPresenceGroupName(SPKDirectThreadContext *context) {
     return name.length > 0 ? name : SPKL(@"MESSAGES_ACTIVITY_GROUP_CHAT_FALLBACK_NAME");
 }
 
-static void SPKPresenceNotifyTyping(NSString *pk, NSString *threadID) {
+static void SPKPresenceNotifyTyping(NSString *pk, NSString *threadID, NSString *ownerPK) {
     NSString *pillTitle = [NSString stringWithFormat:SPKL(@"MESSAGES_ACTIVITY_TYPING_PILL_TITLE"), SPKPresenceDisplayNameForPK(pk)];
     NSString *name = SPKPresenceNotificationNameForPK(pk);
     NSString *body = SPKL(@"MESSAGES_ACTIVITY_TYPING_NOTIFICATION_BODY");
 
     dispatch_async(dispatch_get_main_queue(), ^{
-        SPKPresenceResolveThreadContext(threadID, nil, ^(SPKDirectThreadContext *context) {
+        SPKPresenceResolveThreadContext(threadID, SPKPresenceApplicatorForAccount(ownerPK), ^(SPKDirectThreadContext *context) {
             if (SPKPresenceMutedDrop(context, pk, @"typing"))
                 return;
             NSString *groupName = SPKPresenceGroupName(context);
@@ -290,12 +301,12 @@ static void SPKPresenceNotifyTyping(NSString *pk, NSString *threadID) {
                 return;
             }
             if ([SPKUtils getBoolPref:kSPKPresenceMirrorKey])
-                SPKPresencePostLocalNotification(name, groupName, body, context.isGroup ? threadID : nil);
+                SPKPresencePostLocalNotification(name, groupName, body, pk, threadID, ownerPK, context.isGroup);
         });
     });
 }
 
-static void SPKPresenceNotifyRead(NSString *pk, NSString *threadID, id applicator) {
+static void SPKPresenceNotifyRead(NSString *pk, NSString *threadID, NSString *ownerPK, id applicator) {
     NSString *pillTitle = [NSString stringWithFormat:SPKL(@"MESSAGES_ACTIVITY_READ_PILL_TITLE"), SPKPresenceDisplayNameForPK(pk)];
     NSString *name = SPKPresenceNotificationNameForPK(pk);
 
@@ -309,7 +320,7 @@ static void SPKPresenceNotifyRead(NSString *pk, NSString *threadID, id applicato
                 return;
             }
             if ([SPKUtils getBoolPref:kSPKPresenceMirrorKey])
-                SPKPresencePostLocalNotification(name, groupName, SPKL(@"MESSAGES_ACTIVITY_READ_NOTIFICATION_BODY"), context.isGroup ? threadID : nil);
+                SPKPresencePostLocalNotification(name, groupName, SPKL(@"MESSAGES_ACTIVITY_READ_NOTIFICATION_BODY"), pk, threadID, ownerPK, context.isGroup);
         });
     });
 }
@@ -331,7 +342,7 @@ static void SPKPresenceNotify(NSString *pk, BOOL isActive) {
             return;
         }
         if ([SPKUtils getBoolPref:kSPKPresenceMirrorKey])
-            SPKPresencePostLocalNotification(name, nil, body, nil);
+            SPKPresencePostLocalNotification(name, nil, body, pk, SPKPresenceOneToOneThreadID(pk), nil, NO);
     });
 }
 
@@ -611,14 +622,17 @@ void SPKPresenceHandleUpdate(NSString *pk, BOOL isActive, __unused double lastAc
 
 // Runs on every rewrite of the typing dictionary, which is frequent, so the cheap
 // pref checks come before the queue hop.
-void SPKPresenceHandleTypingSnapshot(NSDictionary<NSString *, NSDictionary *> *activeByThreadAndPK) {
+void SPKPresenceHandleTypingSnapshot(NSDictionary<NSString *, NSDictionary *> *activeByThreadAndPK, NSString *accountPK) {
     if (!SPKPresenceNotificationsEnabled())
         return;
     if (![SPKUtils getBoolPref:kSPKPresenceNotifyTypingKey])
         return;
 
     NSDictionary *snapshot = [activeByThreadAndPK isKindOfClass:NSDictionary.class] ? [activeByThreadAndPK copy] : @{};
-    NSString *currentPK = [SPKUtils currentUserPK];
+    NSString *ownerPK = accountPK.length > 0 ? [accountPK copy] : [SPKUtils currentUserPK];
+    // A snapshot only speaks for its own account, so it must not end or repeat a burst
+    // that another account is tracking.
+    NSString *ownerPrefix = [NSString stringWithFormat:@"%@|", ownerPK ?: @""];
 
     dispatch_async(SPKPresenceQueue(), ^{
         NSMutableDictionary *states = SPKPresenceTypingStates();
@@ -627,13 +641,14 @@ void SPKPresenceHandleTypingSnapshot(NSDictionary<NSString *, NSDictionary *> *a
         // stopped. Clearing them here is what lets their next burst read as a rising
         // edge instead of a repeat.
         for (NSString *known in states.allKeys) {
-            if (snapshot[known] == nil)
+            if ([known hasPrefix:ownerPrefix] && snapshot[[known substringFromIndex:ownerPrefix.length]] == nil)
                 [states removeObjectForKey:known];
         }
 
-        [snapshot enumerateKeysAndObjectsUsingBlock:^(NSString *eventKey, NSDictionary *event, __unused BOOL *stop) {
+        [snapshot enumerateKeysAndObjectsUsingBlock:^(NSString *snapshotKey, NSDictionary *event, __unused BOOL *stop) {
             if (![event isKindOfClass:NSDictionary.class])
                 return;
+            NSString *eventKey = [ownerPrefix stringByAppendingString:snapshotKey];
             NSString *pk = SPKStringFromValue(event[@"pk"]);
             NSString *threadID = SPKStringFromValue(event[@"threadId"]);
             NSDate *sentDate = [event[@"sentDate"] isKindOfClass:NSDate.class] ? event[@"sentDate"] : nil;
@@ -641,7 +656,7 @@ void SPKPresenceHandleTypingSnapshot(NSDictionary<NSString *, NSDictionary *> *a
                 return;
             // Your own outgoing typing status is written into the same store as
             // everyone else's, so it arrives here too.
-            if (currentPK.length > 0 && [pk isEqualToString:currentPK])
+            if (ownerPK.length > 0 && [pk isEqualToString:ownerPK])
                 return;
             if (!SPKPresenceAppliesToUser(pk))
                 return;
@@ -680,8 +695,8 @@ void SPKPresenceHandleTypingSnapshot(NSDictionary<NSString *, NSDictionary *> *a
                 return;
             }
             times[eventKey] = @(now);
-            SPKLog(@"Presence", @"[Sparkle Presence] typing notify pk=%@ thread=%@", pk, threadID ?: @"unknown");
-            SPKPresenceNotifyTyping(pk, threadID);
+            SPKLog(@"Presence", @"[Sparkle Presence] typing notify pk=%@ thread=%@ owner=%@", pk, threadID ?: @"unknown", ownerPK ?: @"unknown");
+            SPKPresenceNotifyTyping(pk, threadID, ownerPK);
         }];
     });
 }
@@ -775,39 +790,43 @@ static id SPKPresenceThreadClientState(id cache, NSString *threadID) {
     return states[threadID] ?: states[@(threadID.longLongValue)];
 }
 
+static id SPKPresenceApplicatorForAccount(NSString *ownerPK) {
+    if (ownerPK.length == 0)
+        return nil;
+    @synchronized(SPKPresenceQueue()) {
+        return [sSPKPresenceDirectApplicators objectForKey:ownerPK];
+    }
+}
+
 // Direct's cache for the active account: the one behind the applicator that last
 // delivered thread updates when it belongs to that account, else the session's own.
 static id SPKPresenceCurrentDirectCache(id applicator) {
-    id resolvedApplicator = applicator;
-    if (!resolvedApplicator) {
-        @synchronized(SPKPresenceQueue()) {
-            NSString *currentPK = [SPKUtils currentUserPK];
-            if (currentPK.length > 0 && [currentPK isEqualToString:sSPKPresenceDirectApplicatorOwnerPK])
-                resolvedApplicator = sSPKPresenceDirectApplicator;
-        }
-    }
+    id resolvedApplicator = applicator ?: SPKPresenceApplicatorForAccount([SPKUtils currentUserPK]);
     return SPKPresenceDirectCacheFromApplicator(resolvedApplicator) ?: SPKPresenceDirectCacheFromActiveSession();
 }
 
 // Instagram has no "mute a person", only "mute a chat", so muting someone means
 // muting your 1:1 with them. Instagram has no user-to-thread index either, so the
 // answer comes from one pass over the threads Direct holds in memory, building a map
-// of every 1:1 partner's mute state. It runs only when an alert is about to be
+// of every 1:1 partner's mute state and thread id. It runs only when an alert is about to be
 // shown and is reused briefly, so a muted user who keeps flapping does not trigger
 // a fresh pass each time. A user whose 1:1 is not in memory reads as not muted.
 static const NSTimeInterval kSPKPresenceMuteMapTTL = 30.0;
 
-static BOOL SPKPresenceUserMuted(NSString *pk) {
+static NSString *const kSPKPresenceOneToOneMutedKey = @"muted";
+static NSString *const kSPKPresenceOneToOneThreadIDKey = @"threadId";
+
+static NSDictionary *SPKPresenceOneToOneInfo(NSString *pk) {
     if (pk.length == 0)
-        return NO;
-    static NSDictionary<NSString *, NSNumber *> *muteMap = nil;
+        return nil;
+    static NSDictionary<NSString *, NSDictionary *> *muteMap = nil;
     static NSString *muteMapOwner = nil;
     static NSTimeInterval muteMapBuiltAt = 0;
 
     NSString *currentPK = [SPKUtils currentUserPK] ?: @"";
     NSTimeInterval now = NSDate.date.timeIntervalSince1970;
     if (!muteMap || ![muteMapOwner isEqualToString:currentPK] || now - muteMapBuiltAt > kSPKPresenceMuteMapTTL) {
-        NSMutableDictionary<NSString *, NSNumber *> *map = [NSMutableDictionary dictionary];
+        NSMutableDictionary<NSString *, NSDictionary *> *map = [NSMutableDictionary dictionary];
         NSDictionary *threads = SPKPresencePublishedThreads(SPKPresenceCurrentDirectCache(nil));
         for (id thread in threads.allValues) {
             SPKDirectThreadContext *context = SPKDirectThreadContextFromSource(thread);
@@ -827,18 +846,27 @@ static BOOL SPKPresenceUserMuted(NSString *pk) {
             // A partner can appear in more than one 1:1 (a request and the accepted
             // chat); any one of them being muted counts.
             if (context.isMuted || map[partner] == nil)
-                map[partner] = @(context.isMuted);
+                map[partner] = @{kSPKPresenceOneToOneMutedKey : @(context.isMuted),
+                                 kSPKPresenceOneToOneThreadIDKey : context.threadId ?: @""};
         }
         muteMap = [map copy];
         muteMapOwner = [currentPK copy];
         muteMapBuiltAt = now;
         SPKLog(@"Presence", @"[Sparkle Presence] mute map rebuilt threads=%lu oneToOnes=%lu muted=%lu",
                (unsigned long)threads.count, (unsigned long)map.count,
-               (unsigned long)[map keysOfEntriesPassingTest:^BOOL(__unused id key, NSNumber *value, __unused BOOL *stop) {
-                   return value.boolValue;
+               (unsigned long)[map keysOfEntriesPassingTest:^BOOL(__unused id key, NSDictionary *value, __unused BOOL *stop) {
+                   return [value[kSPKPresenceOneToOneMutedKey] boolValue];
                }].count);
     }
-    return [muteMap[pk] boolValue];
+    return muteMap[pk];
+}
+
+static BOOL SPKPresenceUserMuted(NSString *pk) {
+    return [SPKPresenceOneToOneInfo(pk)[kSPKPresenceOneToOneMutedKey] boolValue];
+}
+
+static NSString *SPKPresenceOneToOneThreadID(NSString *pk) {
+    return SPKPresenceOneToOneInfo(pk)[kSPKPresenceOneToOneThreadIDKey];
 }
 
 // Group-aware activity copy and the mute check are resolved only when an event is
@@ -1128,8 +1156,9 @@ static BOOL SPKPresenceCursorCrossedOwnerMessage(id applicator,
 void SPKPresenceHandleDirectThreadUpdates(id applicator, id updates, NSString *ownerPK) {
     if (applicator && ownerPK.length > 0) {
         @synchronized(SPKPresenceQueue()) {
-            sSPKPresenceDirectApplicator = applicator;
-            sSPKPresenceDirectApplicatorOwnerPK = [ownerPK copy];
+            if (!sSPKPresenceDirectApplicators)
+                sSPKPresenceDirectApplicators = [NSMapTable strongToWeakObjectsMapTable];
+            [sSPKPresenceDirectApplicators setObject:applicator forKey:[ownerPK copy]];
         }
     }
     if (!SPKPresenceNotificationsEnabled() || ownerPK.length == 0)
@@ -1215,7 +1244,7 @@ void SPKPresenceHandleDirectThreadUpdates(id applicator, id updates, NSString *o
             }
             times[cursorKey] = @(now);
             SPKLog(@"Presence", @"[Sparkle Presence] read notify thread=%@ reader=%@ message=%@", threadID, readerPK, messageID);
-            SPKPresenceNotifyRead(readerPK, threadID, applicator);
+            SPKPresenceNotifyRead(readerPK, threadID, ownerPK, applicator);
         }
     });
 }

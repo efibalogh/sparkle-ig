@@ -203,6 +203,12 @@ void SPKInstallLaunchCriticalHooks(void) {
     // Installed first so requests made during startup are recorded. A no-op
     // unless recording is on.
     SPK_INSTALL(SPKNetworkInterceptorInstallIfEnabled);
+    // A tapped notification can be what launches Instagram, and the tap is delivered
+    // before any surface timer fires. Installed regardless of the toggles: a
+    // notification posted before the user turned them off can still be tapped.
+    SPK_INSTALL(SPKInstallDownloadNotificationRoutingHooks);
+    // That tap can also switch accounts, which the per-account state has to follow.
+    SPK_INSTALL(SPKInstallAccountSwitchHooksIfNeeded);
     // The presence scheduler is constructed while Instagram builds the user
     // session. Installing this with the delayed Messages surface misses that
     // one-time initializer, leaving the configured refresh interval inert.
@@ -428,13 +434,9 @@ void SPKInstallGeneralUIHooksIfNeeded(void) {
     [SPKLanguagePackUpdater checkForUpdatesIfDue];
     // Not a hook either: offers a newer Sparkle once launch settles, refreshing the feed when due.
     [SPKUpdateChecker scheduleLaunchCheck];
-    SPK_INSTALL(SPKInstallAccountSwitchHooksIfNeeded);
     SPK_INSTALL(SPKInstallTweakGeneralUIHooksIfNeeded);
     // Not a hook: shows the floating debug button from Tools > Diagnostics.
     SPK_INSTALL(SPKInstallDebugButtonIfEnabled);
-    // Installed regardless of the toggle: a notification posted before the user
-    // turned it off can still be tapped afterwards.
-    SPK_INSTALL(SPKInstallDownloadNotificationRoutingHooks);
     SPK_INSTALL(SPKInstallSharedLinkCleanupHooksIfEnabled);
     // Installed regardless of the setting: the mode is read on every browser launch.
     SPK_INSTALL(SPKInstallBrowserLinkRoutingHooksIfNeeded);
