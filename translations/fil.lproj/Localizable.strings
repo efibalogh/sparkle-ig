@@ -2170,6 +2170,11 @@
 "PROFILE_TABS_GRID_FILTER_POSTS_ONLY_OPTION" = "Mga Post Lang";
 "PROFILE_TABS_GRID_FILTER_TITLE" = "Filter ng Tab ng Post";
 "PROFILE_TABS_HEADER" = "Mga Tab";
+"PROFILE_TABS_JUST_WATCHED_HELP" = "Kapag nagbukas ka ng profile mula sa isang reel, may button sa tab ng Reels nito na pumupunta sa reel na iyon, kahit luma na ito. Ang mga account na mayroon nang ganitong button mula sa Instagram ay mananatili sa sariling bersyon ng Instagram, kahit naka-off ito. I-reopen ang profile para mailapat.";
+"PROFILE_TABS_JUST_WATCHED_LOAD_FAILED_TOAST" = "Hindi makapag-load ng higit pang reel";
+"PROFILE_TABS_JUST_WATCHED_NOT_FOUND_TOAST" = "Hindi nahanap ang reel sa profile na ito";
+"PROFILE_TABS_JUST_WATCHED_PROVIDED_SUBTITLE" = "Ibinibigay ng Instagram sa account na ito";
+"PROFILE_TABS_JUST_WATCHED_TITLE" = "Pumunta sa Kakapanood na Reel";
 "PROFILE_TABS_REELS_SORT_HELP" = "Kinokontrol ang chevron sa tab ng Reels na nagsasaayos ng mga reel ng profile ayon sa pinakamaraming view. Ino-on at ino-off ito ng Instagram para sa account mo paminsan-minsan. Sa Naka-on, nananatili ito; sa Naka-off, tinatanggal sa bawat profile; sa Karaniwan, nasa Instagram ang pagpili. May mga profile na hindi ito nakukuha kahit naka-Naka-on. I-reopen ang profile para mailapat.";
 "PROFILE_TABS_REELS_SORT_TITLE" = "Pagsunod ng Tab ng Reels";
 "PROFILE_TABS_SAVED_TAB_HELP" = "Idinaragdag ang mga naka-save mong collection bilang tab sa sarili mong profile. I-refresh ang profile mo para mag-apply.";

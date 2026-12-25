@@ -2170,6 +2170,11 @@
 "PROFILE_TABS_GRID_FILTER_POSTS_ONLY_OPTION" = "Chỉ bài viết";
 "PROFILE_TABS_GRID_FILTER_TITLE" = "Bộ lọc tab bài viết";
 "PROFILE_TABS_HEADER" = "Tab";
+"PROFILE_TABS_JUST_WATCHED_HELP" = "Khi bạn mở hồ sơ từ một reel, tab Reels sẽ hiện nút chuyển đến reel đó, kể cả khi reel đã cũ. Các tài khoản đã được Instagram cung cấp nút này vẫn dùng phiên bản của chính Instagram, kể cả khi tùy chọn này tắt. Mở lại hồ sơ để áp dụng.";
+"PROFILE_TABS_JUST_WATCHED_LOAD_FAILED_TOAST" = "Không thể tải thêm reel";
+"PROFILE_TABS_JUST_WATCHED_NOT_FOUND_TOAST" = "Không tìm thấy reel trên hồ sơ này";
+"PROFILE_TABS_JUST_WATCHED_PROVIDED_SUBTITLE" = "Do Instagram cung cấp trên tài khoản này";
+"PROFILE_TABS_JUST_WATCHED_TITLE" = "Chuyển đến reel vừa xem";
 "PROFILE_TABS_REELS_SORT_HELP" = "Điều khiển mũi tên trên tab Reels để sắp xếp reel của hồ sơ theo lượt xem nhiều nhất. Instagram bật và tắt tính năng này cho tài khoản của bạn theo thời gian. Khi Bật thì giữ bật, khi Tắt thì gỡ khỏi mọi hồ sơ, còn khi Mặc định thì Instagram quyết định. Một số hồ sơ không bao giờ nhận được tính năng này, kể cả khi Bật. Mở lại hồ sơ để áp dụng.";
 "PROFILE_TABS_REELS_SORT_TITLE" = "Sắp xếp tab Reels";
 "PROFILE_TABS_SAVED_TAB_HELP" = "Thêm các bộ sưu tập đã lưu của bạn thành một tab trên trang cá nhân. Làm mới trang cá nhân để áp dụng.";

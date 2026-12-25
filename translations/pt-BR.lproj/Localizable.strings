@@ -2170,6 +2170,11 @@
 "PROFILE_TABS_GRID_FILTER_POSTS_ONLY_OPTION" = "Só publicações";
 "PROFILE_TABS_GRID_FILTER_TITLE" = "Filtro da aba de publicações";
 "PROFILE_TABS_HEADER" = "Abas";
+"PROFILE_TABS_JUST_WATCHED_HELP" = "Quando você abre um perfil a partir de um reel, a aba Reels mostra um botão que leva até esse reel, mesmo que seja antigo. Contas que já recebem esse botão do Instagram mantêm a versão do próprio Instagram, mesmo com esta opção desativada. Reabra um perfil para aplicar.";
+"PROFILE_TABS_JUST_WATCHED_LOAD_FAILED_TOAST" = "Não foi possível carregar mais reels";
+"PROFILE_TABS_JUST_WATCHED_NOT_FOUND_TOAST" = "Reel não encontrado neste perfil";
+"PROFILE_TABS_JUST_WATCHED_PROVIDED_SUBTITLE" = "Fornecido pelo Instagram nesta conta";
+"PROFILE_TABS_JUST_WATCHED_TITLE" = "Ir para o reel que você acabou de ver";
 "PROFILE_TABS_REELS_SORT_HELP" = "Controla o chevron na aba Reels que ordena os reels de um perfil pelos mais vistos. O Instagram liga e desliga isso para sua conta ao longo do tempo. Com Ativado fica ativo, com Desativado é removido de todos os perfis, com Padrão a escolha fica com o Instagram. Alguns perfis nunca recebem, mesmo com Ativado. Reabra um perfil para aplicar.";
 "PROFILE_TABS_REELS_SORT_TITLE" = "Ordenação da aba Reels";
 "PROFILE_TABS_SAVED_TAB_HELP" = "Adiciona suas coleções salvas como uma aba no seu próprio perfil. Atualize seu perfil para aplicar.";

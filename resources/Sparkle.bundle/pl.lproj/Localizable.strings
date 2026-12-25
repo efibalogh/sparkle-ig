@@ -2170,6 +2170,11 @@
 "PROFILE_TABS_GRID_FILTER_POSTS_ONLY_OPTION" = "Tylko posty";
 "PROFILE_TABS_GRID_FILTER_TITLE" = "Filtr zakładki postów";
 "PROFILE_TABS_HEADER" = "Karty";
+"PROFILE_TABS_JUST_WATCHED_HELP" = "Gdy otworzysz profil z rolki, na jego zakładce Rolki pojawi się przycisk, który przenosi do tej rolki, nawet jeśli jest stara. Konta, które już mają ten przycisk od Instagrama, zachowują jego wersję, nawet gdy ta opcja jest wyłączona. Otwórz profil ponownie, aby zastosować.";
+"PROFILE_TABS_JUST_WATCHED_LOAD_FAILED_TOAST" = "Nie udało się wczytać kolejnych rolek";
+"PROFILE_TABS_JUST_WATCHED_NOT_FOUND_TOAST" = "Nie znaleziono rolki na tym profilu";
+"PROFILE_TABS_JUST_WATCHED_PROVIDED_SUBTITLE" = "Zapewniane przez Instagram na tym koncie";
+"PROFILE_TABS_JUST_WATCHED_TITLE" = "Przejdź do właśnie obejrzanej rolki";
 "PROFILE_TABS_REELS_SORT_HELP" = "Steruje strzałką na zakładce Rolki, która sortuje rolki profilu od najczęściej wyświetlanych. Instagram z czasem włącza i wyłącza tę funkcję na Twoim koncie. Wł. zostawia ją włączoną, Wył. usuwa ją z każdego profilu, a Domyślnie pozostawia wybór Instagramowi. Niektóre profile, nawet przy Wł., jej nie dostają. Otwórz profil ponownie, aby zastosować.";
 "PROFILE_TABS_REELS_SORT_TITLE" = "Sortowanie zakładki Rolki";
 "PROFILE_TABS_SAVED_TAB_HELP" = "Dodaje zapisane kolekcje jako zakładkę na Twoim profilu. Odśwież profil, aby zastosować.";

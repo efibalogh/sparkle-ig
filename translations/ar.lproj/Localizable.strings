@@ -2170,6 +2170,11 @@
 "PROFILE_TABS_GRID_FILTER_POSTS_ONLY_OPTION" = "المنشورات فقط";
 "PROFILE_TABS_GRID_FILTER_TITLE" = "فلتر علامة تبويب المنشورات";
 "PROFILE_TABS_HEADER" = "علامات التبويب";
+"PROFILE_TABS_JUST_WATCHED_HELP" = "عند فتح ملف شخصي من ريل، تعرض علامة تبويب Reels فيه زرًا ينقلك إلى ذلك الريل حتى لو كان قديمًا. الحسابات التي توفّر لها Instagram هذا الزر بالفعل تحتفظ بنسخة Instagram، حتى عند إيقاف هذا الخيار. أعد فتح الملف الشخصي لتطبيق التغيير.";
+"PROFILE_TABS_JUST_WATCHED_LOAD_FAILED_TOAST" = "تعذّر تحميل المزيد من الريلز";
+"PROFILE_TABS_JUST_WATCHED_NOT_FOUND_TOAST" = "لم يتم العثور على الريل في هذا الملف الشخصي";
+"PROFILE_TABS_JUST_WATCHED_PROVIDED_SUBTITLE" = "يوفّره Instagram على هذا الحساب";
+"PROFILE_TABS_JUST_WATCHED_TITLE" = "الانتقال إلى الريل الذي شاهدته للتو";
 "PROFILE_TABS_REELS_SORT_HELP" = "يتحكم في السهم الموجود على علامة تبويب Reels الذي يرتّب ريلز الملف الشخصي حسب الأكثر مشاهدة. يقوم Instagram بتشغيل هذه الميزة وإيقافها لحسابك بمرور الوقت. مع مفعل تبقى مفعّلة، ومع معطل تُزال من كل الملفات الشخصية، ومع الافتراضي يترك القرار لـ Instagram. بعض الملفات الشخصية لا تحصل عليها أبدًا، حتى مع مفعل. أعد فتح الملف الشخصي لتطبيق التغيير.";
 "PROFILE_TABS_REELS_SORT_TITLE" = "ترتيب علامة تبويب Reels";
 "PROFILE_TABS_SAVED_TAB_HELP" = "تضيف مجموعاتك المحفوظة كعلامة تبويب في ملفك الشخصي. حدّث ملفك الشخصي للتطبيق.";

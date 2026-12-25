@@ -84,6 +84,7 @@ SPK_NOTIF_CONST(kSPKNotificationInstantsAutoSaveUserRule, "toggle_instants_auto_
 SPK_NOTIF_CONST(kSPKNotificationInstantsMarkSeen, "instants_mark_seen");
 
 SPK_NOTIF_CONST(kSPKNotificationProfileCopyInfo, "profile_copy_info");
+SPK_NOTIF_CONST(kSPKNotificationProfileJustWatched, "profile_just_watched");
 SPK_NOTIF_CONST(kSPKNotificationProfileAnalyzerComplete, "profile_analyzer_complete");
 SPK_NOTIF_CONST(kSPKNotificationProfileStorySeenUserRule, "toggle_profile_story_seen_user_rule");
 SPK_NOTIF_CONST(kSPKNotificationProfileMessagesSeenUserRule, "toggle_profile_messages_seen_user_rule");
@@ -303,6 +304,7 @@ NSDictionary<NSString *, NSArray<NSString *> *> *SPKNotificationGroupMembership(
                 kSPKNotificationStoryMentionsSheet,
                 kSPKNotificationOpenTopicSettings,
                 kSPKNotificationClipboardUsername,
+                kSPKNotificationProfileJustWatched,
                 kSPKNotificationFakeLocation,
                 kSPKNotificationMediaEncodingLogs,
                 kSPKNotificationNetworkInterceptor,

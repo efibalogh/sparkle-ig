@@ -168,6 +168,8 @@ static NSSet<NSString *> *SPKTransferExcludedKeys(void) {
             // may not offer the switch.
             @"explore_saved_non_personalized",
             @"explore_saved_switch_available",
+            // Which accounts Instagram gave its own button to, as last seen here.
+            @"profile_just_watched_server_accounts",
             SPKPreferenceMigrationsCompletedKey
         ]];
     });

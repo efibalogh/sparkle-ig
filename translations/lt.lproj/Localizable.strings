@@ -2170,6 +2170,11 @@
 "PROFILE_TABS_GRID_FILTER_POSTS_ONLY_OPTION" = "Tik įrašai";
 "PROFILE_TABS_GRID_FILTER_TITLE" = "Įrašų skirtuko filtras";
 "PROFILE_TABS_HEADER" = "Skirtukai";
+"PROFILE_TABS_JUST_WATCHED_HELP" = "Kai profilį atidarote iš Reels įrašo, jo Reels skirtuke rodomas mygtukas, perkeliantis prie to įrašo, net jei jis senas. Paskyros, kurios šį mygtuką jau gavo iš Instagram, naudoja pačios Instagram versiją, net kai ši parinktis išjungta. Norėdami taikyti, profilį atidarykite iš naujo.";
+"PROFILE_TABS_JUST_WATCHED_LOAD_FAILED_TOAST" = "Nepavyko įkelti daugiau Reels įrašų";
+"PROFILE_TABS_JUST_WATCHED_NOT_FOUND_TOAST" = "Reels įrašas šiame profilyje nerastas";
+"PROFILE_TABS_JUST_WATCHED_PROVIDED_SUBTITLE" = "Šioje paskyroje teikia Instagram";
+"PROFILE_TABS_JUST_WATCHED_TITLE" = "Pereiti prie ką tik žiūrėto Reels įrašo";
 "PROFILE_TABS_REELS_SORT_HELP" = "Valdo Reels skirtuko rodyklę, kuri profilio Reels rikiuoja pagal daugiausiai peržiūrų. Instagram laikui bėgant jūsų paskyrai ją įjungia ir išjungia. Esant Įjungta, ji lieka įjungta; esant Išjungta, pašalinama iš visų profilių; esant Numatytasis, pasirinkimas paliekamas Instagram. Kai kurie profiliai jos niekada negauna, net esant Įjungta. Norėdami taikyti, profilį atidarykite iš naujo.";
 "PROFILE_TABS_REELS_SORT_TITLE" = "Reels skirtuko rikiavimas";
 "PROFILE_TABS_SAVED_TAB_HELP" = "Prideda išsaugotas kolekcijas kaip skirtuką jūsų profilyje. Norėdami pritaikyti, atnaujinkite profilį.";

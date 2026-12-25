@@ -2170,6 +2170,11 @@
 "PROFILE_TABS_GRID_FILTER_POSTS_ONLY_OPTION" = "僅貼文";
 "PROFILE_TABS_GRID_FILTER_TITLE" = "貼文分頁篩選";
 "PROFILE_TABS_HEADER" = "分頁";
+"PROFILE_TABS_JUST_WATCHED_HELP" = "從某則 Reels 開啟個人檔案時，其 Reels 分頁會顯示一個按鈕，可跳至該則 Reels，即使它已發佈很久。已從 Instagram 取得此按鈕的帳號會保留 Instagram 自己的版本，即使此選項已關閉。重新開啟個人檔案即可套用。";
+"PROFILE_TABS_JUST_WATCHED_LOAD_FAILED_TOAST" = "無法載入更多 Reels";
+"PROFILE_TABS_JUST_WATCHED_NOT_FOUND_TOAST" = "在此個人檔案中找不到該則 Reels";
+"PROFILE_TABS_JUST_WATCHED_PROVIDED_SUBTITLE" = "此帳號由 Instagram 提供";
+"PROFILE_TABS_JUST_WATCHED_TITLE" = "跳至剛剛觀看的 Reels";
 "PROFILE_TABS_REELS_SORT_HELP" = "控制 Reels 分頁上的箭頭，依播放次數由高到低排序個人檔案的 Reels。Instagram 會隨時間為您的帳號開啟或關閉此功能。「開啟」保持開啟，「關閉」在所有個人檔案中移除，「預設」則由 Instagram 決定。部分個人檔案即使設為「開啟」也不會顯示。重新開啟個人檔案即可套用。";
 "PROFILE_TABS_REELS_SORT_TITLE" = "Reels 分頁排序";
 "PROFILE_TABS_SAVED_TAB_HELP" = "在你自己的個人檔案加入已儲存收藏作為一個分頁。重新整理個人檔案即可套用。";

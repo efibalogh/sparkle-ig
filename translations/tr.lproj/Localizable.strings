@@ -2170,6 +2170,11 @@
 "PROFILE_TABS_GRID_FILTER_POSTS_ONLY_OPTION" = "Yalnızca Gönderiler";
 "PROFILE_TABS_GRID_FILTER_TITLE" = "Gönderiler Sekmesi Filtresi";
 "PROFILE_TABS_HEADER" = "Sekmeler";
+"PROFILE_TABS_JUST_WATCHED_HELP" = "Bir reels'ten profil açtığınızda Reels sekmesinde, eski olsa bile o reels'e götüren bir düğme görünür. Bu düğmeyi zaten Instagram'dan alan hesaplar, bu seçenek kapalıyken bile Instagram'ın kendi sürümünü kullanır. Uygulamak için profili yeniden açın.";
+"PROFILE_TABS_JUST_WATCHED_LOAD_FAILED_TOAST" = "Daha fazla reels yüklenemedi";
+"PROFILE_TABS_JUST_WATCHED_NOT_FOUND_TOAST" = "Reels bu profilde bulunamadı";
+"PROFILE_TABS_JUST_WATCHED_PROVIDED_SUBTITLE" = "Bu hesapta Instagram tarafından sağlanıyor";
+"PROFILE_TABS_JUST_WATCHED_TITLE" = "Az Önce İzlenen Reels'e Git";
 "PROFILE_TABS_REELS_SORT_HELP" = "Profilin reels'lerini en çok izlenene göre sıralayan Reels sekmesindeki şevronu denetler. Instagram bu özelliği zamanla hesabınız için açıp kapatır. Açık ile açık kalır, Kapalı ile her profilde kaldırılır, Varsayılan ile seçim Instagram'a bırakılır. Bazı profiller Açık olsa bile bunu hiç almaz. Uygulamak için profili yeniden açın.";
 "PROFILE_TABS_REELS_SORT_TITLE" = "Reels Sekmesi Sıralaması";
 "PROFILE_TABS_SAVED_TAB_HELP" = "Kaydedilen koleksiyonlarını kendi profilinde bir sekme olarak ekler. Uygulamak için profilini yenile.";

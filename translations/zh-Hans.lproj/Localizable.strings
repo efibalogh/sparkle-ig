@@ -2170,6 +2170,11 @@
 "PROFILE_TABS_GRID_FILTER_POSTS_ONLY_OPTION" = "仅帖子";
 "PROFILE_TABS_GRID_FILTER_TITLE" = "帖子标签页筛选";
 "PROFILE_TABS_HEADER" = "标签页";
+"PROFILE_TABS_JUST_WATCHED_HELP" = "从某条 Reels 打开个人主页时，其 Reels 标签页会显示一个按钮，可跳转到该 Reels，即使它发布已久。已从 Instagram 获得此按钮的账号会保留 Instagram 自己的版本，即使此选项已关闭。重新打开个人主页即可生效。";
+"PROFILE_TABS_JUST_WATCHED_LOAD_FAILED_TOAST" = "无法加载更多 Reels";
+"PROFILE_TABS_JUST_WATCHED_NOT_FOUND_TOAST" = "在此个人主页上未找到该 Reels";
+"PROFILE_TABS_JUST_WATCHED_PROVIDED_SUBTITLE" = "此账号由 Instagram 提供";
+"PROFILE_TABS_JUST_WATCHED_TITLE" = "跳转到刚刚观看的 Reels";
 "PROFILE_TABS_REELS_SORT_HELP" = "控制 Reels 标签页上的箭头，它会按播放量从高到低排序个人主页的 Reels。Instagram 会随时间为您的账号开启或关闭此功能。“开启”保持开启，“关闭”在所有个人主页上移除，“默认”则由 Instagram 决定。部分个人主页即使在“开启”时也不会显示。重新打开个人主页即可生效。";
 "PROFILE_TABS_REELS_SORT_TITLE" = "Reels 标签页排序";
 "PROFILE_TABS_SAVED_TAB_HELP" = "将你收藏的合集作为标签页添加到你自己的主页。刷新主页即可生效。";

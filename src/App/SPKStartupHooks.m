@@ -146,6 +146,7 @@ FOUNDATION_EXPORT void SPKInstallProfileGridHideReelsHooksIfNeeded(void);
 FOUNDATION_EXPORT void SPKInstallProfileExactFollowerCountHooksIfNeeded(void);
 FOUNDATION_EXPORT void SPKInstallProfileHighlightReorderHooksIfNeeded(void);
 FOUNDATION_EXPORT void SPKInstallProfileReelsSortModeHooksIfNeeded(void);
+FOUNDATION_EXPORT void SPKInstallProfileJustWatchedButtonHooksIfNeeded(void);
 FOUNDATION_EXPORT void SPKInstallAudioPageDownloadHooksIfNeeded(void);
 FOUNDATION_EXPORT void SPKInstallDirectMessageMenuHooksIfNeeded(void);
 FOUNDATION_EXPORT void SPKInstallNotesActionsHooksIfEnabled(void);
@@ -406,6 +407,7 @@ void SPKInstallProfileSurfaceHooksIfNeeded(void) {
     SPK_INSTALL(SPKInstallProfileExactFollowerCountHooksIfNeeded);
     SPK_INSTALL(SPKInstallProfileHighlightReorderHooksIfNeeded);
     SPK_INSTALL(SPKInstallProfileReelsSortModeHooksIfNeeded);
+    SPK_INSTALL(SPKInstallProfileJustWatchedButtonHooksIfNeeded);
     SPK_INSTALL(SPKInstallProfileAnalyzerVisitTrackerHooksIfEnabled);
     // Not a hook: re-scans the active account when its last scan is older than the
     // chosen interval.

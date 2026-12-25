@@ -2170,6 +2170,11 @@
 "PROFILE_TABS_GRID_FILTER_POSTS_ONLY_OPTION" = "Hanya Postingan";
 "PROFILE_TABS_GRID_FILTER_TITLE" = "Filter Tab Postingan";
 "PROFILE_TABS_HEADER" = "Tab";
+"PROFILE_TABS_JUST_WATCHED_HELP" = "Saat Anda membuka profil dari sebuah reel, tab Reels menampilkan tombol yang melompat ke reel tersebut, meskipun sudah lama. Akun yang sudah mendapatkan tombol ini dari Instagram tetap memakai versi Instagram sendiri, bahkan saat opsi ini nonaktif. Buka ulang profil untuk menerapkan.";
+"PROFILE_TABS_JUST_WATCHED_LOAD_FAILED_TOAST" = "Tidak dapat memuat reel lainnya";
+"PROFILE_TABS_JUST_WATCHED_NOT_FOUND_TOAST" = "Reel tidak ditemukan di profil ini";
+"PROFILE_TABS_JUST_WATCHED_PROVIDED_SUBTITLE" = "Disediakan oleh Instagram di akun ini";
+"PROFILE_TABS_JUST_WATCHED_TITLE" = "Lompat ke Reel yang Baru Ditonton";
 "PROFILE_TABS_REELS_SORT_HELP" = "Mengatur chevron di tab Reels yang mengurutkan reels profil berdasarkan yang paling banyak ditonton. Instagram menyalakan dan mematikannya untuk akun Anda dari waktu ke waktu. Aktif membuatnya tetap aktif, Nonaktif menghapusnya dari setiap profil, dan Bawaan membiarkan pilihan di tangan Instagram. Beberapa profil tidak pernah mendapatkannya, bahkan saat Aktif. Buka ulang profil untuk menerapkan.";
 "PROFILE_TABS_REELS_SORT_TITLE" = "Urutan Tab Reels";
 "PROFILE_TABS_SAVED_TAB_HELP" = "Menambahkan koleksi tersimpanmu sebagai tab di profil sendiri. Segarkan profilmu untuk menerapkannya.";

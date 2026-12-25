@@ -2170,6 +2170,11 @@
 "PROFILE_TABS_GRID_FILTER_POSTS_ONLY_OPTION" = "Doar postări";
 "PROFILE_TABS_GRID_FILTER_TITLE" = "Filtru pentru fila de postări";
 "PROFILE_TABS_HEADER" = "File";
+"PROFILE_TABS_JUST_WATCHED_HELP" = "Când deschizi un profil dintr-un reel, fila Reels afișează un buton care te duce la acel reel, chiar dacă este vechi. Conturile care au deja acest buton de la Instagram păstrează versiunea Instagram, chiar și când opțiunea este oprită. Redeschide un profil pentru a aplica.";
+"PROFILE_TABS_JUST_WATCHED_LOAD_FAILED_TOAST" = "Nu s-au putut încărca mai multe reel-uri";
+"PROFILE_TABS_JUST_WATCHED_NOT_FOUND_TOAST" = "Reel-ul nu a fost găsit pe acest profil";
+"PROFILE_TABS_JUST_WATCHED_PROVIDED_SUBTITLE" = "Oferit de Instagram pe acest cont";
+"PROFILE_TABS_JUST_WATCHED_TITLE" = "Mergi la reel-ul tocmai vizionat";
 "PROFILE_TABS_REELS_SORT_HELP" = "Controlează săgeata de pe fila Reels care sortează reel-urile unui profil după cele mai vizionate. Instagram o activează și o dezactivează pentru contul tău în timp. Cu Pornit rămâne activă, cu Oprit este eliminată de pe fiecare profil, iar cu Implicit alegerea rămâne la Instagram. Unele profiluri nu o primesc niciodată, chiar și cu Pornit. Redeschide un profil pentru a aplica.";
 "PROFILE_TABS_REELS_SORT_TITLE" = "Sortare în fila Reels";
 "PROFILE_TABS_SAVED_TAB_HELP" = "Adaugă colecțiile tale salvate ca filă pe propriul profil. Reîmprospătează profilul pentru a aplica.";

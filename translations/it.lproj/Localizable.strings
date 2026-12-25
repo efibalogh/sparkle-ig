@@ -2170,6 +2170,11 @@
 "PROFILE_TABS_GRID_FILTER_POSTS_ONLY_OPTION" = "Solo post";
 "PROFILE_TABS_GRID_FILTER_TITLE" = "Filtro scheda post";
 "PROFILE_TABS_HEADER" = "Schede";
+"PROFILE_TABS_JUST_WATCHED_HELP" = "Quando apri un profilo da un reel, la scheda Reels mostra un pulsante che porta a quel reel, anche se è vecchio. Gli account che hanno già questo pulsante da Instagram mantengono la versione di Instagram, anche quando questa opzione è disattivata. Riapri un profilo per applicare.";
+"PROFILE_TABS_JUST_WATCHED_LOAD_FAILED_TOAST" = "Impossibile caricare altri reel";
+"PROFILE_TABS_JUST_WATCHED_NOT_FOUND_TOAST" = "Reel non trovato in questo profilo";
+"PROFILE_TABS_JUST_WATCHED_PROVIDED_SUBTITLE" = "Fornito da Instagram su questo account";
+"PROFILE_TABS_JUST_WATCHED_TITLE" = "Vai al reel appena visto";
 "PROFILE_TABS_REELS_SORT_HELP" = "Controlla lo chevron sulla scheda Reels che ordina i reel di un profilo per visualizzazioni. Instagram lo attiva e lo disattiva per il tuo account nel tempo. Con Attivato resta attivo, con Disattivato viene rimosso da ogni profilo, con Predefinito la scelta resta a Instagram. Alcuni profili non lo ricevono mai, anche con Attivato. Riapri un profilo per applicare.";
 "PROFILE_TABS_REELS_SORT_TITLE" = "Ordinamento scheda Reels";
 "PROFILE_TABS_SAVED_TAB_HELP" = "Aggiunge le tue raccolte salvate come scheda sul tuo profilo. Aggiorna il profilo per applicare.";

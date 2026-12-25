@@ -2170,6 +2170,11 @@
 "PROFILE_TABS_GRID_FILTER_POSTS_ONLY_OPTION" = "Posts Only";
 "PROFILE_TABS_GRID_FILTER_TITLE" = "Posts Tab Filter";
 "PROFILE_TABS_HEADER" = "Tabs";
+"PROFILE_TABS_JUST_WATCHED_HELP" = "When you open a profile from a reel, its Reels tab shows a button that jumps to that reel, even if it's an old one. Accounts that already get this button from Instagram keep Instagram's own version, even when this is off. Reopen a profile to apply.";
+"PROFILE_TABS_JUST_WATCHED_LOAD_FAILED_TOAST" = "Couldn't load more reels";
+"PROFILE_TABS_JUST_WATCHED_NOT_FOUND_TOAST" = "Reel not found on this profile";
+"PROFILE_TABS_JUST_WATCHED_PROVIDED_SUBTITLE" = "Provided by Instagram on this account";
+"PROFILE_TABS_JUST_WATCHED_TITLE" = "Jump to Just Watched Reel";
 "PROFILE_TABS_REELS_SORT_HELP" = "Controls the chevron on the Reels tab that sorts a profile's reels by most viewed. Instagram turns it on and off for your account over time. On keeps it on, Off removes it on every profile, Default leaves Instagram's choice. Some profiles never get it, even when On. Reopen a profile to apply.";
 "PROFILE_TABS_REELS_SORT_TITLE" = "Reels Tab Sort";
 "PROFILE_TABS_SAVED_TAB_HELP" = "Adds your saved collections as a tab on your own profile. Refresh your profile to apply.";

@@ -2170,6 +2170,11 @@
 "PROFILE_TABS_GRID_FILTER_POSTS_ONLY_OPTION" = "Solo publicaciones";
 "PROFILE_TABS_GRID_FILTER_TITLE" = "Filtro de la pestaña de publicaciones";
 "PROFILE_TABS_HEADER" = "Pestañas";
+"PROFILE_TABS_JUST_WATCHED_HELP" = "Cuando abres un perfil desde un reel, la pestaña Reels muestra un botón que salta a ese reel, aunque sea antiguo. Las cuentas que ya reciben este botón de Instagram conservan la versión propia de Instagram, incluso con esta opción desactivada. Vuelve a abrir un perfil para aplicarlo.";
+"PROFILE_TABS_JUST_WATCHED_LOAD_FAILED_TOAST" = "No se pudieron cargar más reels";
+"PROFILE_TABS_JUST_WATCHED_NOT_FOUND_TOAST" = "No se encontró el reel en este perfil";
+"PROFILE_TABS_JUST_WATCHED_PROVIDED_SUBTITLE" = "Instagram lo ofrece en esta cuenta";
+"PROFILE_TABS_JUST_WATCHED_TITLE" = "Ir al reel que acabas de ver";
 "PROFILE_TABS_REELS_SORT_HELP" = "Controla la flecha de la pestaña Reels que ordena los reels de un perfil por los más vistos. Instagram la activa y la desactiva en tu cuenta con el tiempo. Con Activado se mantiene activa, con Desactivado se quita de todos los perfiles y con Predeterminado la decisión queda en Instagram. Algunos perfiles nunca la reciben, incluso con Activado. Vuelve a abrir un perfil para aplicarlo.";
 "PROFILE_TABS_REELS_SORT_TITLE" = "Orden de la pestaña Reels";
 "PROFILE_TABS_SAVED_TAB_HELP" = "Añade tus colecciones guardadas como una pestaña en tu propio perfil. Actualiza tu perfil para aplicarlo.";

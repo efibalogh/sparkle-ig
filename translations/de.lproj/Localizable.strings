@@ -2170,6 +2170,11 @@
 "PROFILE_TABS_GRID_FILTER_POSTS_ONLY_OPTION" = "Nur Beiträge";
 "PROFILE_TABS_GRID_FILTER_TITLE" = "Filter für den Beiträge-Tab";
 "PROFILE_TABS_HEADER" = "Tabs";
+"PROFILE_TABS_JUST_WATCHED_HELP" = "Wenn du ein Profil aus einem Reel öffnest, zeigt der Reels-Tab eine Taste, die zu diesem Reel springt, auch wenn es alt ist. Konten, die diese Taste bereits von Instagram haben, behalten Instagrams eigene Version, auch wenn diese Option aus ist. Zum Übernehmen Profil neu öffnen.";
+"PROFILE_TABS_JUST_WATCHED_LOAD_FAILED_TOAST" = "Weitere Reels konnten nicht geladen werden";
+"PROFILE_TABS_JUST_WATCHED_NOT_FOUND_TOAST" = "Reel in diesem Profil nicht gefunden";
+"PROFILE_TABS_JUST_WATCHED_PROVIDED_SUBTITLE" = "Bei diesem Konto von Instagram bereitgestellt";
+"PROFILE_TABS_JUST_WATCHED_TITLE" = "Zum gerade angesehenen Reel springen";
 "PROFILE_TABS_REELS_SORT_HELP" = "Steuert den Pfeil auf dem Reels-Tab, der die Reels eines Profils nach den meisten Aufrufen sortiert. Instagram schaltet die Funktion im Laufe der Zeit für dein Konto ein und aus. Ein behält sie bei, Aus entfernt sie bei jedem Profil, Standard überlässt die Wahl Instagram. Manche Profile bekommen sie nie, auch bei Ein. Zum Übernehmen Profil neu öffnen.";
 "PROFILE_TABS_REELS_SORT_TITLE" = "Sortierung im Reels-Tab";
 "PROFILE_TABS_SAVED_TAB_HELP" = "Fügt deine gespeicherten Sammlungen als Tab zu deinem eigenen Profil hinzu. Aktualisiere dein Profil, um die Änderung anzuwenden.";

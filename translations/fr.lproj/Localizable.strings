@@ -2170,6 +2170,11 @@
 "PROFILE_TABS_GRID_FILTER_POSTS_ONLY_OPTION" = "Publications uniquement";
 "PROFILE_TABS_GRID_FILTER_TITLE" = "Filtre de l'onglet Publications";
 "PROFILE_TABS_HEADER" = "Onglets";
+"PROFILE_TABS_JUST_WATCHED_HELP" = "Lorsque vous ouvrez un profil depuis un reel, son onglet Reels affiche un bouton qui mène à ce reel, même s'il est ancien. Les comptes qui ont déjà ce bouton grâce à Instagram conservent la version d'Instagram, même lorsque cette option est désactivée. Rouvrez un profil pour appliquer.";
+"PROFILE_TABS_JUST_WATCHED_LOAD_FAILED_TOAST" = "Impossible de charger plus de reels";
+"PROFILE_TABS_JUST_WATCHED_NOT_FOUND_TOAST" = "Reel introuvable sur ce profil";
+"PROFILE_TABS_JUST_WATCHED_PROVIDED_SUBTITLE" = "Fourni par Instagram sur ce compte";
+"PROFILE_TABS_JUST_WATCHED_TITLE" = "Aller au reel que vous venez de voir";
 "PROFILE_TABS_REELS_SORT_HELP" = "Contrôle la flèche de l'onglet Reels qui trie les reels d'un profil par nombre de vues. Instagram l'active et la désactive pour votre compte au fil du temps. Le réglage Activé la garde active, Désactivé la retire de chaque profil, Par défaut laisse le choix à Instagram. Certains profils ne l'obtiennent jamais, même avec Activé. Rouvrez un profil pour appliquer.";
 "PROFILE_TABS_REELS_SORT_TITLE" = "Tri de l'onglet Reels";
 "PROFILE_TABS_SAVED_TAB_HELP" = "Ajoute tes collections enregistrées sous forme d'onglet sur ton propre profil. Actualise ton profil pour appliquer.";
