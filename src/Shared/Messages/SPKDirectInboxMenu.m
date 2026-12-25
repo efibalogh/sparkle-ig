@@ -34,6 +34,10 @@ static id (*SPKDirectOrigInboxContextMenu)(id, SEL, id);
 static id (*SPKDirectOrigInboxSwiftContextMenu)(id, SEL, id);
 static id (*SPKDirectOrigInboxLegacyContextMenu)(id, SEL, id);
 static id (*SPKDirectOrigInboxCoordinatorContextMenu)(id, SEL, id);
+static void (*SPKDirectOrigInboxCoordinatorPreviewAction)(id, SEL, id, id);
+
+/// Set on a preview Sparkle supplied: the view model of the thread it shows.
+static const void *kSPKDirectInboxPreviewViewModelKey = &kSPKDirectInboxPreviewViewModelKey;
 
 static id SPKDirectInboxMenuKVCObject(id target, NSString *key) {
     if (!target || key.length == 0)
@@ -244,6 +248,8 @@ static id SPKDirectInboxMenuWrapConfigurationForViewModel(id viewModel, id confi
         // not asked at all while it supplies one.
         wrappedPreview = ^UIViewController * {
             UIViewController *preview = previewProvider ? previewProvider(context) : nil;
+            if (preview)
+                objc_setAssociatedObject(preview, kSPKDirectInboxPreviewViewModelKey, viewModel, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
             if (!preview && originalPreview)
                 preview = originalPreview();
             if ([preview isKindOfClass:[UIViewController class]] && previewDecorator) {
@@ -290,6 +296,52 @@ static id SPKDirectInboxCoordinatorContextMenu(id self, SEL _cmd, id viewModel) 
     return SPKDirectInboxMenuWrapConfigurationForViewModel(viewModel, SPKDirectOrigInboxCoordinatorContextMenu(self, _cmd, viewModel));
 }
 
+/// Opens the thread behind a tapped Sparkle preview the way Instagram does, once the
+/// menu has closed. NO when anything it needs is missing.
+static BOOL SPKDirectInboxMenuOpenPreviewedThread(id coordinator, id viewModel, id<UIContextMenuInteractionCommitAnimating> animator) {
+    SEL openSelector = NSSelectorFromString(@"handleThreadNavigationFrom:threadSubtype:");
+    SEL subtypeSelector = NSSelectorFromString(@"threadSubtype");
+    id opener = SPKDirectInboxMenuKVCObject(coordinator, @"threadOpener");
+    id threadKey = SPKDirectInboxMenuKVCObject(viewModel, @"threadKey");
+    if (!threadKey || ![opener respondsToSelector:openSelector]) {
+        SPKLog(@"Messages", @"[Sparkle InboxMenu] Cannot open previewed thread: opener=%@ hasThreadKey=%d",
+               NSStringFromClass([opener class]),
+               threadKey != nil);
+        return NO;
+    }
+
+    id metadata = SPKDirectInboxMenuKVCObject(viewModel, @"threadMetadata");
+    unsigned long long subtype = [metadata respondsToSelector:subtypeSelector]
+                                     ? ((unsigned long long (*)(id, SEL))objc_msgSend)(metadata, subtypeSelector)
+                                     : 0;
+
+    // Without this Instagram records the menu as dismissed with nothing picked.
+    SEL recordSelector = NSSelectorFromString(@"recordRowMenuPreviewCommitted");
+    if ([coordinator respondsToSelector:recordSelector])
+        ((void (*)(id, SEL))objc_msgSend)(coordinator, recordSelector);
+
+    __weak id weakOpener = opener;
+    [animator addCompletion:^{
+        id strongOpener = weakOpener;
+        SPKLog(@"Messages", @"[Sparkle InboxMenu] Opening previewed thread hasOpener=%d", strongOpener != nil);
+        if (strongOpener)
+            ((void (*)(id, SEL, id, unsigned long long))objc_msgSend)(strongOpener, openSelector, threadKey, subtype);
+    }];
+    return YES;
+}
+
+// Instagram 460 opens the chat on a preview tap only when the tapped controller is the
+// one its own preview handler built, so a tap on Sparkle's preview just closed the menu.
+// Sparkle's previews are opened here instead, without running the original, which skips
+// that check when no handler exists and could then open the chat a second time.
+static void SPKDirectInboxCoordinatorPreviewAction(id self, SEL _cmd, id configuration, id<UIContextMenuInteractionCommitAnimating> animator) {
+    UIViewController *preview = [animator respondsToSelector:@selector(previewViewController)] ? animator.previewViewController : nil;
+    id viewModel = preview ? objc_getAssociatedObject(preview, kSPKDirectInboxPreviewViewModelKey) : nil;
+    if (viewModel && SPKDirectInboxMenuOpenPreviewedThread(self, viewModel, animator))
+        return;
+    SPKDirectOrigInboxCoordinatorPreviewAction(self, _cmd, configuration, animator);
+}
+
 static BOOL SPKDirectInboxMenuHookClass(Class inboxClass, SEL selector, IMP replacement, IMP *orig) {
     if (!inboxClass || !class_getInstanceMethod(inboxClass, selector))
         return NO;
@@ -318,10 +370,16 @@ void SPKDirectInboxMenuInstallHooksIfNeeded(void) {
             // The coordinator's view-model method is reached only from Swift, so a
             // hook there never runs. Only hooked when the inbox callback is missing,
             // so older builds that route through both do not get the menu wrapped twice.
-            installed = SPKDirectInboxMenuHookClass(SPKResolveIGClass(@"IGDirectInboxContextMenu.IGDirectInboxContextMenuCoordinator", nil),
+            Class coordinatorClass = SPKResolveIGClass(@"IGDirectInboxContextMenu.IGDirectInboxContextMenuCoordinator", nil);
+            installed = SPKDirectInboxMenuHookClass(coordinatorClass,
                                                     NSSelectorFromString(@"contextMenuConfigurationForItem:"),
                                                     (IMP)SPKDirectInboxCoordinatorContextMenu,
                                                     (IMP *)&SPKDirectOrigInboxCoordinatorContextMenu);
+            if (installed && !SPKDirectInboxMenuHookClass(coordinatorClass,
+                                                          NSSelectorFromString(@"handlePreviewActionFor:animator:"),
+                                                          (IMP)SPKDirectInboxCoordinatorPreviewAction,
+                                                          (IMP *)&SPKDirectOrigInboxCoordinatorPreviewAction))
+                SPKLog(@"Messages", @"[Sparkle InboxMenu] No preview tap hook: handlePreviewActionFor:animator: is missing");
         }
         if (!installed) {
             // Builds before the networking-coordinator callback existed build the
