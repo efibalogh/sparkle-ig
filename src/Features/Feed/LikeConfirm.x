@@ -595,6 +595,8 @@ static void SPKInstallStoryLikeConfirmHookIfNeeded(void) {
     });
 }
 
+// Up to the Swift rewrite of IGDirectComposer. Later builds are covered by the
+// story-side hooks in SPKInstallStoryReplyHooksIfNeeded.
 %hook IGDirectComposer
 - (void)_didTapSend {
     %orig;
@@ -742,6 +744,60 @@ static void SPKHookedDirectReshareQuickReaction(id self, SEL _cmd, id arg) {
     SPKStoryReplySideEffects();
 }
 
+// Runs the reply side effects after a composer delegate handles a sent message.
+// Every argument of these selectors is an object.
+static void SPKHookStoryReplySend(Class cls, NSString *selectorName) {
+    SEL selector = NSSelectorFromString(selectorName);
+    if (!cls || !class_getInstanceMethod(cls, selector))
+        return;
+
+    __block IMP original = NULL;
+    id block = nil;
+    switch ([selectorName componentsSeparatedByString:@":"].count - 1) {
+        case 3:
+            block = ^(id self, id a, id b, id c) {
+                ((void (*)(id, SEL, id, id, id))original)(self, selector, a, b, c);
+                SPKStoryReplySideEffects();
+            };
+            break;
+        case 6:
+            block = ^(id self, id a, id b, id c, id d, id e, id f) {
+                ((void (*)(id, SEL, id, id, id, id, id, id))original)(self, selector, a, b, c, d, e, f);
+                SPKStoryReplySideEffects();
+            };
+            break;
+        case 7:
+            block = ^(id self, id a, id b, id c, id d, id e, id f, id g) {
+                ((void (*)(id, SEL, id, id, id, id, id, id, id))original)(self, selector, a, b, c, d, e, f, g);
+                SPKStoryReplySideEffects();
+            };
+            break;
+        default:
+            return;
+    }
+    // Copies the block, so `original` is on the heap before its address is taken.
+    IMP replacement = imp_implementationWithBlock(block);
+    MSHookMessageEx(cls, selector, replacement, &original);
+}
+
+static void SPKInstallStoryReplySendHooks(Class footerClass) {
+    // The %hook above handles sends while the composer is still an ObjC class.
+    if (objc_getClass("IGDirectComposer"))
+        return;
+
+    NSArray<NSString *> *selectorNames = @[
+        @"inputView:didTapSendButtonWithText:quotedContent:animatedEmojiCharacterRanges:defaultPowerupsMetadata:imageGlyphLocations:",
+        // Before IG 456.
+        @"inputView:didTapSendButtonWithText:quotedContent:animatedEmojiCharacterRanges:defaultPowerupsMetadata:imageGlyphLocations:replyBarGroupRecipients:",
+        @"inputView:didTapSendButtonWithMedia:text:",
+    ];
+    Class containerClass = NSClassFromString(@"IGStoryFooterComposer.IGStoryFooterComposerContainerView");
+    for (NSString *selectorName in selectorNames) {
+        SPKHookStoryReplySend(footerClass, selectorName);
+        SPKHookStoryReplySend(containerClass, selectorName);
+    }
+}
+
 static Class SPKStoryReplyFooterClass(void) {
     for (NSString *className in @[
              @"IGStoryDefaultFooter.IGStoryFullscreenDefaultFooterView",
@@ -774,19 +830,29 @@ static void SPKInstallStoryReplyHooksIfNeeded(void) {
         Class quickReactionClass = NSClassFromString(@"IGStoryQuickReactions.IGStoryQuickReactionsController");
         if (!quickReactionClass)
             quickReactionClass = NSClassFromString(@"IGStoryQuickReactionsController");
-        SEL quickReactionSelector = NSSelectorFromString(@"quickReactionsView:sourceEmojiButton:didTapEmoji:");
-        if (quickReactionClass && class_getInstanceMethod(quickReactionClass, quickReactionSelector)) {
-            MSHookMessageEx(quickReactionClass, quickReactionSelector, (IMP)SPKHookedStoryQuickReaction, (IMP *)&orig_storyQuickReaction);
+        Class quickReactionDelegateClass = NSClassFromString(@"_TtC29IGStoryQuickReactionsDelegate33IGStoryQuickReactionsDelegateImpl");
+        if (!quickReactionDelegateClass)
+            quickReactionDelegateClass = NSClassFromString(@"IGStoryQuickReactionsDelegateImpl");
+
+        // The delegate sends both plain taps and skin tone picks; the controller's own
+        // tap method misses the skin tone picker, so it is only the fallback.
+        Class quickReactionTarget = quickReactionDelegateClass;
+        SEL quickReactionSelector = NSSelectorFromString(@"storyQuickReactionsController:sourceEmojiButton:didTapEmoji:");
+        if (!quickReactionTarget || !class_getInstanceMethod(quickReactionTarget, quickReactionSelector)) {
+            quickReactionTarget = quickReactionClass;
+            quickReactionSelector = NSSelectorFromString(@"quickReactionsView:sourceEmojiButton:didTapEmoji:");
         }
+        if (quickReactionTarget && class_getInstanceMethod(quickReactionTarget, quickReactionSelector)) {
+            MSHookMessageEx(quickReactionTarget, quickReactionSelector, (IMP)SPKHookedStoryQuickReaction, (IMP *)&orig_storyQuickReaction);
+        }
+
+        SPKInstallStoryReplySendHooks(footerClass);
 
         SEL privateQuickSelector = NSSelectorFromString(@"_didTapEmojiQuickReactionButton:");
         if (footerClass && class_getInstanceMethod(footerClass, privateQuickSelector)) {
             MSHookMessageEx(footerClass, privateQuickSelector, (IMP)SPKHookedStoryPrivateEmojiQuick, (IMP *)&orig_storyPrivateEmojiQuick);
         }
 
-        Class quickReactionDelegateClass = NSClassFromString(@"_TtC29IGStoryQuickReactionsDelegate33IGStoryQuickReactionsDelegateImpl");
-        if (!quickReactionDelegateClass)
-            quickReactionDelegateClass = NSClassFromString(@"IGStoryQuickReactionsDelegateImpl");
         SEL directReshareSelector = NSSelectorFromString(@"directReshareMediaReplyFooterViewDidTapQuickReactionEmoji:");
         if (quickReactionDelegateClass && class_getInstanceMethod(quickReactionDelegateClass, directReshareSelector)) {
             MSHookMessageEx(quickReactionDelegateClass, directReshareSelector, (IMP)SPKHookedDirectReshareQuickReaction, (IMP *)&orig_directReshareQuickReaction);
