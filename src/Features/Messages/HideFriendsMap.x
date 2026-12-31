@@ -18,7 +18,7 @@ static id SPKValueForSelectorOrKey(id object, NSString *name) {
 }
 
 static Class SPKFriendMapSectionControllerClass(void) {
-    return NSClassFromString(@"_TtC24IGDirectNotesTrayUISwift43IGDirectNotesTrayFriendMapSectionController");
+    return SPKCachedClass("_TtC24IGDirectNotesTrayUISwift43IGDirectNotesTrayFriendMapSectionController");
 }
 
 static BOOL SPKShouldHideFriendsMapObject(id object) {

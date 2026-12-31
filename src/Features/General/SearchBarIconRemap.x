@@ -12,8 +12,9 @@
 // which we can resolve ourselves. No magic enum values, and reversible the moment
 // the pref is off.
 
+// Sparkle's own lookups of the gen-AI search glyph (a settings icon) keep it.
 static inline BOOL SPKSearchIconRemapActive(void) {
-    return [SPKUtils getBoolPref:@"general_hide_meta_ai_explore"];
+    return !SPKAssetIsLoadingOwnIcon() && [SPKUtils getBoolPref:@"general_hide_meta_ai_explore"];
 }
 
 static BOOL SPKNameIsGenAISearchIcon(NSString *name) {

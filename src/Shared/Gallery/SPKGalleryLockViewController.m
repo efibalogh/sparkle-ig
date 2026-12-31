@@ -2,6 +2,7 @@
 #import "SPKGalleryLockViewController.h"
 #import "../../AssetUtils.h"
 #import "../../Utils.h"
+#import "../Settings/SPKReelsScrollLockManager.h"
 #import "SPKGalleryManager.h"
 #import <LocalAuthentication/LocalAuthentication.h>
 #import "../UI/SPKNotificationCenter.h"
@@ -229,7 +230,16 @@ static NSInteger const kPasscodeLength = 4;
                 [rowStack addArrangedSubview:bio];
             } else if (n == -2) {
                 UIButton *del = [self createKeypadButton:nil tag:-2];
-                UIImage *deleteIcon = [SPKAssetUtils instagramIconNamed:@"backspace" pointSize:24.0];
+                // Instagram dropped its backspace glyph in newer builds; delete.left stands in there,
+                // semibold and a few points smaller to match the padded 24pt IG glyph.
+                UIImage *deleteIcon = [SPKAssetUtils resolvedImageNamed:@"backspace"
+                                                 fallbackSystemName:nil
+                                                          pointSize:24.0
+                                                             weight:UIImageSymbolWeightUnspecified
+                                                             source:SPKResolvedImageSourceInstagramIcon
+                                                      renderingMode:UIImageRenderingModeAlwaysTemplate]
+                    ?: [UIImage systemImageNamed:@"delete.left"
+                               withConfiguration:[UIImageSymbolConfiguration configurationWithPointSize:20.0 weight:UIImageSymbolWeightSemibold]];
                 [del setImage:deleteIcon forState:UIControlStateNormal];
                 [del setTitle:@"" forState:UIControlStateNormal];
                 del.tintColor = [SPKUtils SPKColor_InstagramPrimaryText];
@@ -295,6 +305,9 @@ static NSInteger const kPasscodeLength = 4;
     case SPKGalleryLockModeUnlock:
         self.titleLabel.text = SPKL(@"GALLERY_GALLERY_LOCK_ENTER_PASSCODE_TEXT");
         self.subtitleLabel.text = [NSString stringWithFormat:SPKL(@"GALLERY_GALLERY_LOCK_ENTER_PASSCODE_UNLOCK_VALUE_FORMAT"), protectedName];
+        if (self.lockManager.passcodeRetryDelay > 0.0)
+            self.subtitleLabel.text = [NSString stringWithFormat:SPKL(@"PASSCODE_RETRY_DELAY_FORMAT"),
+                                                                 [SPKReelsScrollLockManager textForInterval:self.lockManager.passcodeRetryDelay]];
         break;
 
     case SPKGalleryLockModeSetPasscode:
@@ -441,7 +454,7 @@ static NSInteger const kPasscodeLength = 4;
         } else {
             [self shakeDots];
             [self.enteredPasscode setString:@""];
-            [self updateDots];
+            [self updateUIForMode];
         }
         break;
     }

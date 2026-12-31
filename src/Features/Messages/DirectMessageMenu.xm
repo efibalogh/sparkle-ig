@@ -567,6 +567,19 @@ static void SPKDMNoteMessageMenuViewModel(id viewModel) {
     return result;
 }
 
+// IG 460 split _setupMenuItemGroup in two; this half builds the IGDSMenu.
+- (id)_menuWithItems:(id)items {
+    id composer = SPKDMComposerFromOverflowController(self);
+    if (!SPKDMUploadMenuEnabled() || !composer) {
+        return %orig;
+    }
+
+    SPKDMSetUploadComposerContext(composer);
+    id result = %orig;
+    SPKDMClearUploadComposerContext();
+    return result;
+}
+
 %end
 
 %hook IGDirectComposer

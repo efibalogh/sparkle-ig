@@ -3,6 +3,8 @@
 #import "../Utils.h"
 #import "../Shared/i18n/SPKLanguagePackUpdater.h"
 #import "../Shared/Updates/SPKUpdateChecker.h"
+#import "../Shared/Updates/SPKUpdateDownloadPresenter.h"
+#import "../Shared/Updates/SPKUpdateDownloader.h"
 #import "SPKHookBisect.h"
 #import "SPKStabilityGuard.h"
 #import "../Features/Tools/SPKNetworkInterceptor.h"
@@ -15,6 +17,9 @@ FOUNDATION_EXPORT void SPKInstallFeedActionButtonHooksIfEnabled(void);
 FOUNDATION_EXPORT void SPKInstallHeaderActionButtonHooksIfEnabled(void);
 FOUNDATION_EXPORT void SPKInstallFollowingFeedHooksIfEnabled(void);
 FOUNDATION_EXPORT void SPKInstallReelsActionButtonHooksIfEnabled(void);
+FOUNDATION_EXPORT void SPKInstallLongformActionButtonHooksIfNeeded(void);
+FOUNDATION_EXPORT void SPKInstallLongformConfirmHooksIfNeeded(void);
+FOUNDATION_EXPORT void SPKInstallLongformPlaybackControlsHooksIfNeeded(void);
 FOUNDATION_EXPORT void SPKInstallStoriesActionButtonHooksIfEnabled(void);
 FOUNDATION_EXPORT void SPKInstallStoryButtonRelayoutHooksIfNeeded(void);
 FOUNDATION_EXPORT void SPKInstallStoryAudioToggleHooksIfEnabled(void);
@@ -22,6 +27,7 @@ FOUNDATION_EXPORT void SPKInstallStoryPlaybackControlsHooksIfEnabled(void);
 FOUNDATION_EXPORT void SPKInstallHideAudioUnavailableToastHooksIfEnabled(void);
 FOUNDATION_EXPORT void SPKInstallHideMetaAIStoryCameraHooksIfNeeded(void);
 FOUNDATION_EXPORT void SPKInstallStoryAutoSaveHooksIfEnabled(void);
+FOUNDATION_EXPORT void SPKInstallStoryOverlayLayoutPassScope(void);
 FOUNDATION_EXPORT void SPKInstallDirectAutoSaveHooksIfEnabled(void);
 FOUNDATION_EXPORT void SPKInstallMessagesActionButtonHooksIfEnabled(void);
 FOUNDATION_EXPORT void SPKInstallAggregatedMediaActionButtonHooksIfEnabled(void);
@@ -40,6 +46,7 @@ FOUNDATION_EXPORT void SPKInstallShareLongPressCopyHooksIfNeeded(void);
 FOUNDATION_EXPORT void SPKInstallShareSheetPinsHooksIfNeeded(void);
 FOUNDATION_EXPORT void SPKInstallSearchPinsHooksIfNeeded(void);
 FOUNDATION_EXPORT void SPKInstallRestoreAccountSearchHooksIfNeeded(void);
+FOUNDATION_EXPORT void SPKInstallHideSearchSuggestionsHooksIfNeeded(void);
 FOUNDATION_EXPORT void SPKInstallHideMetaAIHooksIfEnabled(void);
 FOUNDATION_EXPORT void SPKInstallAccountSwitchHooksIfNeeded(void);
 FOUNDATION_EXPORT void SPKInstallAdBlockingEarlyHooksIfEnabled(void);
@@ -58,6 +65,10 @@ FOUNDATION_EXPORT void SPKInstallDownloadNotificationRoutingHooks(void);
 FOUNDATION_EXPORT void SPKInstallTweakLaunchCriticalHooks(void);
 FOUNDATION_EXPORT void SPKInstallOpenLinkFromClipboardHooksIfEnabled(void);
 FOUNDATION_EXPORT void SPKInstallHideExploreGridHooksIfEnabled(void);
+FOUNDATION_EXPORT void SPKInstallDisableExploreAutoplayHooksIfNeeded(void);
+FOUNDATION_EXPORT void SPKInstallExploreDefaultFeedHooksIfNeeded(void);
+FOUNDATION_EXPORT void SPKInstallExploreTapOpensSearchHooksIfNeeded(void);
+FOUNDATION_EXPORT void SPKInstallExploreRefreshControlsHooksIfNeeded(void);
 FOUNDATION_EXPORT void SPKInstallHideTrendingSearchesHooksIfEnabled(void);
 FOUNDATION_EXPORT void SPKInstallCustomFontHooksIfEnabled(void);
 FOUNDATION_EXPORT void SPKInstallOLEDDarkModeHooksIfEnabled(void);
@@ -83,6 +94,7 @@ FOUNDATION_EXPORT void SPKInstallCommentComposerGalleryUploadHooksIfEnabled(void
 FOUNDATION_EXPORT void SPKInstallHideStoryTrayHooksIfEnabled(void);
 FOUNDATION_EXPORT void SPKInstallHideRepostButtonHooksIfEnabled(void);
 FOUNDATION_EXPORT void SPKInstallHideVisualSearchButtonHooksIfEnabled(void);
+FOUNDATION_EXPORT void SPKInstallHideReelsSocialContextHooksIfEnabled(void);
 FOUNDATION_EXPORT void SPKInstallDisableHomeButtonRefreshHooksIfEnabled(void);
 FOUNDATION_EXPORT void SPKInstallDisableStorySeenHooksIfNeeded(void);
 FOUNDATION_EXPORT void SPKInstallStickerInteractConfirmHooksIfEnabled(void);
@@ -95,6 +107,7 @@ FOUNDATION_EXPORT void SPKInstallReelsPlaybackControlsHooksIfEnabled(void);
 FOUNDATION_EXPORT void SPKInstallReelsStopLoopingHooksIfNeeded(void);
 FOUNDATION_EXPORT void SPKInstallReelsHoldToPauseHooksIfNeeded(void);
 FOUNDATION_EXPORT void SPKInstallDisableScrollingReelsHooksIfEnabled(void);
+FOUNDATION_EXPORT void SPKInstallReelsScrollLockHooksIfLocked(void);
 FOUNDATION_EXPORT void SPKInstallReelsAutoScrollDefaultHooksIfEnabled(void);
 FOUNDATION_EXPORT void SPKInstallFollowIndicatorHooksIfEnabled(void);
 FOUNDATION_EXPORT void SPKInstallProfileAnalyzerVisitTrackerHooksIfEnabled(void);
@@ -117,6 +130,7 @@ FOUNDATION_EXPORT void SPKInstallDisableTypingStatusHooksIfEnabled(void);
 FOUNDATION_EXPORT void SPKInstallFullLastActiveHooksIfEnabled(void);
 FOUNDATION_EXPORT void SPKInstallShhConfirmHooksIfNeeded(void);
 FOUNDATION_EXPORT void SPKInstallHideFriendsMapHooksIfEnabled(void);
+FOUNDATION_EXPORT void SPKInstallInboxTileRowHooksIfEnabled(void);
 FOUNDATION_EXPORT void SPKInstallFakeLocationHooksIfNeeded(void);
 FOUNDATION_EXPORT void SPKInstallFriendsMapFakeLocationButtonHooksIfNeeded(void);
 FOUNDATION_EXPORT void SPKInstallKeepDeletedMessagesHooksIfEnabled(void);
@@ -134,9 +148,11 @@ FOUNDATION_EXPORT void SPKInstallProfileGridHideReelsHooksIfNeeded(void);
 FOUNDATION_EXPORT void SPKInstallProfileExactFollowerCountHooksIfNeeded(void);
 FOUNDATION_EXPORT void SPKInstallProfileHighlightReorderHooksIfNeeded(void);
 FOUNDATION_EXPORT void SPKInstallProfileReelsSortModeHooksIfNeeded(void);
+FOUNDATION_EXPORT void SPKInstallProfileJustWatchedButtonHooksIfNeeded(void);
 FOUNDATION_EXPORT void SPKInstallAudioPageDownloadHooksIfNeeded(void);
 FOUNDATION_EXPORT void SPKInstallDirectMessageMenuHooksIfNeeded(void);
 FOUNDATION_EXPORT void SPKInstallNotesActionsHooksIfEnabled(void);
+FOUNDATION_EXPORT void SPKInstallNotesPauseOtherAudioHooksIfNeeded(void);
 FOUNDATION_EXPORT void SPKInstallHideDirectCallButtonsHooksIfEnabled(void);
 FOUNDATION_EXPORT void SPKInstallHideFlagButtonHooksIfEnabled(void);
 FOUNDATION_EXPORT void SPKInstallFixDuplicateNotificationsHooksIfNeeded(void);
@@ -145,7 +161,8 @@ FOUNDATION_EXPORT void SPKInstallEditsShareFallbackHooksIfNeeded(void);
 FOUNDATION_EXPORT void SPKInstallDisableAppIconGestureHooksIfEnabled(void);
 FOUNDATION_EXPORT void SPKInstallAppIconResetGuardHooksIfNeeded(void);
 FOUNDATION_EXPORT void SPKInstallUnlockStoryPreviewHooksIfEnabled(void);
-FOUNDATION_EXPORT void SPKInstallUnlockMessagePreviewHooksIfEnabled(void);
+FOUNDATION_EXPORT void SPKInstallChatPreviewHooksIfEnabled(void);
+FOUNDATION_EXPORT void SPKInstallChatPreviewScrollHooksIfNeeded(void);
 FOUNDATION_EXPORT void SPKInstallHideViewerPlusButtonHooksIfEnabled(void);
 FOUNDATION_EXPORT void SPKInstallSearchStoryViewersHooksIfEnabled(void);
 FOUNDATION_EXPORT void SPKInstallStoryVideoStickerHooksIfEnabled(void);
@@ -161,10 +178,12 @@ static BOOL SPKShouldSuppressFeatureHooks(void) {
 }
 
 // Hooks that must always install regardless of the kill switch so users keep
-// access to Sparkle Settings (home tab long-press → settings).
+// access to Sparkle Settings (home tab long-press → settings), plus the reels scroll
+// block while a commitment lock holds it on.
 static void SPKInstallEssentialAccessHooks(void) {
     SPKInstallNavigationHooksIfNeeded();
     SPKInstallSettingsShortcutsHooksIfNeeded();
+    SPKInstallReelsScrollLockHooksIfLocked();
 }
 
 // Every feature installer below goes through SPK_INSTALL so a single installer
@@ -186,6 +205,12 @@ void SPKInstallLaunchCriticalHooks(void) {
     // Installed first so requests made during startup are recorded. A no-op
     // unless recording is on.
     SPK_INSTALL(SPKNetworkInterceptorInstallIfEnabled);
+    // A tapped notification can be what launches Instagram, and the tap is delivered
+    // before any surface timer fires. Installed regardless of the toggles: a
+    // notification posted before the user turned them off can still be tapped.
+    SPK_INSTALL(SPKInstallDownloadNotificationRoutingHooks);
+    // That tap can also switch accounts, which the per-account state has to follow.
+    SPK_INSTALL(SPKInstallAccountSwitchHooksIfNeeded);
     // The presence scheduler is constructed while Instagram builds the user
     // session. Installing this with the delayed Messages surface misses that
     // one-time initializer, leaving the configured refresh interval inert.
@@ -207,6 +232,9 @@ void SPKInstallLaunchCriticalHooks(void) {
     SPK_INSTALL(SPKInstallNativeTabBarHooksIfEnabled);
     SPK_INSTALL(SPKInstallTweakLaunchCriticalHooks);
     SPK_INSTALL(SPKInstallFollowingFeedHooksIfEnabled);
+    // Explore's first grid request and the flash cache decide between For You
+    // and Not Personalized right after launch, before any surface timer fires.
+    SPK_INSTALL(SPKInstallExploreDefaultFeedHooksIfNeeded);
     SPK_INSTALL(SPKInstallAdBlockingEarlyHooksIfEnabled);
     // Instagram starts locating (and the Friends Map uploads) as the session comes
     // up. A fake location installed with the delayed Messages surface would let
@@ -283,6 +311,8 @@ void SPKInstallStorySurfaceHooksIfNeeded(void) {
     SPK_INSTALL(SPKInstallHideViewerPlusButtonHooksIfEnabled);
     SPK_INSTALL(SPKInstallSearchStoryViewersHooksIfEnabled);
     SPK_INSTALL(SPKInstallStoryVideoStickerHooksIfEnabled);
+    // Last, so it wraps every overlay layout hook installed above.
+    SPK_INSTALL(SPKInstallStoryOverlayLayoutPassScope);
 }
 
 void SPKInstallReelsSurfaceHooksIfNeeded(void) {
@@ -293,6 +323,9 @@ void SPKInstallReelsSurfaceHooksIfNeeded(void) {
     SPKHookBisectSetCurrentSurface(@"Reels");
     SPK_INSTALL(SPKInstallTweakReelsHooksIfNeeded);
     SPK_INSTALL(SPKInstallReelsActionButtonHooksIfEnabled);
+    SPK_INSTALL(SPKInstallLongformActionButtonHooksIfNeeded);
+    SPK_INSTALL(SPKInstallLongformConfirmHooksIfNeeded);
+    SPK_INSTALL(SPKInstallLongformPlaybackControlsHooksIfNeeded);
     SPK_INSTALL(SPKInstallFeedFilteringHooksIfEnabled);
     SPK_INSTALL(SPKInstallLikeConfirmHooksIfNeeded);
     SPK_INSTALL(SPKInstallReelsPlaybackHooksIfNeeded);
@@ -306,6 +339,7 @@ void SPKInstallReelsSurfaceHooksIfNeeded(void) {
     SPK_INSTALL(SPKInstallReelsAutoScrollDefaultHooksIfEnabled);
     SPK_INSTALL(SPKInstallHideRepostButtonHooksIfEnabled);
     SPK_INSTALL(SPKInstallHideVisualSearchButtonHooksIfEnabled);
+    SPK_INSTALL(SPKInstallHideReelsSocialContextHooksIfEnabled);
     SPK_INSTALL(SPKInstallHideMetricsHooksIfEnabled);
     SPK_INSTALL(SPKInstallTappableTextLinksHooksIfEnabled);
 }
@@ -344,6 +378,7 @@ void SPKInstallMessagesSurfaceHooksIfNeeded(void) {
     SPK_INSTALL(SPKInstallPresenceNotificationsHooksIfEnabled);
     SPK_INSTALL(SPKInstallShhConfirmHooksIfNeeded);
     SPK_INSTALL(SPKInstallHideFriendsMapHooksIfEnabled);
+    SPK_INSTALL(SPKInstallInboxTileRowHooksIfEnabled);
     SPK_INSTALL(SPKInstallFriendsMapFakeLocationButtonHooksIfNeeded);
     SPK_INSTALL(SPKInstallKeepDeletedMessagesHooksIfEnabled);
     SPK_INSTALL(SPKInstallCallConfirmHooksIfEnabled);
@@ -352,9 +387,11 @@ void SPKInstallMessagesSurfaceHooksIfNeeded(void) {
     SPK_INSTALL(SPKInstallDMRefreshConfirmHooksIfEnabled);
     SPK_INSTALL(SPKInstallDirectMessageMenuHooksIfNeeded);
     SPK_INSTALL(SPKInstallNotesActionsHooksIfEnabled);
+    SPK_INSTALL(SPKInstallNotesPauseOtherAudioHooksIfNeeded);
     SPK_INSTALL(SPKInstallHideDirectCallButtonsHooksIfEnabled);
     SPK_INSTALL(SPKInstallHideFlagButtonHooksIfEnabled);
-    SPK_INSTALL(SPKInstallUnlockMessagePreviewHooksIfEnabled);
+    SPK_INSTALL(SPKInstallChatPreviewHooksIfEnabled);
+    SPK_INSTALL(SPKInstallChatPreviewScrollHooksIfNeeded);
     SPK_INSTALL(SPKInstallHideRecentSearchesHooksIfEnabled);
     SPK_INSTALL(SPKInstallDetailedColorPickerHooksIfEnabled);
     SPK_INSTALL(SPKInstallHeaderActionButtonHooksIfEnabled);
@@ -378,6 +415,7 @@ void SPKInstallProfileSurfaceHooksIfNeeded(void) {
     SPK_INSTALL(SPKInstallProfileExactFollowerCountHooksIfNeeded);
     SPK_INSTALL(SPKInstallProfileHighlightReorderHooksIfNeeded);
     SPK_INSTALL(SPKInstallProfileReelsSortModeHooksIfNeeded);
+    SPK_INSTALL(SPKInstallProfileJustWatchedButtonHooksIfNeeded);
     SPK_INSTALL(SPKInstallProfileAnalyzerVisitTrackerHooksIfEnabled);
     // Not a hook: re-scans the active account when its last scan is older than the
     // chosen interval.
@@ -398,13 +436,12 @@ void SPKInstallGeneralUIHooksIfNeeded(void) {
     [SPKLanguagePackUpdater checkForUpdatesIfDue];
     // Not a hook either: offers a newer Sparkle once launch settles, refreshing the feed when due.
     [SPKUpdateChecker scheduleLaunchCheck];
-    SPK_INSTALL(SPKInstallAccountSwitchHooksIfNeeded);
+    // Not a hook: picks an update download back up, or drops one the installed version made obsolete.
+    [SPKUpdateDownloadPresenter startObserving];
+    [SPKUpdateDownloader restoreIfNeeded];
     SPK_INSTALL(SPKInstallTweakGeneralUIHooksIfNeeded);
     // Not a hook: shows the floating debug button from Tools > Diagnostics.
     SPK_INSTALL(SPKInstallDebugButtonIfEnabled);
-    // Installed regardless of the toggle: a notification posted before the user
-    // turned it off can still be tapped afterwards.
-    SPK_INSTALL(SPKInstallDownloadNotificationRoutingHooks);
     SPK_INSTALL(SPKInstallSharedLinkCleanupHooksIfEnabled);
     // Installed regardless of the setting: the mode is read on every browser launch.
     SPK_INSTALL(SPKInstallBrowserLinkRoutingHooksIfNeeded);
@@ -412,12 +449,19 @@ void SPKInstallGeneralUIHooksIfNeeded(void) {
     SPK_INSTALL(SPKInstallShareSheetPinsHooksIfNeeded);
     SPK_INSTALL(SPKInstallSearchPinsHooksIfNeeded);
     SPK_INSTALL(SPKInstallRestoreAccountSearchHooksIfNeeded);
+    SPK_INSTALL(SPKInstallHideSearchSuggestionsHooksIfNeeded);
     SPK_INSTALL(SPKInstallHideMetaAIHooksIfEnabled);
     // Installed regardless of the toggles: both are read at call time.
     SPK_INSTALL(SPKInstallHideMuseHooksIfNeeded);
     SPK_INSTALL(SPKInstallNoSuggestedUsersHooksIfEnabled);
     SPK_INSTALL(SPKInstallOpenLinkFromClipboardHooksIfEnabled);
     SPK_INSTALL(SPKInstallHideExploreGridHooksIfEnabled);
+    // Installed regardless of the setting: it is read on every playback event.
+    SPK_INSTALL(SPKInstallDisableExploreAutoplayHooksIfNeeded);
+    // Installed regardless of the setting: it is read on every Explore tap.
+    SPK_INSTALL(SPKInstallExploreTapOpensSearchHooksIfNeeded);
+    // Installed regardless of the settings: both are read at call time.
+    SPK_INSTALL(SPKInstallExploreRefreshControlsHooksIfNeeded);
     SPK_INSTALL(SPKInstallSquareGridHooksIfEnabled);
     SPK_INSTALL(SPKInstallHideTrendingSearchesHooksIfEnabled);
     SPK_INSTALL(SPKInstallCustomFontHooksIfEnabled);

@@ -18,6 +18,7 @@
 #import "../MediaDownload/SPKMediaQualityManager.h"
 #import "../MediaPreview/SPKFullScreenMediaPlayer.h"
 #import "../MediaPreview/SPKMediaItem.h"
+#import "../MediaPreview/SPKPlaybackHandoff.h"
 #import "../../Features/Instants/InstantsResolver.h"
 #import "../Instants/SPKInstantsAutoSave.h"
 #import "../Instants/SPKInstantsManualSeenUsers.h"
@@ -1938,7 +1939,8 @@ static CGSize SPKCustomButtonIconDisplaySize(NSString *identifier, SPKActionButt
                    [identifier isEqualToString:kSPKActionDownloadAudio] ||
                    [identifier isEqualToString:kSPKActionDownloadAudioGallery] ||
                    [identifier isEqualToString:kSPKActionPlayAudio] ||
-                   [identifier isEqualToString:kSPKActionCopyCaption]) {
+                   [identifier isEqualToString:kSPKActionCopyCaption] ||
+                   [identifier isEqualToString:kSPKActionExpand]) {
             // Actions without a dedicated 44pt _reels asset render at 28pt.
             width = height = 28.0;
         }
@@ -2721,6 +2723,10 @@ static void SPKPerformBatchDownloadWithQualityPrompt(NSArray<SPKResolvedMediaEnt
                     dispatch_async(dispatch_get_main_queue(), ^{
                         if (!cancelled)
                             startDownload();
+                        // The mark only stops the resumed action from fetching
+                        // again; a failure stays retryable on the next tap.
+                        if (!response)
+                            [SPKMediaQualityManager clearWebPhotoCandidatesFetchedForPK:topPK];
                     });
                 }];
                 return;
@@ -3051,6 +3057,13 @@ static BOOL SPKExecuteCommonAction(NSString *identifier,
         NSInteger previewIndex = SPKPreviewIndexForEntry(currentEntry, previewEntries,
                                                          SPKResolveCurrentIndexForContext(context));
         NSInteger clampedIndex = SPKClampedIndex(previewIndex, (NSInteger)playerItems.count);
+        SPKMediaItem *startItem = playerItems[(NSUInteger)clampedIndex];
+        if (startItem.mediaType == SPKMediaItemTypeVideo && context.playbackTimeResolver &&
+            SPKExpandedVideoResumeEnabled()) {
+            startItem.startTime = MAX(0, context.playbackTimeResolver(context));
+            if (context.playbackReturnResolver)
+                startItem.playbackReturnHandler = context.playbackReturnResolver(context);
+        }
         // What opens is the confirmation; only the tap is felt.
         SPKNotificationTriggerHaptic(identifier, SPKNotificationToneInfo);
         [SPKFullScreenMediaPlayer showMediaItems:playerItems
@@ -3552,6 +3565,10 @@ BOOL SPKExecuteActionIdentifier(NSString *identifier, SPKActionButtonContext *co
                 dispatch_async(dispatch_get_main_queue(), ^{
                     if (!cancelled)
                         SPKExecuteActionIdentifier(identifier, context, isDefaultTap);
+                    // The mark only stops the re-run from fetching again; a
+                    // failure stays retryable on the next tap.
+                    if (!response)
+                        [SPKMediaQualityManager clearWebPhotoCandidatesFetchedForPK:topPK];
                 });
             }];
             return YES;
@@ -4053,8 +4070,10 @@ void SPKConfigureActionButton(UIButton *button, SPKActionButtonContext *context)
     button.hidden = NO;
 
     NSString *defaultIdentifier = SPKResolvedDefaultActionIdentifier(visibleActions, context.source);
-    UIImage *defaultImage = SPKButtonDefaultImage(defaultIdentifier, context.source, context);
-    SPKSetButtonVisualImage(button, defaultImage, context.source, defaultIdentifier);
+    // Instants already draws the plain white 24pt icon.
+    SPKActionButtonSource iconSource = context.usesInlineIcon ? SPKActionButtonSourceInstants : context.source;
+    UIImage *defaultImage = SPKButtonDefaultImage(defaultIdentifier, iconSource, context);
+    SPKSetButtonVisualImage(button, defaultImage, iconSource, defaultIdentifier);
     BOOL shouldOpenMenuOnTap = [defaultIdentifier isEqualToString:kSPKActionNone];
     SPKActionButtonConfiguration *configuration = [SPKActionButtonConfiguration configurationForSource:context.source
                                                                                             topicTitle:context.settingsTitle ?: SPKActionButtonTopicTitleForSource(context.source)
@@ -4062,7 +4081,7 @@ void SPKConfigureActionButton(UIButton *button, SPKActionButtonContext *context)
                                                                                        defaultSections:SPKActionButtonDefaultSectionsForSource(context.source)];
     // Instants builds its menu contents when it opens (below), so the bulk count is read there
     // instead. Resolving every snap's URLs here ran inside the header's layout pass.
-    BOOL defersMenu = context.source == SPKActionButtonSourceFeed || context.source == SPKActionButtonSourceInstants;
+    BOOL defersMenu = context.defersMenu || context.source == SPKActionButtonSourceFeed || context.source == SPKActionButtonSourceInstants;
     NSUInteger bulkEntryCount = 0;
     if (context.source != SPKActionButtonSourceInstants) {
         id bulkMedia = SPKResolveBulkMediaForContext(context);

@@ -19,6 +19,7 @@ static CGFloat const kSPKInfoSheetChromeHeight = 60.0;
 static CGFloat const kSPKInfoSheetMinimumHeight = 180.0;
 
 NSString *const SPKTopicSectionInfoSheetKey = @"spk_usesInfoSheet";
+NSString *const SPKTopicSectionFooterProviderKey = @"spk_footerProvider";
 
 NSArray<SPKSetting *> *SPKSettingsHelpRowsInSection(NSDictionary *section) {
     if (![section isKindOfClass:[NSDictionary class]])

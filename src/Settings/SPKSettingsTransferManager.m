@@ -14,6 +14,7 @@
 #import "../Shared/Gallery/SPKGalleryManager.h"
 #import "../Shared/Gallery/SPKGalleryPaths.h"
 #import "../Shared/Settings/SPKSettingsLockManager.h"
+#import "../Shared/Settings/SPKReelsScrollLockManager.h"
 #import "../Shared/UI/SPKIGAlertPresenter.h"
 #import "../Utils.h"
 #import "SPKAppIconCatalog.h"
@@ -100,6 +101,8 @@ static BOOL SPKIsSPKPreferenceKey(NSString *key) {
         // user-set keys of that group that aren't registered defaults / settings rows
         // silently fall out of export (and per-account variants too). Sparkle-specific
         // prefixes only; avoid generic ones (app_, dm_, enable_) that IG might also use.
+        // explore_ is left out on purpose: Instagram uses it too, and every Explore
+        // key Sparkle stores is a registered default, so it is exported without it.
         prefixes = @[
             @"feed_",
             @"general_",
@@ -160,10 +163,23 @@ static NSSet<NSString *> *SPKTransferExcludedKeys(void) {
         excluded = [NSSet setWithArray:@[
             @"app_safe_startup",
             @"app_startup_profiling",
+            // What Explore last showed on this install, used to steer the first
+            // request at launch. Carried elsewhere it would steer an account that
+            // may not offer the switch.
+            @"explore_saved_non_personalized",
+            @"explore_saved_switch_available",
+            // Which accounts Instagram gave its own button to, as last seen here.
+            @"profile_just_watched_server_accounts",
             SPKPreferenceMigrationsCompletedKey
         ]];
     });
     return excluded;
+}
+
+// Keys a reset or import must neither clear nor overwrite right now: a setting held
+// on by a commitment lock. Exports still include them.
+static BOOL SPKTransferKeyIsLocked(NSString *key) {
+    return [key isEqualToString:@"reels_disable_scrolling"] && [SPKReelsScrollLockManager sharedManager].isLocked;
 }
 
 static NSSet<NSString *> *SPKExportedPreferenceKeys(void) {
@@ -1458,11 +1474,13 @@ static NSString *SPKTransferArchiveFilename(BOOL includeSettings, BOOL includeGa
                 NSString *targetPK = SPKPerAccountModeActive() ? currentPK : nil;
                 if (targetPK.length > 0) {
                     for (NSString *key in SPKPerAccountOverrideKeys(SPKTransferAccountScopeCurrentAccount, targetPK)) {
-                        [defaults removeObjectForKey:key];
+                        if (!SPKTransferKeyIsLocked(key))
+                            [defaults removeObjectForKey:key];
                     }
                 } else {
                     for (NSString *key in SPKExportedPreferenceKeys()) {
-                        [defaults removeObjectForKey:key];
+                        if (!SPKTransferKeyIsLocked(key))
+                            [defaults removeObjectForKey:key];
                     }
                 }
                 [prefs enumerateKeysAndObjectsUsingBlock:^(NSString *key, id value, BOOL *stop) {
@@ -1474,13 +1492,14 @@ static NSString *SPKTransferArchiveFilename(BOOL includeSettings, BOOL includeGa
             } else {
                 // ALL ACCOUNTS: verbatim restore — clear every scope key, apply as stored.
                 for (NSString *key in SPKExportedPreferenceKeysForScope(SPKTransferAccountScopeAllAccounts, nil)) {
-                    [defaults removeObjectForKey:key];
+                    if (!SPKTransferKeyIsLocked(key))
+                        [defaults removeObjectForKey:key];
                 }
                 [prefs enumerateKeysAndObjectsUsingBlock:^(NSString *key, id value, BOOL *stop) {
                     NSString *pk = nil, *baseKey = nil;
                     BOOL isPerAccount = SPKParsePerAccountKey(key, &pk, &baseKey);
                     NSString *availabilityKey = isPerAccount ? baseKey : key; // availability keyed by base pref
-                    if (!SPKPrefIsAvailable(availabilityKey))
+                    if (!SPKPrefIsAvailable(availabilityKey) || SPKTransferKeyIsLocked(key))
                         return;
                     [defaults setObject:value forKey:key];
                 }];
@@ -1676,12 +1695,14 @@ static NSString *SPKTransferArchiveFilename(BOOL includeSettings, BOOL includeGa
                                                                                       // and other accounts are untouched, so this account falls back to
                                                                                       // the global/default values. The passcode is device-global, so leave it.
                                                                                       for (NSString *key in SPKPerAccountOverrideKeys(SPKTransferAccountScopeCurrentAccount, currentPK)) {
-                                                                                          [defaults removeObjectForKey:key];
+                                                                                          if (!SPKTransferKeyIsLocked(key))
+                                                                                              [defaults removeObjectForKey:key];
                                                                                       }
                                                                                   } else {
                                                                                       // Clear global keys AND every account's per-account overrides.
                                                                                       for (NSString *key in SPKExportedPreferenceKeysForScope(SPKTransferAccountScopeAllAccounts, nil)) {
-                                                                                          [defaults removeObjectForKey:key];
+                                                                                          if (!SPKTransferKeyIsLocked(key))
+                                                                                              [defaults removeObjectForKey:key];
                                                                                       }
                                                                                       [[SPKSettingsLockManager sharedManager] removePasscode];
                                                                                   }
@@ -1716,7 +1737,8 @@ static NSString *SPKTransferArchiveFilename(BOOL includeSettings, BOOL includeGa
                                                                                   // override so the built-in default is restored for what the user
                                                                                   // is looking at, while other accounts' overrides survive.
                                                                                   for (NSString *key in keys) {
-                                                                                      [defaults removeObjectForKey:key];
+                                                                                      if (!SPKTransferKeyIsLocked(key))
+                                                                                          [defaults removeObjectForKey:key];
                                                                                       NSString *effectiveKey = SPKEffectivePreferenceKey(key);
                                                                                       if (![effectiveKey isEqualToString:key])
                                                                                           [defaults removeObjectForKey:effectiveKey];

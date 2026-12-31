@@ -119,6 +119,11 @@ static NSArray<SPKSetting *> *SPKFeedHeaderDestinationSwitches(void) {
                                            icon:SPKSettingsIcon(@"volume_off")
                                     defaultsKey:@"feed_expanded_vid_start_muted"],
                                SPKL(@"FEED_MEDIA_START_EXPANDED_VIDEOS_MUTED_HELP")),
+            SPKSettingMarkedNew(SPKSettingWithHelp([SPKSetting switchCellWithTitle:SPKL(@"FEED_MEDIA_RESUME_EXPANDED_VIDEOS_TITLE")
+                                                                              icon:SPKSettingsIcon(@"play")
+                                                                       defaultsKey:@"feed_expanded_vid_resume"],
+                                                  SPKL(@"FEED_MEDIA_RESUME_EXPANDED_VIDEOS_HELP")),
+                                @"v1.8.0"),
         ],
                         nil),
         SPKTopicSection(SPKL(@"FEED_REFRESH_HEADER"), @[

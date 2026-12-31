@@ -13,11 +13,15 @@ NSDictionary *SPKTopicSection(NSString *header, NSArray *rows, NSString *_Nullab
 /// info button and a group with one keeps a plain footer; pass YES to force the
 /// button (the group still needs a header to host it) or NO to force the footer.
 NSDictionary *SPKTopicSectionWithInfoSheet(NSDictionary *section, BOOL usesInfoSheet);
+/// Gives a section a footer read each time it is drawn, for a state that changes.
+NSDictionary *SPKTopicSectionWithFooterProvider(NSDictionary *section, NSString *_Nullable (^provider)(void));
 FOUNDATION_EXPORT CGFloat const SPKSettingsCellIconPointSize;
 UIImage *SPKSettingsIcon(NSString *name);
 UIImage *SPKSettingsSystemIcon(NSString *name, CGFloat pointSize, UIImageSymbolWeight weight);
 /// Playback controls row icon; IG builds without the speed glyph (410) get an SF Symbol.
 UIImage *SPKSettingsPlaybackIcon(void);
+/// Tap row icon (a pointing hand); IG builds without the glyph (410) get an SF Symbol.
+UIImage *SPKSettingsTapIcon(void);
 SPKSetting *SPKSettingApplyIconTint(SPKSetting *setting, UIColor *_Nullable tintColor);
 /// Attaches `helpText` to a row built inline inside a section's row array.
 SPKSetting *SPKSettingWithHelp(SPKSetting *setting, NSString *helpText);
@@ -32,8 +36,11 @@ UIMenu *SPKProfileGridFilterModeMenu(void);
 /// "Keep Speed For" choices for a playback controls scope key (`stories_playback_speed_scope`, ...).
 UIMenu *SPKPlaybackSpeedScopeMenu(NSString *defaultsKey);
 UIMenu *SPKMainFeedModeMenu(void);
+UIMenu *SPKExploreFeedModeMenu(void);
+UIMenu *SPKExploreTabTapMenu(void);
 UIMenu *SPKSeenButtonPositionMenu(void);
 UIMenu *SPKHiddenChatsRevealResetMenu(void);
+UIMenu *SPKMessagePreviewSizeMenu(void);
 UIMenu *SPKLastActiveFormatMenu(void);
 UIMenu *SPKLiquidGlassModeMenu(void);
 UIMenu *SPKLiquidGlassTabBarStateMenu(void);

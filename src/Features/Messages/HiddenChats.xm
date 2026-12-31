@@ -655,7 +655,8 @@ static NSString *SPKHiddenChatsRecipientSearchText(id controller) {
     NSString *recorded = objc_getAssociatedObject(controller, kSPKHiddenChatsSearchQueryKey);
     if (recorded.length > 0)
         return recorded;
-    id searchBar = [SPKUtils getIvarForObj:controller name:"_searchBar"];
+    // The controller is Swift since 458, which drops the underscore.
+    id searchBar = [SPKUtils getIvarForObj:controller name:"_searchBar"] ?: [SPKUtils getIvarForObj:controller name:"searchBar"];
     if ([searchBar respondsToSelector:@selector(text)]) {
         id text = ((id (*)(id, SEL))objc_msgSend)(searchBar, @selector(text));
         if ([text isKindOfClass:[NSString class]])

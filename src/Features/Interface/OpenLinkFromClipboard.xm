@@ -41,6 +41,9 @@ static NSString *SPKClipboardMediaShortcode(NSURL *url) {
     NSArray<NSString *> *components = url.pathComponents;
     for (NSUInteger index = 0; index + 1 < components.count; index++) {
         NSString *component = components[index].lowercaseString;
+        // /reels/audio/<id>/ is an audio page, not a reel whose shortcode is "audio".
+        if ([component isEqualToString:@"reels"] && [components[index + 1].lowercaseString isEqualToString:@"audio"])
+            return nil;
         if ([component isEqualToString:@"p"] ||
             [component isEqualToString:@"reel"] ||
             [component isEqualToString:@"reels"] ||
@@ -241,6 +244,21 @@ static BOOL SPKOpenClipboardLinkIfPresent(void) {
     if (!SPKCanAttemptOpenInstagramClipboardURL(url)) {
         SPKLog(@"Interface", @"[Sparkle] Explore long-press: clipboard (%@) is not an openable Instagram link", clipboard.length ? clipboard : @"<empty>");
         return NO;
+    }
+
+    // An audio page opens over the current screen with no lookup: the page is
+    // built from the ID in the link, and only falls back to Instagram's router
+    // when that is not possible.
+    NSArray<NSString *> *pathParts = url.pathComponents;
+    BOOL isAudioPage = [url.scheme.lowercaseString hasPrefix:@"http"] && pathParts.count >= 4 &&
+                       [pathParts[1].lowercaseString isEqualToString:@"reels"] &&
+                       [pathParts[2].lowercaseString isEqualToString:@"audio"];
+    if (isAudioPage && SPKOpenPostPushMediaURL(url, topMostController(), ^{
+            SPKOpenClipboardURLWithSavedRoutingBypass(url);
+        }, nil)) {
+        SPKLog(@"Interface", @"[Sparkle] Explore long-press: opening audio page %@", url);
+        SPKFireClipboardHoldHaptic();
+        return YES;
     }
 
     // A highlight link names its reel outright, so the viewer opens directly.

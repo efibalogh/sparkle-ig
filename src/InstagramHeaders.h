@@ -71,10 +71,17 @@
 
 @interface IGExploreGridViewController : IGViewController
 - (void)spk_updateExploreGridVisibility;
+// Present on 410 and 459.
+- (void)scrollToTopAnimated:(BOOL)animated;
+- (void)_handleRefreshControlTriggered:(id)sender;
 @end
 
 @interface IGExploreViewController : IGViewController
 - (void)spk_updateExploreShimmerVisibility;
+// Present on 410 and 459.
+- (void)showSearchControllerAnimated:(BOOL)animated;
+- (BOOL)isSearchShowing;
+- (void)scrollToTopOnTappedTabBar;
 @end
 
 @interface UIImage ()
@@ -195,6 +202,10 @@
 - (UINavigationController *)navigationViewControllerForAppSurfaceIntent:(IGMainAppSurfaceIntent *)intent;
 - (void)setSelectedTabBarSurface:(IGMainAppSurfaceIntent *)surface animated:(BOOL)animated;
 - (void)_exploreButtonLongPressed:(id)gesture;
+- (BOOL)isOnExplore;
+- (IGExploreViewController *)exploreViewController;
+// 459, not on 410.
+- (IGExploreViewController *)exploreViewControllerIfInstantiated;
 - (void)_updateTabBarVisibilityForController:(id)controller;
 // Native UITabBarController path (451+), driven by IGNativeTabBarControllerCoordinator.
 - (NSArray *)_nativeOrderedSurfacesForHorizontalSizeClass:(UIUserInterfaceSizeClass)sizeClass;
@@ -371,6 +382,13 @@
 @interface IGSundialViewerPhotoView : UIView
 @end
 
+// Activity line under a reel caption (liked by, followed by, reposted by, tagged by).
+// IGBouncyButton subclass on 410 and 458; the Swift controls overlay owns it.
+@interface IGSundialSocialContextButton : UIView
+@property (readonly, nonatomic) long long socialContextType;
+- (void)revealTextAnimated:(BOOL)animated;
+@end
+
 @interface IGImageProgressView : UIView
 @property (retain, nonatomic) IGImageSpecifier *imageSpecifier;
 @end
@@ -508,6 +526,7 @@
 // notification that arrives while the app is in the foreground; it recognizes only
 // its own, so anything else is presented as nothing at all.
 @interface IGAppCoordinator : NSObject
++ (instancetype)sharedInstance;
 - (void)userNotificationCenter:(id)center willPresentNotification:(id)notification withCompletionHandler:(id)handler;
 - (BOOL)application:(id)application openURL:(NSURL *)url options:(id)options;
 - (void)scene:(id)scene willConnectToSession:(id)session options:(id)options window:(id)window;
@@ -662,6 +681,13 @@
 - (void)tryShowQuickSnapPeek;
 @end
 
+// IG 458+: IGDirectInboxCameraMedia.IGDirectInboxCameraMediaFeature (Swift).
+@interface IGDirectInboxCameraMediaFeature : NSObject
+- (id)viewControllerForCameraMediaCoordinator;
+- (void)layoutQuickSnapPeekIfNeeded;
+- (void)cameraMediaCoordinator_layoutQuickSnapPeekIfNeeded;
+@end
+
 // Swift class (IGQuickSnapExperimentation module). The class methods are thin
 // @objc thunks; Swift callers inline the gate, so only ObjC call sites see a hook.
 @interface IGQuickSnapExperimentationHelper : NSObject
@@ -745,6 +771,7 @@
 
 @interface IGListAdapter : NSObject
 @property (nonatomic, readonly) UICollectionView *collectionView;
+- (NSInteger)sectionForSectionController:(id)controller;
 - (void)performUpdatesAnimated:(BOOL)animated completion:(void (^)(BOOL finished))completion;
 @end
 
@@ -805,6 +832,12 @@
 @property (readonly, copy, nonatomic) NSString *pk;
 @property (readonly, copy, nonatomic) NSString *mediaId;
 @property (readonly, copy, nonatomic) IGDate *createdAtDate;
+@end
+
+// Docked primary/secondary button pair; the chat customize sheet's Apply is its
+// primary button (Confirm Changing Theme).
+@interface IGDSBottomButtonsView : UIView
+- (void)_primaryButtonTapped:(id)sender;
 @end
 
 // Inbox row view model — its `socialContextText` carries the "Active Xh ago"
@@ -885,16 +918,6 @@
 @end
 
 @interface IGDirectInboxConfig : NSObject
-@end
-
-@interface IGDirectInboxFeatureManager : NSObject
-- (BOOL)_isChatPeekEligibleForThreadId:(id)threadId;
-- (BOOL)_isChatPeekEligibleForThreadId:(id)threadId experience:(id)experience;
-@end
-
-@interface _TtC29IGConsumerSubsDirectChatPeeks35IGDirectInboxChatPeekPreviewHandler : NSObject
-- (id)previewViewControllerForThreadId:(id)threadId userSession:(id)session containerWidth:(double)width;
-- (id)previewViewControllerForThreadId:(id)threadId userSession:(id)session containerWidth:(double)width experience:(id)experience;
 @end
 
 @interface _TtC39IGDirectLightweightThreadViewController39IGDirectLightweightThreadViewController : UIViewController
@@ -992,6 +1015,45 @@
 - (id)evaluateEligibilityWithReelViewModel:(id)model userSession:(id)session;
 @end
 
+// What a closed story peek reports: the server request and the analytics event.
+@interface IGStoriesMarkPeekedMutationBuilder : NSObject
++ (id)builderWithMediaIds:(id)ids;
+@end
+
+@interface FBAnalyticsEvent : NSObject
+@property (readonly, nonatomic) NSString *eventName;
+@end
+
+@interface FBAnalyticsCoreLogger : NSObject
+- (void)_captureAnalyticsEvent:(id)event;
+@end
+
+// IGConsumerSubsStoryPeek.IGConsumerSubsStoryPeekCoordinator — IG 447+ owner of one
+// story tray's peek. `below` returns the ring the peek grows out of, `gesture` is 1
+// for a long press, and the handler runs when the peek could not be shown.
+@interface _TtC23IGConsumerSubsStoryPeek34IGConsumerSubsStoryPeekCoordinator : NSObject
+@property (nonatomic, weak) id delegate;
+@property (nonatomic) BOOL isPeekActive;
++ (instancetype)forStoryTrayWithUserSession:(id)session dataController:(id)controller entryPoint:(long long)point prefetcherDataSource:(id)source;
+- (void)launchPeekViewControllerBelow:(UIView * (^)(void))below viewModel:(id)model story:(id)story peekMode:(id)mode pogPosition:(long long)position from:(UIViewController *)from gesture:(long long)gesture abortedPeekHandler:(void (^)(void))handler;
+@end
+
+@interface IGStoryMap : NSObject
+- (id)storyReelWithPK:(NSString *)pk;
+@end
+
+@interface IGStoryTrayControllerContext : NSObject
+- (id)storyPeekPrefetcherDataSource;
+@end
+
+// IGStoryTrayControllerSwift.IGStoryTrayController_swift — Swift twin of the story
+// tray controller, picked over IGStoryTrayController_objc by a server experiment.
+@interface _TtC26IGStoryTrayControllerSwift27IGStoryTrayController_swift : NSObject
+@property (nonatomic, readonly) IGListAdapter *listAdapter;
+- (UIView *)storyCellForReelPK:(NSString *)pk;
+- (void)traySectionController:(id)controller didLongPressCell:(id)cell;
+@end
+
 @interface IGUFIInteractionCountsView : UIView
 @end
 
@@ -1043,6 +1105,7 @@
 @end
 
 @interface IGMainAppSurfaceIntent : NSObject
++ (id)timeline;
 - (id)tabStringFromSurfaceIntent;
 @end
 
@@ -1090,6 +1153,7 @@
 @interface IGStoryTrayViewModel : NSObject
 @property (nonatomic, readonly) NSString *pk;
 @property (nonatomic, readonly) BOOL isUnseenNux;
+@property (nonatomic, readonly) BOOL isCurrentUserReel;
 - (id)diffIdentifier;
 @end
 
@@ -1241,6 +1305,7 @@
 
 @interface IGGalleryVideoStickerView : UIView
 - (id)initWithModel:(id)model;
+- (id)initWithModel:(id)model audioStatusAnnouncing:(id)announcing;
 @end
 
 @interface IGStoryMediaCompositionEditingViewController : UIViewController
@@ -1376,6 +1441,7 @@ typedef FLEXAlertAction *_Nonnull (^FLEXAlertActionHandler)(void (^handler)(NSAr
 @end
 
 @interface IGAccountSwitcher : NSObject
+- (BOOL)canSwitchAccounts;
 - (long long)switchToUser:(id)user destinationAppSurface:(id)surface destinationURL:(id)url entryPoint:(long long)point loggingData:(id)data;
 - (long long)switchToUserWithPK:(id)pk destinationAppSurface:(id)surface destinationURL:(id)url entryPoint:(long long)point loggingData:(id)data;
 @end
@@ -1480,4 +1546,67 @@ typedef struct {
 @interface IGCameraToolsMenu : UIView
 - (id)initWithTools:(id)tools store:(id)store;
 - (id)initWithTools:(id)tools userSession:(id)session;
+@end
+
+// GraphQL input models (FBSharedFramework); toDictionary is what each input serializes into.
+@interface FBGraphQLInput : NSObject
+- (id)toDictionary;
+@end
+
+// Instagram's audio session owner (FBSharedFramework). Surfaces claim audio by
+// registering an IGAudioSessionClient; the manager merges every active client's
+// options, so an exclusive client drops the mix-with-others option and iOS
+// interrupts other apps. 458 adds activate/deactivate on the client itself.
+@interface IGAudioSessionClient : NSObject
++ (id)newExclusiveClient;
+- (void)activateClientWithCompletion:(id)completion;
+- (void)deactivateClientWithCompletion:(id)completion;
+@end
+
+@interface IGAudioSessionManager : NSObject
++ (id)sharedInstance;
+- (void)_registerAndActivateAudioClient:(id)client completion:(id)completion;
+- (void)unregisterClient:(id)client;
+@end
+
+// The long-form video viewer (455 and later, Swift). The footer holds the like,
+// comment, repost, share and save row; the nav bar holds the mute, full-screen and
+// menu buttons and is the only button row left in landscape.
+@interface IGLongformVideoUFIFooterView : UIView
+- (void)didTapLike;
+- (void)didTapRepost;
+@end
+
+@interface IGLongformVideoNavBarTrailingButtonGroupView : UIView
+@end
+
+@interface IGLongformSurfaceViewController : UIViewController
+- (void)handleDoubleTapLike:(UITapGestureRecognizer *)gesture;
+// Toggles playback and returns whether the video is playing afterwards.
+- (BOOL)accessibilityTogglePlayPause;
+- (void)videoView:(id)view didUpdatePlaybackStatus:(id)status;
+@end
+
+// The Swift video view (_TtC11IGVideoView11IGVideoView) and its status snapshot.
+@interface IGVideoViewPlaybackStatus : NSObject
+@property (nonatomic, readonly) double currentTime;
+@property (nonatomic, readonly) double totalTime;
+@end
+
+@interface IGVideoView : UIView
+@property (nonatomic, readonly) IGVideoViewPlaybackStatus *playbackStatus;
+- (NSNumber *)playbackSpeed;
+- (void)setPlaybackSpeedWithSpeed:(float)speed;
+- (void)seekTo:(double)time trigger:(long long)trigger withPreciseTime:(BOOL)precise completion:(id)completion;
+@end
+
+// IGVideoPlayable, the player behind it.
+@protocol SPKIGVideoPlayable <NSObject>
+@property (nonatomic, readonly) BOOL hasPlayIntent;
+@end
+
+// Instagram holds a window in portrait unless its root view controller has this protocol.
+@protocol IGRotationProvidingRootViewControllerType <NSObject>
+- (UIInterfaceOrientationMask)supportedInterfaceOrientationsForCurrentWindow;
+- (BOOL)shouldUseSupportedInterfaceOrientationsForOtherWindows;
 @end

@@ -50,10 +50,30 @@ static BOOL SPKSeenReceiptGuardIsAllowed(NSString *threadId) {
     return allowed;
 }
 
-// The update action's mark-seen field: set for a read receipt, nil for reactions,
-// unsends and the other message updates that share this path.
+// The mark type's case, in Instagram's coding order (same on 410 and 458):
+// 0 thread item seen, 1 visual item seen, 2 visual item replayed,
+// 3 visual item screenshotted, 4 thread item watched (a voice message played).
+static const unsigned long long kSPKMarkTypeThreadItemSeen = 0;
+
+// The update action's mark-seen field: set for a mark, nil for reactions, unsends
+// and the other message updates that share this path. Only the thread item seen
+// mark is the chat read receipt. The others are per-message marks: blocking the
+// watched one keeps a listened voice message showing as unplayed, and visual
+// message seen is governed by its own setting in the viewer.
 static BOOL SPKSeenReceiptGuardIsReceipt(id update) {
-    return [SPKUtils getIvarForObj:update name:"_markSeen_type"] != nil;
+    id markType = [SPKUtils getIvarForObj:update name:"_markSeen_type"];
+    if (!markType)
+        return NO;
+    Ivar subtypeIvar = class_getInstanceVariable([markType class], "_subtype");
+    // Without the case field, err on the side of holding the receipt back.
+    if (!subtypeIvar)
+        return YES;
+    unsigned long long subtype = *(unsigned long long *)((uint8_t *)(__bridge void *)markType + ivar_getOffset(subtypeIvar));
+    if (subtype != kSPKMarkTypeThreadItemSeen) {
+        SPKLog(@"Messages", @"[Sparkle SeenGuard] Mark passed, not a read receipt subtype=%llu", subtype);
+        return NO;
+    }
+    return YES;
 }
 
 // IGDirectThreadKey → IGDirectDjangoThreadIdentifier → server thread id.
@@ -146,7 +166,9 @@ void SPKInstallDirectSeenReceiptGuardIfNeeded(void) {
         Class action = NSClassFromString(@"IGDirectMessageOutgoingUpdateAction");
         Class threadKey = NSClassFromString(@"IGDirectThreadKey");
         Class identifier = NSClassFromString(@"IGDirectDjangoThreadIdentifier");
-        BOOL markSeenField = action && class_getInstanceVariable(action, "_markSeen_type");
+        Class markType = NSClassFromString(@"IGDirectMessageMarkType");
+        BOOL markSeenField = action && class_getInstanceVariable(action, "_markSeen_type") && markType &&
+                             class_getInstanceVariable(markType, "_subtype");
         BOOL threadKeyField = threadKey && class_getInstanceVariable(threadKey, "_djangoThread_identifier");
         BOOL threadIdField = identifier && class_getInstanceVariable(identifier, "_serverThread_threadId");
         SPKLog(@"Messages", @"[Sparkle SeenGuard] Installed single=%d batch=%d markSeen=%d threadKey=%d threadId=%d", singleHooked, batchHooked, markSeenField,

@@ -201,6 +201,8 @@ static long long hook_MCIGetInt64(void *a0, unsigned long long a1, unsigned long
             if (!SPKDevMCClassOwnsMethod(cls, sel))
                 continue;
             IMP *orig = (IMP *)calloc(1, sizeof(IMP));
+            // Seed the slot so a reader racing the hook never calls a NULL IMP.
+            *orig = method_getImplementation(class_getInstanceMethod(cls, sel));
             id block = getters[i].isInt ? SPKDevMCIntBlock(getters[i].shape, sel, orig) : SPKDevMCBoolBlock(getters[i].shape, sel, orig);
             MSHookMessageEx(cls, sel, imp_implementationWithBlock(block), orig);
             hooked++;

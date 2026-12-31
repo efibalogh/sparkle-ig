@@ -9,6 +9,7 @@
 #import "../../Shared/Gallery/SPKGalleryOriginController.h"
 #import "../../Shared/Gallery/SPKGallerySaveMetadata.h"
 #import "../../Shared/MediaPreview/SPKMediaItem.h"
+#import "../../Shared/MediaPreview/SPKPlaybackHandoff.h"
 #import "../../Utils.h"
 #import "../../App/SPKPerfMeter.h"
 
@@ -348,6 +349,44 @@ static id SPKFeedMediaForZoomFromView(UIView *view) {
     return nil;
 }
 
+// Feed posts are split over several cells of one section (header, media, bar), so
+// the player is looked up across this post's own visible cells. Carousel pages
+// beside the visible one are rejected by on-screen area.
+static NSTimeInterval SPKFeedPlaybackTimeFromView(UIView *view, UIView **outPlayerView) {
+    if (outPlayerView)
+        *outPlayerView = nil;
+    UICollectionView *collectionView = SPKFeedOuterCollectionView(view);
+    if (!collectionView)
+        return -1;
+    NSInteger section = SPKFeedSectionForViewInCollection(view, collectionView);
+    if (section < 0)
+        return -1;
+
+    NSTimeInterval bestTime = -1;
+    CGFloat bestArea = 0;
+    for (UICollectionViewCell *cell in collectionView.visibleCells) {
+        NSIndexPath *indexPath = [collectionView indexPathForCell:cell];
+        if (!indexPath || indexPath.section != section)
+            continue;
+        CGFloat area = 0;
+        UIView *playerView = nil;
+        NSTimeInterval time = SPKPlaybackTimeInViewTree(cell, &area, &playerView);
+        if (time >= 0 && area > bestArea) {
+            bestArea = area;
+            bestTime = time;
+            if (outPlayerView)
+                *outPlayerView = playerView;
+        }
+    }
+    return bestTime;
+}
+
+static void SPKFeedApplyPlaybackHandoff(SPKMediaItem *item, UIView *view) {
+    UIView *playerView = nil;
+    item.startTime = MAX(0, SPKFeedPlaybackTimeFromView(view, &playerView));
+    item.playbackReturnHandler = SPKPlaybackReturnHandlerForPlayerView(playerView);
+}
+
 static NSInteger SPKFeedCarouselPageIndexFromView(UIView *view) {
     UICollectionView *collectionView = SPKFeedOuterCollectionView(view);
     if (!collectionView)
@@ -550,6 +589,14 @@ static SPKActionButtonContext *SPKFeedActionContext(UIView *barView) {
     context.repostHandler = ^BOOL(SPKActionButtonContext *resolvedContext) {
         return SPKFeedTriggerRepost(resolvedContext);
     };
+    context.playbackTimeResolver = ^NSTimeInterval(SPKActionButtonContext *resolvedContext) {
+        return SPKFeedPlaybackTimeFromView(resolvedContext.view, NULL);
+    };
+    context.playbackReturnResolver = ^(SPKActionButtonContext *resolvedContext) {
+        UIView *playerView = nil;
+        SPKFeedPlaybackTimeFromView(resolvedContext.view, &playerView);
+        return SPKPlaybackReturnHandlerForPlayerView(playerView);
+    };
     return context;
 }
 
@@ -673,6 +720,8 @@ static void SPKAddFeedExpandLongPressIfNeeded(UIView *view, SEL action) {
     for (UIGestureRecognizer *gesture in view.gestureRecognizers) {
         if ([gesture isKindOfClass:[UILongPressGestureRecognizer class]] &&
             objc_getAssociatedObject(gesture, kSPKFeedExpandLongPressMarkerAssocKey)) {
+            // Recognizers attached by an earlier build of this code let the touch through.
+            gesture.cancelsTouchesInView = YES;
             SPKRequireNativeLongPressRecognizersToFail(view, (UILongPressGestureRecognizer *)gesture);
             return;
         }
@@ -680,13 +729,39 @@ static void SPKAddFeedExpandLongPressIfNeeded(UIView *view, SEL action) {
 
     UILongPressGestureRecognizer *longPress = [[UILongPressGestureRecognizer alloc] initWithTarget:view action:action];
     longPress.minimumPressDuration = 0.3;
-    longPress.cancelsTouchesInView = NO;
+    // The press only begins when it is about to expand (see the delegate), and the
+    // lift that follows must not also count as a tap: the feed and profile cells
+    // open the reels viewer on touch-up, which would land behind the viewer.
+    longPress.cancelsTouchesInView = YES;
     SPKFeedExpandLongPressDelegate *delegate = [[SPKFeedExpandLongPressDelegate alloc] init];
     longPress.delegate = delegate;
     [view addGestureRecognizer:longPress];
     objc_setAssociatedObject(longPress, kSPKFeedExpandLongPressMarkerAssocKey, @YES, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
     objc_setAssociatedObject(longPress, kSPKFeedExpandLongPressDelegateAssocKey, delegate, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
     SPKRequireNativeLongPressRecognizersToFail(view, longPress);
+}
+
+// Cancelling the touch reaches the views, not other recognizers that allow
+// recognizing alongside ours. Any tap still tracking this touch, from the pressed
+// view up to the list, is reset so the lift cannot fire it behind the viewer.
+// Pans are left alone: resetting the list's scroll mid-touch is visible.
+static void SPKFeedCancelCompetingRecognizers(UIView *view, UILongPressGestureRecognizer *sender) {
+    if (!view || !sender)
+        return;
+    UIView *walker = [view hitTest:[sender locationInView:view] withEvent:nil] ?: view;
+    for (NSInteger depth = 0; walker && depth < 16; depth++) {
+        for (UIGestureRecognizer *gesture in [walker.gestureRecognizers copy]) {
+            if (gesture == sender || !gesture.enabled || [gesture isKindOfClass:[UIPanGestureRecognizer class]])
+                continue;
+            if (objc_getAssociatedObject(gesture, kSPKFeedExpandLongPressMarkerAssocKey))
+                continue;
+            gesture.enabled = NO;
+            gesture.enabled = YES;
+        }
+        if ([walker isKindOfClass:[UICollectionView class]] || [walker isKindOfClass:[UITableView class]])
+            break;
+        walker = walker.superview;
+    }
 }
 
 static void SPKHandleFeedExpandLongPress(UIView *view, UILongPressGestureRecognizer *sender) {
@@ -734,6 +809,10 @@ static void SPKHandleFeedExpandLongPress(UIView *view, UILongPressGestureRecogni
             NSInteger index = SPKFeedCarouselPageIndexFromView(view);
             if (index < 0 || index >= (NSInteger)items.count)
                 index = 0;
+            SPKMediaItem *startItem = items[(NSUInteger)index];
+            if (startItem.mediaType == SPKMediaItemTypeVideo && SPKExpandedVideoResumeEnabled())
+                SPKFeedApplyPlaybackHandoff(startItem, view);
+            SPKFeedCancelCompetingRecognizers(view, sender);
             // The long press is felt, not announced: the viewer opening is the confirmation.
             SPKNotificationTriggerHaptic(kSPKActionExpand, SPKNotificationToneInfo);
             [SPKFullScreenMediaPlayer showMediaItems:items
@@ -761,7 +840,10 @@ static void SPKHandleFeedExpandLongPress(UIView *view, UILongPressGestureRecogni
     item.parentMediaObject = media;
     if (username.length > 0)
         item.title = username;
+    if (videoURL && SPKExpandedVideoResumeEnabled())
+        SPKFeedApplyPlaybackHandoff(item, view);
 
+    SPKFeedCancelCompetingRecognizers(view, sender);
     SPKNotificationTriggerHaptic(kSPKActionExpand, SPKNotificationToneInfo);
     [SPKFullScreenMediaPlayer showMediaItems:@[ item ]
                              startingAtIndex:0

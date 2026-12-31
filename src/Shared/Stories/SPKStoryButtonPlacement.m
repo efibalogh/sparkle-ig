@@ -547,3 +547,22 @@ void SPKInstallStoryButtonRelayoutHooksIfNeeded(void) {
         }
     });
 }
+
+static const void *kSPKStoryOverlayButtonMarkerKey = &kSPKStoryOverlayButtonMarkerKey;
+
+void SPKStoryKeepButtonAboveInstagramViews(UIView *overlayView, UIView *button) {
+    if (!overlayView || !button || button.superview != overlayView)
+        return;
+    objc_setAssociatedObject(button, kSPKStoryOverlayButtonMarkerKey, @YES, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+
+    NSArray<UIView *> *subviews = overlayView.subviews;
+    NSUInteger index = [subviews indexOfObjectIdenticalTo:button];
+    if (index == NSNotFound)
+        return;
+    for (NSUInteger i = index + 1; i < subviews.count; i++) {
+        if (!objc_getAssociatedObject(subviews[i], kSPKStoryOverlayButtonMarkerKey)) {
+            [overlayView bringSubviewToFront:button];
+            return;
+        }
+    }
+}

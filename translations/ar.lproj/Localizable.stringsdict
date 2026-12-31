@@ -266,6 +266,54 @@
 			<string>تم حفظ %ld عنصر</string>
 		</dict>
 	</dict>
+	<key>REELS_SCROLL_LOCK_LENGTH_DAYS_COUNT</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>few</key>
+			<string>%ld أيام</string>
+			<key>many</key>
+			<string>%ld يومًا</string>
+			<key>one</key>
+			<string>%ld يوم</string>
+			<key>other</key>
+			<string>%ld يوم</string>
+			<key>two</key>
+			<string>%ld يومان</string>
+			<key>zero</key>
+			<string>%ld يوم</string>
+		</dict>
+	</dict>
+	<key>REELS_SCROLL_LOCK_LENGTH_HOURS_COUNT</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>few</key>
+			<string>%ld ساعات</string>
+			<key>many</key>
+			<string>%ld ساعة</string>
+			<key>one</key>
+			<string>%ld ساعة</string>
+			<key>other</key>
+			<string>%ld ساعة</string>
+			<key>two</key>
+			<string>%ld ساعتان</string>
+			<key>zero</key>
+			<string>%ld ساعة</string>
+		</dict>
+	</dict>
 	<key>STORIES_SEEN_RECEIPTS_LOCALLY_SEEN_STORY_COUNT</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>

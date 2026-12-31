@@ -3,6 +3,7 @@
 
 #import <objc/message.h>
 #import <objc/runtime.h>
+#import <substrate.h>
 
 #import "../../Networking/SPKInstagramAPI.h"
 #import "../../Shared/UI/SPKMediaChrome.h"
@@ -48,13 +49,15 @@ static id SPKStoryFirstObjectForSelectors(id target, NSArray<NSString *> *select
 static NSString *SPKStoryMediaID(id media);
 static NSString *SPKStoryFullNameFromMediaObject(id media);
 
-static UIViewController *SPKStoryViewerControllerFromController(UIViewController *controller, Class viewerClass) {
+// Some accounts get a Swift story viewer that does not inherit from the
+// Objective-C one, so both classes count as the viewer.
+static UIViewController *SPKStoryViewerControllerFromController(UIViewController *controller) {
     for (UIViewController *walker = controller; walker; walker = walker.parentViewController) {
-        if (!viewerClass || [walker isKindOfClass:viewerClass])
+        if (SPKStoryObjectIsViewerController(walker))
             return walker;
     }
     for (UIViewController *walker = controller.presentingViewController; walker; walker = walker.presentingViewController) {
-        if (!viewerClass || [walker isKindOfClass:viewerClass])
+        if (SPKStoryObjectIsViewerController(walker))
             return walker;
     }
     return nil;
@@ -64,21 +67,20 @@ static UIViewController *SPKStoryViewerControllerFromOverlay(UIView *overlayView
     if (!overlayView)
         return nil;
 
-    Class viewerClass = NSClassFromString(@"IGStoryViewerViewController");
     for (UIResponder *responder = overlayView; responder; responder = responder.nextResponder) {
-        if (viewerClass && [responder isKindOfClass:viewerClass])
+        if (SPKStoryObjectIsViewerController(responder))
             return (UIViewController *)responder;
     }
 
     id ancestor = SPKObjectForSelector(overlayView, @"_viewControllerForAncestor");
     UIViewController *viewer = [ancestor isKindOfClass:[UIViewController class]]
-                                   ? SPKStoryViewerControllerFromController(ancestor, viewerClass)
+                                   ? SPKStoryViewerControllerFromController(ancestor)
                                    : nil;
     if (viewer)
         return viewer;
 
     UIViewController *nearest = [SPKUtils nearestViewControllerForView:overlayView];
-    viewer = SPKStoryViewerControllerFromController(nearest, viewerClass);
+    viewer = SPKStoryViewerControllerFromController(nearest);
     return viewer ?: nearest;
 }
 
@@ -271,13 +273,63 @@ static id SPKStoryItemSeenReporter(id sectionController, id viewerController) {
     if ([reporter respondsToSelector:reportSelector])
         return reporter;
     id viewerContext = viewerController ? [SPKUtils getIvarForObj:viewerController name:"_viewerContext"] : nil;
+    // The Swift story viewer stores it without the underscore.
+    if (!viewerContext && viewerController)
+        viewerContext = [SPKUtils getIvarForObj:viewerController name:"viewerContext"];
     reporter = SPKObjectForSelector(viewerContext, @"itemSeenReporter");
     return [reporter respondsToSelector:reportSelector] ? reporter : nil;
 }
 
+#pragma mark - Overlay layout pass memo
+
+// Every Sparkle story button hooks the overlay's -layoutSubviews and each one
+// needs the story context, and Instagram lays the overlay out many times a second
+// while a story plays. The pass scope below wraps all of those hooks: Instagram's
+// own layout runs first, innermost, and after it only Sparkle code runs on the same
+// stack, so the story on screen cannot change mid-pass and one context serves every
+// hook. Outside a pass (taps, menus, async work) contexts are always built fresh.
+static NSUInteger sSPKStoryOverlayLayoutDepth = 0;
+static NSMutableDictionary<NSValue *, id> *sSPKStoryOverlayPassContexts;
+
+static SPKStoryContext *SPKStoryContextBuildFromOverlay(UIView *overlayView);
+
 SPKStoryContext *SPKStoryContextFromOverlay(UIView *overlayView) {
     if (!overlayView)
         return nil;
+    if (sSPKStoryOverlayLayoutDepth == 0 || ![NSThread isMainThread])
+        return SPKStoryContextBuildFromOverlay(overlayView);
+
+    NSValue *key = [NSValue valueWithNonretainedObject:overlayView];
+    id memo = sSPKStoryOverlayPassContexts[key];
+    if (memo)
+        return memo == (id)NSNull.null ? nil : memo;
+    SPKStoryContext *context = SPKStoryContextBuildFromOverlay(overlayView);
+    if (!sSPKStoryOverlayPassContexts)
+        sSPKStoryOverlayPassContexts = [NSMutableDictionary dictionary];
+    sSPKStoryOverlayPassContexts[key] = context ?: (id)NSNull.null;
+    return context;
+}
+
+static void (*orig_SPKStoryOverlayLayoutSubviews)(UIView *, SEL);
+static void hook_SPKStoryOverlayLayoutSubviews(UIView *self, SEL _cmd) {
+    sSPKStoryOverlayLayoutDepth++;
+    orig_SPKStoryOverlayLayoutSubviews(self, _cmd);
+    if (--sSPKStoryOverlayLayoutDepth == 0)
+        [sSPKStoryOverlayPassContexts removeAllObjects];
+}
+
+void SPKInstallStoryOverlayLayoutPassScope(void) {
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        Class overlayClass = objc_getClass("IGStoryFullscreenOverlayView");
+        if (!overlayClass || !class_getInstanceMethod(overlayClass, @selector(layoutSubviews)))
+            return;
+        MSHookMessageEx(overlayClass, @selector(layoutSubviews), (IMP)hook_SPKStoryOverlayLayoutSubviews,
+                        (IMP *)&orig_SPKStoryOverlayLayoutSubviews);
+    });
+}
+
+static SPKStoryContext *SPKStoryContextBuildFromOverlay(UIView *overlayView) {
     SPKStoryContext *context = [[SPKStoryContext alloc] init];
     context.overlayView = overlayView;
     context.viewerController = SPKStoryViewerControllerFromOverlay(overlayView);
@@ -792,6 +844,23 @@ BOOL SPKStoryManualSeenEnabled(void) {
 
 BOOL SPKStoryEyeButtonTogglesSeenReceipts(void) {
     return [[SPKUtils getStringPref:@"stories_manual_seen_mode"] isEqualToString:@"toggle"];
+}
+
+Class SPKStorySwiftViewerControllerClass(void) {
+    // Cached: this runs for every responder walked from an overlay during layout,
+    // and on 459+ (where the twin is gone and the viewer itself is Swift) an
+    // uncached miss is a full Swift metadata search each time.
+    return SPKCachedClass("_TtC32IGStoryViewerViewControllerSwift32IGStoryViewerViewControllerSwift");
+}
+
+BOOL SPKStoryObjectIsViewerController(id object) {
+    if (!object)
+        return NO;
+    Class viewerClass = SPKCachedClass("IGStoryViewerViewController");
+    if (viewerClass && [object isKindOfClass:viewerClass])
+        return YES;
+    Class swiftViewerClass = SPKStorySwiftViewerControllerClass();
+    return swiftViewerClass && [object isKindOfClass:swiftViewerClass];
 }
 
 BOOL SPKStorySeenReceiptsSessionEnabled(void) {

@@ -165,6 +165,26 @@ static id SPKShareSheetObjectAtIndexPath(IGDirectRecipientListViewController *co
 
 #pragma mark - Ordering
 
+/// Since 454 Instagram builds the sheet's first list from only the top 24 suggested
+/// recipients and adds the rest a moment later. A pin ranked below that arrives late and
+/// pushes everyone after its slot along by one, on every open. With pins to place, the
+/// limit is lifted before the list is built: zero is Instagram's own value for no limit,
+/// and it then has no second batch to add. Older versions have no limit to lift.
+static void SPKShareSheetLiftRowLimit(id controller) {
+    if (!SPKShareSheetPinsEnabled() || SPKShareSheetPinnedIdentities().count == 0)
+        return;
+    id dataSource = [SPKUtils getIvarForObj:controller name:"_listAdapterDataSource"];
+    Ivar ivar = dataSource ? class_getInstanceVariable(object_getClass(dataSource), "_suggestedRowLimit") : NULL;
+    const char *type = ivar ? ivar_getTypeEncoding(ivar) : NULL;
+    if (!type || strcmp(type, @encode(unsigned long long)) != 0)
+        return;
+    unsigned long long *limit = (unsigned long long *)((uint8_t *)(__bridge void *)dataSource + ivar_getOffset(ivar));
+    if (*limit == 0)
+        return;
+    SPKLog(@"General", @"[Sparkle ShareSheetPins] lifted the first list's limit of %llu recipients", *limit);
+    *limit = 0;
+}
+
 /// Moves each pinned recipient's first appearance to the first recipient slot, leaving
 /// whatever Instagram places ahead of the recipients (story targets, headers) alone.
 static NSArray *SPKShareSheetApplyPins(NSArray *objects) {
@@ -395,6 +415,35 @@ static void SPKShareSheetSchedulePinBadge(UICollectionViewCell *cell) {
         objc_setAssociatedObject(strongCell, kSPKShareSheetPinBadgePendingKey, nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
         SPKShareSheetLayoutPinBadge(strongCell);
     });
+}
+
+#pragma mark - Column alignment
+
+/// Instagram nudges the photo and name towards the middle of the sheet in the outer
+/// grid columns, and works that nudge out from the cell's on-screen position while the
+/// cell's content lays out. Moving a cell to another column changes its position but
+/// not its size, so nothing lays the content out again and it keeps the nudge of the
+/// column it left. Pins shift every recipient after them, both when one is toggled and
+/// when Instagram's refreshed ranking arrives, so any cell that changes column has its
+/// content laid out again.
+static void SPKShareSheetRealignMovedCell(UICollectionViewCell *cell, CGFloat previousCenterX) {
+    if (fabs(cell.center.x - previousCenterX) < 0.5)
+        return;
+    // The second view only exists on cells that have shown a custom share target.
+    UIView *contents[] = {[SPKUtils getIvarForObj:cell name:"coreView"],
+                          [SPKUtils getIvarForObj:cell name:"customGridTargetCoreView"]};
+    for (NSUInteger idx = 0; idx < 2; idx++) {
+        UIView *content = contents[idx];
+        if (![content isKindOfClass:[UIView class]])
+            continue;
+        [content setNeedsLayout];
+        // Only this view's own layout, run right away so the new frames join the move
+        // animation. layoutIfNeeded would first lay out the nearest ancestor that needs
+        // it, which mid-update is the collection view, and that commits the cells to
+        // their final spots without animating.
+        if (cell.window)
+            [content layoutSubviews];
+    }
 }
 
 #pragma mark - Toggling
@@ -636,6 +685,7 @@ static BOOL SPKShareSheetHandleNativeLongPress(id viewModel) {
 }
 
 - (id)objectsForListAdapter:(id)adapter {
+    SPKShareSheetLiftRowLimit(self);
     return SPKShareSheetApplyPins(%orig);
 }
 
@@ -666,6 +716,18 @@ static BOOL SPKShareSheetHandleNativeLongPress(id viewModel) {
     %orig;
     if (((UIView *)self).window)
         SPKShareSheetSchedulePinBadge((UICollectionViewCell *)self);
+}
+
+- (void)setCenter:(CGPoint)center {
+    CGFloat previousCenterX = ((UIView *)self).center.x;
+    %orig;
+    SPKShareSheetRealignMovedCell((UICollectionViewCell *)self, previousCenterX);
+}
+
+- (void)setFrame:(CGRect)frame {
+    CGFloat previousCenterX = ((UIView *)self).center.x;
+    %orig;
+    SPKShareSheetRealignMovedCell((UICollectionViewCell *)self, previousCenterX);
 }
 
 %end

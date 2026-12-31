@@ -64,7 +64,7 @@
     done.accessibilityLabel = SPKL(@"SETTINGS_WHATS_NEW_DONE_TEXT");
     self.navigationItem.rightBarButtonItem = done;
 
-    UIBarButtonItem *clear = [[UIBarButtonItem alloc] initWithImage:[SPKAssetUtils instagramIconNamed:@"backspace" pointSize:24.0]
+    UIBarButtonItem *clear = [[UIBarButtonItem alloc] initWithImage:[SPKAssetUtils instagramIconNamed:@"circle_xmark" pointSize:24.0]
                                                               style:UIBarButtonItemStylePlain
                                                              target:self
                                                              action:@selector(clearSelection)];

@@ -35,6 +35,8 @@ static NSTimeInterval const kPlayerControlOverlayInsetAnimationDuration = 0.25;
 @property (nonatomic, strong) NSURL *preparedPlaybackURL;
 @property (nonatomic, assign) BOOL hasPreparedPlayer;
 @property (nonatomic, assign) BOOL hasStartedPlayback;
+/// Where the first playback starts, waiting for the item to become seekable. 0 when none is pending.
+@property (nonatomic, assign) NSTimeInterval pendingStartTime;
 @property (nonatomic, assign) BOOL isLoadingThumbnail;
 @property (nonatomic, assign) BOOL isObservingPlayerItemStatus;
 @property (nonatomic, assign) UIEdgeInsets playerControlOverlayInsets;
@@ -475,6 +477,12 @@ static NSTimeInterval const kPlayerControlOverlayInsetAnimationDuration = 0.25;
 #pragma mark - Thumbnail
 
 - (void)preloadThumbnailIfNeeded {
+    // The thumbnail is the first frame. A video resuming mid-way shows nothing
+    // until its seek lands rather than a frame it is not going to play.
+    if (self.mediaItem.startTime > 0 || self.pendingStartTime > 0) {
+        _thumbnailView.image = nil;
+        return;
+    }
     if (self.mediaItem.thumbnail) {
         _thumbnailView.image = self.mediaItem.thumbnail;
         return;
@@ -615,10 +623,64 @@ static NSTimeInterval const kPlayerControlOverlayInsetAnimationDuration = 0.25;
     [session setCategory:AVAudioSessionCategoryPlayback error:&audioErr];
     [session setActive:YES error:&audioErr];
 
+    // Consumed once: coming back to this page later keeps the player it already has.
+    NSTimeInterval startTime = self.mediaItem.startTime;
+    self.mediaItem.startTime = 0;
+    if (startTime > 0) {
+        // The player is attached once the seek lands: attached now, its layer
+        // would render frame 0 while the item is still seeking.
+        self.pendingStartTime = startTime;
+        [self applyPendingStartTimeIfReady];
+        return;
+    }
+
     _playerViewController.player = _player;
     [_player play];
 
     [self hideThumbnailWhenReady];
+}
+
+// An item is not seekable before it is ready, so the first play waits for the seek.
+// The thumbnail stays up until it lands, so frame 0 never flashes.
+- (void)applyPendingStartTimeIfReady {
+    if (self.pendingStartTime <= 0 || !_player || _playerItem.status != AVPlayerItemStatusReadyToPlay)
+        return;
+
+    NSTimeInterval startTime = self.pendingStartTime;
+    self.pendingStartTime = 0;
+
+    // Opening on the last frame of a reel that was about to loop helps nobody.
+    NSTimeInterval duration = CMTimeGetSeconds(_playerItem.duration);
+    if (isfinite(duration) && duration > 0 && startTime >= duration - 1.0)
+        startTime = 0;
+
+    if (startTime <= 0) {
+        _playerViewController.player = _player;
+        [_player play];
+        [self doHideThumbnail];
+        return;
+    }
+
+    AVPlayerItem *item = _playerItem;
+    __weak typeof(self) weakSelf = self;
+    [_player seekToTime:CMTimeMakeWithSeconds(startTime, 600)
+          toleranceBefore:kCMTimeZero
+           toleranceAfter:kCMTimeZero
+        completionHandler:^(BOOL finished) {
+            dispatch_async(dispatch_get_main_queue(), ^{
+                __strong typeof(weakSelf) strongSelf = weakSelf;
+                if (!strongSelf || strongSelf->_playerItem != item)
+                    return;
+                strongSelf->_playerViewController.player = strongSelf->_player;
+                // The page left while seeking: play once it is shown again.
+                if (!strongSelf.view.window) {
+                    strongSelf.resumeWhenShown = YES;
+                } else {
+                    [strongSelf->_player play];
+                }
+                [strongSelf doHideThumbnail];
+            });
+        }];
 }
 
 - (void)hideThumbnailWhenReady {
@@ -671,7 +733,11 @@ static NSTimeInterval const kPlayerControlOverlayInsetAnimationDuration = 0.25;
     if ([keyPath isEqualToString:@"status"] && object == _playerItem) {
         dispatch_async(dispatch_get_main_queue(), ^{
             if (self->_playerItem.status == AVPlayerItemStatusReadyToPlay) {
-                [self doHideThumbnail];
+                if (self.pendingStartTime > 0) {
+                    [self applyPendingStartTimeIfReady];
+                } else {
+                    [self doHideThumbnail];
+                }
             } else if (self->_playerItem.status == AVPlayerItemStatusFailed) {
                 [self->_loadingIndicator stopAnimating];
                 if ([self.delegate respondsToSelector:@selector(mediaContent:didFailWithError:)]) {
@@ -732,6 +798,9 @@ static NSTimeInterval const kPlayerControlOverlayInsetAnimationDuration = 0.25;
 
 - (void)play {
     if (_player) {
+        // The pending start seek plays when it lands; playing now would start at 0.
+        if (self.pendingStartTime > 0)
+            return;
         [_player play];
         return;
     }
@@ -755,6 +824,13 @@ static NSTimeInterval const kPlayerControlOverlayInsetAnimationDuration = 0.25;
 
 #pragma mark - Cleanup
 
+- (NSTimeInterval)currentPlaybackPosition {
+    if (!_player || !_hasStartedPlayback || self.pendingStartTime > 0)
+        return -1;
+    NSTimeInterval position = CMTimeGetSeconds(_player.currentTime);
+    return isfinite(position) && position >= 0 ? position : -1;
+}
+
 - (void)tearDownPlayer {
     if (self.playerItem) {
         [[NSNotificationCenter defaultCenter] removeObserver:self
@@ -766,7 +842,11 @@ static NSTimeInterval const kPlayerControlOverlayInsetAnimationDuration = 0.25;
         self.isObservingPlayerItemStatus = NO;
     }
 
+    NSTimeInterval stoppedAt = self.currentPlaybackPosition;
+    if (stoppedAt >= 0)
+        self.mediaItem.lastPlaybackTime = stoppedAt;
     [_player pause];
+    self.pendingStartTime = 0;
     _playerViewController.player = nil;
     _player = nil;
     _playerItem = nil;

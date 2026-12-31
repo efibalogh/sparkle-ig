@@ -347,7 +347,7 @@ void SPKInstantsCacheServiceSnaps(id timeOrdered, id peekPreview, NSString *sour
     BOOL hasMedia = (sCachedTimeOrderedSnaps.count > 0 || sCachedPeekPreviewSnaps.count > 0);
     if (!hadMedia && hasMedia) {
         dispatch_async(dispatch_get_main_queue(), ^{
-            Class headerClass = objc_getClass("_TtC45IGQuickSnapNavigationV3HeaderButtonController39IGQuickSnapNavigationV3HeaderButtonView");
+            Class headerClass = SPKCachedClass("_TtC45IGQuickSnapNavigationV3HeaderButtonController39IGQuickSnapNavigationV3HeaderButtonView");
             if (!headerClass)
                 return;
             for (UIScene *scene in UIApplication.sharedApplication.connectedScenes) {
@@ -1006,7 +1006,7 @@ static void SPKInstantsInitTracking(UIView *stackView) {
     }
     // Last resort: reconstruct from subviews
     if (!currentImages.count) {
-        Class singleSnapClass = NSClassFromString(@"_TtC40IGQuickSnapImmersiveViewerSingleSnapView40IGQuickSnapImmersiveViewerSingleSnapView");
+        Class singleSnapClass = SPKCachedClass("_TtC40IGQuickSnapImmersiveViewerSingleSnapView40IGQuickSnapImmersiveViewerSingleSnapView");
         if (!singleSnapClass)
             singleSnapClass = NSClassFromString(@"IGQuickSnapImmersiveViewerSingleSnapView");
         if (singleSnapClass) {
@@ -1074,7 +1074,7 @@ static NSInteger SPKInstantsVisualActiveIndex(UIView *stackView, NSArray *curren
     if (!stackView || !currentImages.count)
         return -1;
 
-    Class singleSnapClass = NSClassFromString(@"_TtC40IGQuickSnapImmersiveViewerSingleSnapView40IGQuickSnapImmersiveViewerSingleSnapView");
+    Class singleSnapClass = SPKCachedClass("_TtC40IGQuickSnapImmersiveViewerSingleSnapView40IGQuickSnapImmersiveViewerSingleSnapView");
     if (!singleSnapClass)
         singleSnapClass = NSClassFromString(@"IGQuickSnapImmersiveViewerSingleSnapView");
 
@@ -1216,7 +1216,7 @@ static NSInteger SPKInstantsActiveIndex(UIView *stackView) {
     }
     if (!currentImages.count) {
         // Reconstruct from subviews
-        Class singleSnapClass = NSClassFromString(@"_TtC40IGQuickSnapImmersiveViewerSingleSnapView40IGQuickSnapImmersiveViewerSingleSnapView");
+        Class singleSnapClass = SPKCachedClass("_TtC40IGQuickSnapImmersiveViewerSingleSnapView40IGQuickSnapImmersiveViewerSingleSnapView");
         if (!singleSnapClass)
             singleSnapClass = NSClassFromString(@"IGQuickSnapImmersiveViewerSingleSnapView");
         if (singleSnapClass) {
@@ -1860,7 +1860,7 @@ static UIView *SPKInstantsActiveSnapViewInWindow(UIView *viewInHierarchy) {
     if (!window)
         return nil;
 
-    Class singleSnapClass = NSClassFromString(@"_TtC40IGQuickSnapImmersiveViewerSingleSnapView40IGQuickSnapImmersiveViewerSingleSnapView");
+    Class singleSnapClass = SPKCachedClass("_TtC40IGQuickSnapImmersiveViewerSingleSnapView40IGQuickSnapImmersiveViewerSingleSnapView");
     if (!singleSnapClass)
         singleSnapClass = NSClassFromString(@"IGQuickSnapImmersiveViewerSingleSnapView");
 
@@ -2360,7 +2360,7 @@ SPKInstantsResolverResult *SPKInstantsResolveForHeader(UIView *header, NSString 
             currentImages = SPKArrayFromCollection(SPKInstantsObjectIvarValue(stackView, @"currentImages"));
         }
         if (!currentImages.count) {
-            Class singleSnapClass = NSClassFromString(@"_TtC40IGQuickSnapImmersiveViewerSingleSnapView40IGQuickSnapImmersiveViewerSingleSnapView");
+            Class singleSnapClass = SPKCachedClass("_TtC40IGQuickSnapImmersiveViewerSingleSnapView40IGQuickSnapImmersiveViewerSingleSnapView");
             if (!singleSnapClass)
                 singleSnapClass = NSClassFromString(@"IGQuickSnapImmersiveViewerSingleSnapView");
             if (singleSnapClass) {

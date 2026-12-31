@@ -777,7 +777,8 @@ static void replaced_seenRequestSetMediaIds(id self, SEL _cmd, id ids) {
 }
 
 static void SPKInstallInstantsSeenRequestFilter(void) {
-    Class requestClass = objc_getClass("IGXDTMarkQuickSnapSeenRequest");
+    // Renamed with an ITAS prefix in 458; same selectors.
+    Class requestClass = objc_getClass("ITASXDTMarkQuickSnapSeenRequest") ?: objc_getClass("IGXDTMarkQuickSnapSeenRequest");
     if (!requestClass) {
         SPKLog(@"Instants", @"manual seen: seen-request filter skipped, class unavailable");
         return;

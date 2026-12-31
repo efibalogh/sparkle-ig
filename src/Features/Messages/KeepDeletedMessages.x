@@ -50,6 +50,7 @@ static char kSPKPreservedIndicatorStyleKey;
 // layoutSubviews path skip the full re-evaluation for the common, non-preserved
 // cell without a subtree viewWithTag: search or metadata resolution.
 static char kSPKPreservedIndicatorBadgeKey;
+static char kSPKAccessoryHiddenByUsKey;
 
 static void spkUpdateCellIndicator(id cell);
 
@@ -1363,13 +1364,26 @@ static void spkSetTrailingAccessoriesHidden(id cell, BOOL hidden) {
     if (![views isKindOfClass:NSArray.class])
         return;
 
+    // The array holds every shortcut the cell owns, including ones Instagram keeps
+    // hidden because they don't apply to the current message (a recycled cell's
+    // forward button on a text bubble). Only ever reveal views this code hid, and
+    // put them back to the state they had before.
     for (UIView *v in views) {
         if (![v isKindOfClass:UIView.class])
             continue;
         UIView *wrap = spkAccessoryWrapper(v);
-        wrap.hidden = hidden;
-        if (wrap != v)
-            v.hidden = hidden;
+        NSArray<UIView *> *targets = (wrap != v) ? @[ wrap, v ] : @[ v ];
+        for (UIView *t in targets) {
+            NSNumber *saved = objc_getAssociatedObject(t, &kSPKAccessoryHiddenByUsKey);
+            if (hidden) {
+                if (!saved)
+                    objc_setAssociatedObject(t, &kSPKAccessoryHiddenByUsKey, @(t.hidden), OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+                t.hidden = YES;
+            } else if (saved) {
+                t.hidden = saved.boolValue;
+                objc_setAssociatedObject(t, &kSPKAccessoryHiddenByUsKey, nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+            }
+        }
     }
 }
 

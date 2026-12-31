@@ -726,7 +726,11 @@ static void SPKStoryAudioInstallButton(UIView *overlayView) {
         return;
     }
 
-    CGRect frame = SPKStoryAudioButtonFrame(overlayView);
+    CGRect frame;
+    {
+        SPK_PERF_SCOPE(@"StoryAudioToggle.frame");
+        frame = SPKStoryAudioButtonFrame(overlayView);
+    }
     if (CGRectIsEmpty(frame))
         return;
 
@@ -744,15 +748,24 @@ static void SPKStoryAudioInstallButton(UIView *overlayView) {
 
     button.translatesAutoresizingMaskIntoConstraints = YES;
     button.frame = frame;
-    SPKStoryAudioSetButtonIcon(button, SPKStoryAudioCurrentIconState(overlayView));
+    {
+        SPK_PERF_SCOPE(@"StoryAudioToggle.iconState");
+        SPKStoryAudioSetButtonIcon(button, SPKStoryAudioCurrentIconState(overlayView));
+    }
     button.accessibilityLabel = SPKL(@"STORIES_PLAYBACK_AUDIO_TOGGLE_ACCESSIBILITY_LABEL");
-    SPKApplyButtonStyle(button, SPKActionButtonSourceDirect);
-    SPKStoryApplyDynamicRangeToButton(button);
-    [overlayView bringSubviewToFront:button];
+    {
+        SPK_PERF_SCOPE(@"StoryAudioToggle.style");
+        SPKApplyButtonStyle(button, SPKActionButtonSourceDirect);
+        SPKStoryApplyDynamicRangeToButton(button);
+    }
+    SPKStoryKeepButtonAboveInstagramViews(overlayView, button);
 
-    SPKStoryAudioEnsureFooterObserver(overlayView);
-    UIView *footerContainer = SPKStoryAudioFooterContainer(overlayView);
-    SPKStoryAudioUpdateButtonAlpha(overlayView, footerContainer ? footerContainer.alpha : 1.0);
+    {
+        SPK_PERF_SCOPE(@"StoryAudioToggle.footer");
+        SPKStoryAudioEnsureFooterObserver(overlayView);
+        UIView *footerContainer = SPKStoryAudioFooterContainer(overlayView);
+        SPKStoryAudioUpdateButtonAlpha(overlayView, footerContainer ? footerContainer.alpha : 1.0);
+    }
 }
 
 static void SPKStoryAudioRefreshSectionOverlay(id sectionController) {

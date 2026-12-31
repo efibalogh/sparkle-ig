@@ -1,9 +1,12 @@
 #import "../../InstagramHeaders.h"
 #import "../../Shared/ActionButton/ActionButtonLookupUtils.h"
+#import "../../Shared/Messages/SPKPresenceNotificationRouting.h"
 #import "../../Shared/Messages/SPKPresenceTracking.h"
 #import "../../Utils.h"
 
 #import <UserNotifications/UserNotifications.h>
+#import <dlfcn.h>
+#import <objc/runtime.h>
 
 // Sampling what Instagram already believed has to happen before the original
 // implementation writes the new value, since that stored value is what the rest of
@@ -144,7 +147,63 @@ static void SPKPresenceCollectTypingStatuses(id node,
     }
 }
 
-static void SPKPresenceHandleTypingStore(id store,
+// Reads a stored Swift String property. The field has to be exactly the size of a
+// String, so a build that retypes it is refused rather than misread.
+static NSString *SPKPresenceSwiftStringIvar(id object, const char *name) {
+    typedef CFTypeRef (*BridgeFunction)(uintptr_t, uintptr_t);
+    static BridgeFunction bridge = NULL;
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        // String._bridgeToObjectiveC(), which returns a retained NSString.
+        bridge = (BridgeFunction)dlsym(RTLD_DEFAULT, "$sSS10FoundationE19_bridgeToObjectiveCSo8NSStringCyF");
+    });
+    Class cls = object_getClass(object);
+    Ivar ivar = class_getInstanceVariable(cls, name);
+    if (!bridge || !ivar)
+        return nil;
+
+    ptrdiff_t offset = ivar_getOffset(ivar);
+    ptrdiff_t next = (ptrdiff_t)class_getInstanceSize(cls);
+    unsigned int count = 0;
+    Ivar *ivars = class_copyIvarList(cls, &count);
+    for (unsigned int i = 0; i < count; i++) {
+        ptrdiff_t other = ivar_getOffset(ivars[i]);
+        if (other > offset && other < next)
+            next = other;
+    }
+    free(ivars);
+    uintptr_t words[2] = {0, 0};
+    if (offset <= 0 || next - offset != (ptrdiff_t)sizeof(words))
+        return nil;
+    memcpy(words, (uint8_t *)(__bridge void *)object + offset, sizeof(words));
+    if (words[1] == 0)
+        return nil;
+    id value = CFBridgingRelease(bridge(words[0], words[1]));
+    return [value isKindOfClass:NSString.class] ? value : nil;
+}
+
+// The signed-in account a typing service works for. It never changes for a service.
+static NSString *SPKPresenceTypingServiceAccount(id service) {
+    static const void *kAccountKey = &kAccountKey;
+    NSString *cached = objc_getAssociatedObject(service, kAccountKey);
+    if (cached)
+        return cached;
+
+    // An object ivar while the service was ObjC, a Swift String since.
+    NSString *pk = class_getInstanceVariable(object_getClass(service), "_userPK")
+                       ? SPKStringFromValue([SPKUtils getIvarForObj:service name:"_userPK"])
+                       : SPKPresenceSwiftStringIvar(service, "userPK");
+    if ([pk rangeOfCharacterFromSet:NSCharacterSet.decimalDigitCharacterSet.invertedSet].location != NSNotFound)
+        pk = nil;
+    SPKLog(@"Presence", @"[Sparkle Presence] typing service=%p account=%@", service, pk ?: @"unreadable");
+    if (pk.length == 0)
+        return nil;
+    objc_setAssociatedObject(service, kAccountKey, pk, OBJC_ASSOCIATION_COPY);
+    return pk;
+}
+
+static void SPKPresenceHandleTypingStore(id service,
+                                         id store,
                                          NSString *updatedThreadID,
                                          id updatedStatuses,
                                          NSString *source) {
@@ -171,7 +230,7 @@ static void SPKPresenceHandleTypingStore(id store,
                updatedThreadID ?: @"none",
                updatedStatuses ? NSStringFromClass([updatedStatuses class]) : @"nil");
     }
-    SPKPresenceHandleTypingSnapshot(active);
+    SPKPresenceHandleTypingSnapshot(active, SPKPresenceTypingServiceAccount(service));
 }
 
 // Typing state is replaced wholesale on every change, so the setter is the single
@@ -182,7 +241,7 @@ static void SPKPresenceHandleTypingStore(id store,
 
 - (void)setThreadIdToTypingStatuses:(NSDictionary *)statuses {
     %orig;
-    SPKPresenceHandleTypingStore(statuses, nil, nil, @"store");
+    SPKPresenceHandleTypingStore(self, statuses, nil, nil, @"store");
 }
 
 - (id)updatedTypingStatusesForThreadId:(id)threadIDValue {
@@ -190,10 +249,57 @@ static void SPKPresenceHandleTypingStore(id store,
     if (SPKPresenceNotificationsEnabled()) {
         NSString *threadID = SPKStringFromValue(threadIDValue);
         NSDictionary *store = self.threadIdToTypingStatuses;
-        SPKPresenceHandleTypingStore(store, threadID, statuses, @"thread");
+        SPKPresenceHandleTypingStore(self, store, threadID, statuses, @"thread");
     }
     return statuses;
 }
+
+%end
+
+// IG 459 rewrote the service in Swift and dropped the store's setter, so the hook
+// above no longer installs there. Every incoming typing update still enters through
+// these @objc entry points, which the realtime and delta dispatchers call through
+// the runtime. The store is read on the next main-queue turn so an update the
+// service applies asynchronously is already in it. The snapshot handler diffs
+// against the previous snapshot, so reading the same store twice is harmless.
+static void SPKPresenceScheduleTypingStoreRead(IGDirectTypingStatusService *service, NSString *source) {
+    if (!SPKPresenceNotificationsEnabled())
+        return;
+    __weak IGDirectTypingStatusService *weakService = service;
+    dispatch_async(dispatch_get_main_queue(), ^{
+        IGDirectTypingStatusService *strongService = weakService;
+        if (!strongService || ![strongService respondsToSelector:@selector(threadIdToTypingStatuses)])
+            return;
+        SPKPresenceHandleTypingStore(strongService, strongService.threadIdToTypingStatuses, nil, nil, source);
+    });
+}
+
+%group SPKPresenceTypingInbound
+
+%hook IGDirectTypingStatusService
+
+- (void)handleRealtimeOperationPayload:(id)payload envelopeData:(id)envelopeData loggingContext:(id)loggingContext {
+    %orig;
+    SPKPresenceScheduleTypingStoreRead(self, @"realtime");
+}
+
+- (void)irisDeltaHandlerDidApplyDelta:(id)delta {
+    %orig;
+    SPKPresenceScheduleTypingStoreRead(self, @"delta");
+}
+
+- (void)receiveMaisaOptimisticTypingStatus:(id)status {
+    %orig;
+    SPKPresenceScheduleTypingStoreRead(self, @"maisa");
+}
+
+- (BOOL)receiveMaisaOptimisticTypingStatus:(id)status waitBinding:(id)binding {
+    BOOL result = %orig;
+    SPKPresenceScheduleTypingStoreRead(self, @"maisa");
+    return result;
+}
+
+%end
 
 %end
 
@@ -216,6 +322,44 @@ static void SPKPresenceHandleTypingStore(id store,
 
 %end
 
+// Instagram clears a chat's own notifications when it is read, but it recognizes them
+// by its push payload, so ours have to be cleared here.
+%hook IGDirectThreadViewController
+
+- (void)viewDidAppear:(BOOL)animated {
+    %orig;
+    SPKPresenceNoteChatAppeared((UIViewController *)self);
+}
+
+- (void)viewDidDisappear:(BOOL)animated {
+    %orig;
+    SPKPresenceNoteChatDisappeared((UIViewController *)self);
+}
+
+%end
+
+%hook IGNavigationController
+
+- (void)pushViewController:(UIViewController *)controller animated:(BOOL)animated {
+    SPKPresenceNavigate((UINavigationController *)self, controller, animated, ^(BOOL animate) {
+        %orig(controller, animate);
+    });
+}
+
+- (void)pushViewController:(UIViewController *)controller animated:(BOOL)animated navExtras:(id)extras transitionFocusItem:(id)item customAnimationProvider:(id)provider {
+    SPKPresenceNavigate((UINavigationController *)self, controller, animated, ^(BOOL animate) {
+        %orig(controller, animate, extras, item, provider);
+    });
+}
+
+- (void)setViewControllers:(NSArray<UIViewController *> *)controllers animated:(BOOL)animated {
+    SPKPresenceNavigate((UINavigationController *)self, controllers.lastObject, animated, ^(BOOL animate) {
+        %orig(controllers, animate);
+    });
+}
+
+%end
+
 void SPKInstallPresenceNotificationsHooksIfEnabled(void) {
     static dispatch_once_t onceToken;
     dispatch_once(&onceToken, ^{
@@ -234,8 +378,13 @@ void SPKInstallPresenceNotificationsHooksIfEnabled(void) {
             %init(SPKPresenceUnified);
             SPKLog(@"Presence", @"[Sparkle Presence] Unified realtime path present, hooked");
         }
-        if (!%c(IGDirectTypingStatusService)) {
+        Class typingService = %c(IGDirectTypingStatusService);
+        if (!typingService) {
             SPKLog(@"Presence", @"[Sparkle Presence] IGDirectTypingStatusService unavailable, typing notifications inactive");
+        } else if (!class_getInstanceMethod(typingService, @selector(setThreadIdToTypingStatuses:))) {
+            // Each entry point is hooked only where this build has it.
+            %init(SPKPresenceTypingInbound);
+            SPKLog(@"Presence", @"[Sparkle Presence] Typing store setter gone, hooked inbound entry points");
         }
         SPKPresenceNoteStreamStarted();
         // Foregrounding is followed by IG replaying presence it already knew, which
@@ -245,6 +394,7 @@ void SPKInstallPresenceNotificationsHooksIfEnabled(void) {
                                                          queue:NSOperationQueue.mainQueue
                                                     usingBlock:^(__unused NSNotification *note) {
                                                         SPKPresenceNoteStreamStarted();
+                                                        SPKPresenceClearNotificationsForVisibleChat();
                                                     }];
         SPKLog(@"Presence", @"[Sparkle Presence] Installed presence hooks, currentUserPK=%@", [SPKUtils currentUserPK]);
     });

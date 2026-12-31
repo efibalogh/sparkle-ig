@@ -31,6 +31,17 @@ static NSString *const kSPKSafeStartupReasonKey = @"app_safe_startup_reason";
 static NSTimeInterval const kSPKStabilityRecentLaunchWindow = 300.0;
 static NSInteger const kSPKStabilityFailureThreshold = 2;
 
+// Read from tab bar and other layout passes, so the stored flag is mirrored in
+// memory instead of going to NSUserDefaults each time. Only the launch guard and
+// SPKStabilityGuardReset write it, and both update the mirror.
+static BOOL sSPKSafeStartupModeKnown = NO;
+static BOOL sSPKSafeStartupMode = NO;
+
+static void SPKStabilityGuardSetSafeStartupModeMirror(BOOL value) {
+    sSPKSafeStartupMode = value;
+    sSPKSafeStartupModeKnown = YES;
+}
+
 static NSTimeInterval SPKNow(void) {
     return [NSDate date].timeIntervalSince1970;
 }
@@ -61,7 +72,8 @@ void SPKStabilityGuardBeginLaunch(void) {
 
     [defaults setDouble:now forKey:kSPKStabilityLaunchStartedAtKey];
 
-    if ([defaults boolForKey:kSPKSafeStartupModeKey]) {
+    SPKStabilityGuardSetSafeStartupModeMirror([defaults boolForKey:kSPKSafeStartupModeKey]);
+    if (sSPKSafeStartupMode) {
         NSString *reason = [defaults stringForKey:kSPKSafeStartupReasonKey] ?: @"unknown";
         SPKWarnLog(@"Stability", @"Safe startup mode active: %@", reason);
     } else {
@@ -107,7 +119,9 @@ void SPKStabilityGuardMarkHooksFinished(void) {
 }
 
 BOOL SPKStabilityGuardIsSafeStartupMode(void) {
-    return [[NSUserDefaults standardUserDefaults] boolForKey:kSPKSafeStartupModeKey];
+    if (!sSPKSafeStartupModeKnown)
+        SPKStabilityGuardSetSafeStartupModeMirror([[NSUserDefaults standardUserDefaults] boolForKey:kSPKSafeStartupModeKey]);
+    return sSPKSafeStartupMode;
 }
 
 void SPKStabilityGuardPresentSafeModeAlertIfNeeded(void) {
@@ -153,5 +167,6 @@ void SPKStabilityGuardReset(void) {
     [defaults removeObjectForKey:kSPKSafeStartupReasonKey];
     [defaults removeObjectForKey:kSPKStabilityLaunchCompletedAtKey];
     [defaults synchronize];
+    SPKStabilityGuardSetSafeStartupModeMirror(NO);
     SPKLog(@"Stability", @"Safe startup state reset");
 }

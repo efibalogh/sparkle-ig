@@ -7,6 +7,7 @@
 - (instancetype)init {
     if ((self = [super init])) {
         _gallerySaveSource = -1;
+        _lastPlaybackTime = -1;
     }
     return self;
 }

@@ -8,6 +8,11 @@ FOUNDATION_EXPORT const CGFloat kSPKMenuIconPointSize;
 // Native point size of Instagram's menu glyphs, for rows Sparkle adds to them.
 FOUNDATION_EXPORT const CGFloat kSPKInstagramMenuIconPointSize;
 
+/// YES while SPKAssetUtils is loading one of Instagram's icons for Sparkle's own UI, so
+/// hooks that swap Instagram's images by name (the Explore search icon remap) can leave
+/// Sparkle's lookups alone.
+FOUNDATION_EXPORT BOOL SPKAssetIsLoadingOwnIcon(void);
+
 typedef NS_ENUM(NSInteger, SPKAssetCatalogSource) {
     SPKAssetCatalogSourceAutomatic = 0,
     SPKAssetCatalogSourceFBSharedFramework = 1,
@@ -44,6 +49,11 @@ typedef NS_ENUM(NSInteger, SPKResolvedImageSource) {
 // for a row Sparkle inserts into one of Instagram's own menus, whose glyphs are
 // 24pt: a 22pt row next to them reads as a smaller, foreign icon.
 + (nullable UIImage *)menuIconNamed:(NSString *)name pointSize:(CGFloat)pointSize;
+
+// menuIconNamed:, but when the running Instagram build lacks the glyph it returns
+// the SF Symbol fallbackSystemName instead of the placeholder, drawn semibold at the
+// same 22pt size and glyph proportion as the Instagram icons around it.
++ (nullable UIImage *)menuIconNamed:(NSString *)name fallbackSystemName:(NSString *)fallbackSystemName;
 
 // Same 22pt menu sizing as menuIconNamed:, but applied to an already-resolved
 // image — for callers that build the icon themselves (e.g. the action-button

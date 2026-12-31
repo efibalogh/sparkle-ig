@@ -182,6 +182,38 @@
 			<string>%ld itens salvos</string>
 		</dict>
 	</dict>
+	<key>REELS_SCROLL_LOCK_LENGTH_DAYS_COUNT</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>one</key>
+			<string>%ld dia</string>
+			<key>other</key>
+			<string>%ld dias</string>
+		</dict>
+	</dict>
+	<key>REELS_SCROLL_LOCK_LENGTH_HOURS_COUNT</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>one</key>
+			<string>%ld hora</string>
+			<key>other</key>
+			<string>%ld horas</string>
+		</dict>
+	</dict>
 	<key>STORIES_SEEN_RECEIPTS_LOCALLY_SEEN_STORY_COUNT</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>

@@ -28,7 +28,7 @@ marked **(restart)** and prompt for a relaunch when changed.
 ### Behavior
 - **Copy Text**: Long-press text fields across the app to copy them.
 - **Copy Links Without Tracking**: Strips the username path and tracking parameters from copied links.
-- **Hold Send to Copy Link**: Long-press the send/share button to copy the post link. A story viewed inside a highlight copies the highlight's own link, which keeps working after the story expires.
+- **Hold Send to Copy Link**: Long-press the send/share button to copy the post link, including in the long video viewer. A story viewed inside a highlight copies the highlight's own link, which keeps working after the story expires.
 - **Detect Links in Text** *(restart)*: Finds explicit `http://` and `https://` links in comments, post captions, and reel captions, colors them in Instagram's blue and makes them tappable. Nothing is requested from a link until you tap it. Off by default. Tapped links open per Open Links In below.
 - **Open Links In**: Opens links that Instagram would load in its own browser (bios, captions, stories, messages, ads) in an in-app Safari view, the Safari app, or after asking each time, so Instagram's tracking scripts never load on the page. Instagram's `l.instagram.com` redirect and click-tracking parameters (`fbclid`, `igsh`, `utm_*`, ...) are removed before the link is contacted. Meta's own pages, sign-in flows, lead forms, and Instant Experience ads stay in Instagram's browser. Always Ask also offers Instagram's browser. Default keeps Instagram's browser; links tapped in post text open in the in-app Safari view under Default.
 
@@ -137,14 +137,6 @@ One page for the whole tab bar, with a live preview of the bar you are building:
 - **Liquid Glass** *(iOS 26+)*: **Default**, **On** or **Off**. Default leaves it to Instagram's own rollout for the account; On or Off forces Instagram's native Liquid Glass UI that way and sticks even if Instagram later changes the rollout. **(restart)** Forcing it pins every part of Instagram's rollout to the same state, so the look no longer varies between launches: on gives glass navigation buttons, glass profile tabs and the blurred header background; off turns all of that off, along with the floating tab bar and the glass on navigation buttons on Sparkle's own screens.
 - **Scroll Edge Effect** *(iOS 26+)*: How content meets the top bar as you scroll. **Off** lets Instagram disable UIKit's edge effect, as it does by default, **Default** follows iOS (soft on iOS 26, hard on iOS 27), **Soft** forces the progressive blur, and **Hard** forces the solid edge with a dividing line, shown only while content is scrolled under the bar. Bottom toolbars and the tab bar keep the iOS effect. While the edge is soft or off, the media preview's "x of n" counter sits in a glass bubble so it stays readable over bright media. Styles apply live; switching to Off needs a restart. Replaces the Progressive Blur toggle (on becomes Soft). Requires iOS 26 (relies on `UIScrollEdgeEffect`).
 
-### Explore & Search
-- **Hide Explore Posts Grid**: Hides the suggested-post grid on Explore. This follows the active account when **Per-Account Settings** is enabled.
-- **Square Grid**: Shows Explore grid tiles as squares instead of the taller 3:4 layout. Reopen Explore to apply.
-- **Hide Trending Searches** *(restart)*: Hides trending searches under the Explore search bar.
-- **Hide Recent Searches** *(restart)*: Hides existing recent searches and stops search bars from saving new queries.
-- **Pin People in Search**: Hold a person in search to pin or unpin them. Pinned people get their own **Pinned** section above your recent searches, with no limit and a pin count in its title, and are left out of Recent so nobody appears twice. Opening a pinned person no longer leaves an extra keyword entry for them in Recent, and isn't added to Instagram's search history. Pins are kept by Sparkle, so they survive Instagram trimming, syncing or clearing its history. Tap **Reorder** on the section, then hold and drag to change the order. Tap the **Pinned** header to fold the section away and tap again to open it; the choice is remembered. Per account.
-- **Restore Account Search**: Shows people as normal account results instead of popular searches (keyword rows named after the person that open a results page first). One tap opens the profile again, and Recent lists each person once instead of adding a keyword entry beside them. Keyword suggestions for topics, hashtags and places stay.
-
 ### Capture
 - **Hide UI on Capture**: Redacts Sparkle overlay buttons and labels (action button, seen/mentions buttons, poll vote-count badges, etc.) from screenshots, screen recordings, and mirroring.
 
@@ -178,6 +170,7 @@ One page for the whole tab bar, with a live preview of the bar you are building:
 - **Long Press to Expand**: Long-press feed media to open the expanded viewer.
 - **Disable Video Autoplay**: Prevents feed videos from auto-playing. **(restart)**
 - **Start Expanded Videos Muted**: Expanded videos open muted.
+- **Resume Expanded Videos**: Videos expanded from a feed post or a reel continue from where they were playing, and the post picks up where the viewer stopped after closing. On by default.
 
 ### Refresh
 - **Disable Home Tab Refresh**: No refresh when re-tapping the Home tab.
@@ -222,7 +215,7 @@ One page for the whole tab bar, with a live preview of the bar you are building:
 - **Confirm Mark as Seen**: Asks before the eye button marks a story as seen (and advances, if enabled). In Toggle mode, asks only when turning receipts on.
 
 ### Instagram Plus (not available in v410.1.0)
-- **Unlock Story Preview**: Unlocks the Instagram Plus "Story Preview" — long-pressing a story shows the real preview (photo, video, auto-advance) instead of the blurred upgrade upsell, without appearing on the viewer list. Also removes the "Try Instagram Plus" row from the long-press menu. Works from the feed story tray, feed posts and reels, profiles, and DMs.
+- **Unlock Story Preview**: Unlocks the Instagram Plus "Story Preview" — long-pressing a story shows the real preview (photo, video, auto-advance) instead of the blurred upgrade upsell, without appearing on the viewer list. It also works for accounts Instagram offers no upsell to, where a long-press would otherwise open the old action sheet or do nothing. Also removes the "Try Instagram Plus" row from the long-press menu. Works from the feed story tray, feed posts and reels, profiles, comments, search, activity, and DMs (chats list and chat header). Instagram's own report of which stories you previewed, and the matching analytics event, are not sent.
 - **Hide Viewer List Plus Button**: Hides the Instagram Plus button in your story's viewer list.
 
 ### Creation
@@ -243,32 +236,44 @@ One page for the whole tab bar, with a live preview of the bar you are building:
 
 ### Action Button
 - **Reels Action Button**, **Default Tap Action**, **Configure Actions**.
+- **Also Show on Long Videos**: Also adds the button to Instagram's long video viewer in portrait, next to Save. It uses the same actions as Reels, and saved videos are filed under Reels in the Gallery. On by default. Not available in v410.1.0, which has no long video viewer.
 
 ### Behavior
 - **Tap Controls**: `Default`, `Pause/Play`, or `Mute/Unmute`.
 - **Hold to Pause**: Holding a reel pauses it, as it used to, instead of opening the playback menu Instagram is rolling out to some accounts. Holding the sides still plays at 2x.
-- **Playback Controls**: Long press a reel's more button for the same floating playback panel as Stories: speed from 0.5x to 2x, scrubbing, 5 second skips, and pause/play. While a reel plays at another speed, the speed is shown above the action button; tap it to reopen the panel. After pausing from the panel, tapping the reel resumes it. Video reels only.
+- **Playback Controls**: Long press a reel's more button for the same floating playback panel as Stories: speed from 0.5x to 2x, scrubbing, 5 second skips, and pause/play. While a reel plays at another speed, the speed is shown above the action button; tap it to reopen the panel. After pausing from the panel, tapping the reel resumes it. Video reels only. In the long video viewer, long press the more button in the top bar, in portrait or landscape; a speed other than 1x is shown beside the top bar buttons.
 - **Keep Speed For**: `This Video`, `This Session` (until you leave Reels), or `Always`.
 - **Auto Scroll**: `Default`, `On`, or `Off`. Starts Instagram's reels auto scroll in that state every launch; the toggle in Reels still works for the rest of the session. **Disable Scrolling Reels** forces it off. `On` pauses **Stop Looping Reels**. Rows that are overridden are greyed out, and their saved values are kept. Only works on accounts where Instagram has rolled out auto scroll; Instagram decides this per account on its servers.
+- **Stop Looping Reels**: Reels stop on their last frame instead of looping, with Instagram's play button shown. Tap play, or scroll back to the reel, to watch it again from the start. The play button needs tap to pause; with tap set to mute the reel just stops. Other videos keep looping.
 - **Start Reels Muted**: Reels start without sound until you unmute them, in the Reels tab and in reels opened from Feed or elsewhere. **(restart)**
+- **Resume Expanded Videos**: Reels opened expanded from the action button continue from where they were playing, and the reel picks up where the viewer stopped after closing (on Instagram 410 the reel starts over instead). Shared with the Feed row of the same name. On by default.
 - **Disable Reels Tab Refresh**: No refresh when re-tapping the Reels tab.
 
 ### Limits
-- **Disable Scrolling Reels**: Blocks scrolling to the next reel. **(restart)**
-- **Stop Looping Reels**: Reels stop on their last frame instead of looping, with Instagram's play button shown. Tap play, or scroll back to the reel, to watch it again from the start. The play button needs tap to pause; with tap set to mute the reel just stops. Other videos keep looping.
+Opens on its own page. While a lock is active, the row that opens it shows what is left.
+- **Disable Scrolling Reels**: Blocks scrolling to the next reel, along with pull to refresh and re-tapping the Reels tab to load new ones. Instagram's reels-style home feed is left scrollable. **(restart)**
+- **Commitment Lock**: Makes **Disable Scrolling Reels** hard to turn off. Offered when you switch the setting on, and available on its own row afterwards. Locking takes a slide from one end of the button to the other, so a stray tap cannot do it. Conditions add up, and turning the setting off needs all of them:
+  - **Timed**: 24 hours, 7 days, 30 days or a custom length up to 365 days. When it runs out the setting stays on as a normal switch. Time is counted on a clock the date settings cannot move; restarting the device can make the lock run a little longer, never shorter.
+  - **Passcode**: a separate passcode, meant to be set and kept by a friend. Face ID and Touch ID do not replace it, wrong tries add a growing wait, and it cannot be recovered.
+  - **24 Hour Wait**: turning the setting off takes effect 24 hours later and can be cancelled until then.
+  - **Permanent**: only deleting and reinstalling the app ends it.
+  - A lock can be extended or made stricter, never loosened. New changes can be undone until you leave the Limits page or restart Instagram.
+  - While locked the switch is greyed out and the section footer shows what is left. Disable All, safe mode, Reset All Settings, imports and edited preference files do not lift it. Removing Sparkle or installing Instagram without it does; signing with a different team can, and builds with FLEX can delete it.
 - **Prevent Doom Scrolling** + **Doom Scrolling Limit**: Caps the number of reels that load in the main Reels feed (1–100). Profile reels are unaffected.
+- **Hide Reels Tab**: Opens the Tab Bar page, where the Reels tab can be hidden (swiping between tabs skips it too).
 
 ### Layout
 - **Hide Reels Header**, **Hide Repost Button** **(restart)**, **Hide Suggested Accounts**.
 - **Hide Viewer Comment Bar**: Removes the bottom "Add a comment..." field from the Reels viewer, reclaiming vertical space for captions on shorter displays. **(restart)**
 - **Hide Visual Search Button**: Removes the visual search (find similar products) button from the reels action column. Applies to reels as they load.
+- **Hide Social Context**: Removes the activity line under reel captions (liked by, followed by, reposted by, tagged by and similar). Takes effect without a restart.
 - **Show Repost Date**: Tap the bubble showing who reposted a reel to see when they reposted it, on its own line under their name. Shows the time for today and the date for older reposts.
 
 ### Metrics
 - **Hide Like / Comment / Repost / Reshare / Save Count**.
 
 ### Confirmation
-- **Confirm Like**, **Confirm Double Tap**, **Confirm Reel Refresh**, **Confirm Repost**.
+- **Confirm Like**, **Confirm Double Tap**, **Confirm Reel Refresh**, **Confirm Repost**. Like, double tap and repost also apply in the long video viewer.
 
 ---
 
@@ -279,7 +284,10 @@ One page for the whole tab bar, with a live preview of the bar you are building:
 - **Also Show on Chat Media**: Extends the action button to the full-screen viewer for permanent chat media — camera-roll photos and videos opened from a thread or the chat's shared-media grid. Replaces Instagram's native Save button, so media can be downloaded to Photos, the Sparkle Gallery, copied, shared, etc. Chat videos honor the **Download Video Quality** setting: when set to *Always Ask* the quality picker offers the video's full DASH ladder, same as feed/reels. Requires the Messages Action Button toggle.
 
 ### Messaging
-- **Unlock Message Preview (not available in v410.1.0)**: Unlocks the Instagram Plus "Message Preview" (chat peeks): long-pressing a chat shows the real preview instead of the blurred upgrade upsell, and hides the redundant preview upsell menu entry. Follows the current account's setting without a restart; turning it off restores native preview behavior.
+- **Chat Preview (not available in v410.1.0)**: long-pressing a chat shows Sparkle's own preview of it, which never marks messages as seen, instead of Instagram Plus's blurred upgrade upsell, and hides the preview upsell menu entry. It is built by Sparkle and does not depend on Instagram Plus, so it works on every account. Follows the current account's setting without a restart; turning it off restores native preview behavior.
+- **Preview Size (not available in v410.1.0)**: how tall the chat preview in the inbox long-press menu is: Small (30% of the screen height), Medium (45%) or Large (62%, the default). Shown while Chat Preview is on.
+- **Scroll Preview (not available in v410.1.0)**: drag up or down on the chat preview to read earlier messages without opening the chat. Older messages load as you near the top, a page at a time, as they do in the open chat, with a spinner at the top while a page is on its way. Scrolling goes through a transparent layer over the preview, so messages in it are never liked or played by a touch. Tapping the preview after scrolling opens the chat at the message you stopped at instead of the newest one. Every drag that starts on the preview stays with the preview; dragging the menu itself still works from outside it. Shown while Chat Preview is on.
+- **Load Older Messages (not available in v410.1.0)**: on by default. Scrolling up through the preview fetches the next older page of messages from Instagram, the same request the open chat makes. Turn it off to keep the preview offline: it then shows only the messages already on your device. Shown while Scroll Preview is on.
 - **Manually Mark Seen**: adds an eye button to mark chats seen. Any seen receipt that tries to leave for a covered chat without going through Sparkle (the eye button or Mark Seen On) is dropped, and a notification says so.
 - **Mark Seen On**: one page for the automatic seen triggers, **Message Send**, **Reply**, **Reaction** and **Typing**, each explained in its own footer. Disabled unless Manually Mark Seen is on.
 - **Seen Button Position**: choose whether the eye button sits in the top nav bar or as a bubble above the composer. In the nav bar it has its own glass circle beside the call buttons (the name makes room for it); where the call buttons move into the side column (as on a foldable iPhone), it joins them there as the last button, under whatever Instagram puts in the column (a business account's label button, for one), and leaves with the chat. The composer bubble sits within thumb reach and hides while you type; it can be dragged aside to peek underneath and snaps back when you scroll. Disabled unless Manually Mark Seen is on.
@@ -292,7 +300,7 @@ Its own page, reached from a single row on the Messages topic that shows how man
 
 - **Hide Chats**: Master switch. Chats you hide are removed from the inbox list. Long-press a chat in the inbox and choose **Hide Chat** from the Sparkle section at the top of the menu; hiding and unhiding both ask for confirmation first, and long-press the inbox title to bring the hidden ones back. Works for group chats as well as 1:1s. Hidden chats are matched by thread id and, as a fallback, by their exact participant set, so a chat stays hidden when Instagram gives the same conversation a new thread id (accepting a request, recreating a group).
 - **Hide Again**: When a reveal ends. *Leaving the Inbox* (default) re-hides as soon as you navigate away, though opening a chat from the revealed list does not count as leaving; *App Backgrounded* keeps them visible until Instagram goes to the background; *Manually* keeps them visible until you long-press the title again. A reveal is never persisted, so a relaunch always starts hidden.
-- **Mute Notifications**: Mutes hidden chats on Instagram itself, so no push and no vibration arrives for them. Instagram's own mute sheet holds three independent states; Sparkle sets the two that stop a device waking up, **Mute messages** and **Mute calls**. It leaves **Hide message previews** alone, since that only empties the banner and still delivers the push. Instagram's own sheet will not show **Mute calls** as on even though the mute is in force: the sheet reads a newer field than the one the mute writes. The same switch also suppresses the haptic Instagram plays when a message lands while you are looking at the inbox, which is local feedback rather than a push and so survives any account-level mute. It likewise silences Sparkle's own Activity Notifications (online, offline, typing, read) for a hidden chat, so a chat you have hidden cannot announce itself through another Sparkle feature. A tracked user stays tracked: only the notifications are held back, and only while the chat is hidden. On by default. Hiding a chat mutes it and unhiding lifts the mute again, unless the chat was already muted before you hid it, in which case Sparkle leaves your own mute alone. Toggling the switch applies to chats that were already hidden. In-app banners are dropped locally as well, which covers the moment before the server mute takes effect.
+- **Mute Notifications**: Mutes hidden chats on Instagram itself, so no push and no vibration arrives for them. Instagram's own mute sheet holds three independent states; Sparkle sets the two that stop a device waking up, **Mute messages** and **Mute calls**. It leaves **Hide message previews** alone, since that only empties the banner and still delivers the push. Instagram's own sheet will not show **Mute calls** as on even though the mute is in force: the sheet reads a newer field than the one the mute writes. The same switch also suppresses the haptic Instagram plays when a message lands while you are looking at the inbox, which is local feedback rather than a push and so survives any account-level mute. On by default. Hiding a chat mutes it and unhiding lifts the mute again, unless the chat was already muted before you hid it, in which case Sparkle leaves your own mute alone. Toggling the switch applies to chats that were already hidden. In-app banners are dropped locally as well, which covers the moment before the server mute takes effect.
 - **Exclude From Badge**: Unread messages in hidden chats do not count toward the messages badge. On by default. The subtracted count comes from the last inbox render, so it is accurate once the inbox has been opened.
 - **Hidden Chats**: A per-account list of every hidden chat with avatars and names. The plus button hides a chat by username without going to the inbox first, and works only for 1:1 threads you already have. Swipe a row to unhide. This is also the recovery path if a future Instagram build moves the inbox title the reveal gesture attaches to.
 - **Require Authentication**: Puts revealing hidden chats behind Face ID, Touch ID, or a passcode. Biometrics are tried first and the passcode keypad is the fallback; cancelling leaves the chats hidden. The passcode is stored in its own keychain record, separate from the gallery and settings passcodes, and it is device wide rather than per account. Concealing the chats again never asks, and the reveal re-locks whenever it ends. The Hidden Chats list answers to the same lock: opening its settings row asks first and only pushes the list once it clears, and the row hides its count while the lock is armed.
@@ -302,8 +310,8 @@ Its own page, reached from a single row on the Messages topic that shows how man
 
 ### Activity Notifications
 - **Activity Notifications**: Master switch. Notifies you when a tracked user comes online, goes offline, starts typing, or reads a message you sent. An in-app pill while Instagram is open, a system notification while it is backgrounded.
-- **Online / Offline / Typing / Read**: Pick which events notify you. Online and Read are on by default. Activity events use the neutral info pill style. Typing fires when a tracked user starts typing in any chat they share with you, once per burst rather than on every keystroke pause. Read fires only when that user's seen cursor advances across one of your outgoing messages. Typing and Read include the group name in both the pill and system notification when the event came from a group chat.
-- **Notify Outside the App**: Sends a system notification when Instagram is not in front, so typing and read receipts that happen while you are elsewhere still reach you. On by default. While you are in the app the in-app pill is used instead, so nothing is filed twice. Instagram only tracks who is online while it is open, so online and offline are always reported as a pill inside the app.
+- **Online / Offline / Typing / Read**: Pick which events notify you. Online and Read are on by default. Activity events use the neutral info pill style. Typing fires when a tracked user starts typing in any chat they share with you, once per burst rather than on every keystroke pause. Read fires only when that user's seen cursor advances across one of your outgoing messages. Typing and Read include the group name in both the pill and system notification when the event came from a group chat. Hiding or muting someone silences all four events for them: a hidden chat, a chat muted in Instagram, or a muted 1:1 with that user each hold back online, offline, typing and read, including their activity in group chats. A tracked user stays tracked; only the notifications are held back, and only while the chat stays hidden or muted.
+- **Notify Outside the App**: Sends a system notification when Instagram is not in front, so typing and read receipts that happen while you are elsewhere still reach you. Tapping one opens the chat, switching accounts first if it belongs to another one, and opening the chat clears it. On by default. While you are in the app the in-app pill is used instead, so nothing is filed twice. Instagram only tracks who is online while it is open, so online and offline are always reported as a pill inside the app.
 - **Tracked Users**: Only users on this list are tracked. The list is always isolated by Instagram account, even when Sparkle's general Per-Account Settings option is off. Add users from the list or with **Track Activity** in a 1:1 chat. Rules are per user, so the same tracked person can generate typing and read events from a group chat too.
 - **Activity Diagnostics**: Shows a live ONLINE, OFFLINE, or NO DATA result for each tracked user, the last activity age when available, and proof that the accurate-status scheduler and grace hooks were installed and exercised. Refresh rereads Instagram's store; Clear resets Sparkle's transition memory and cooldowns without deleting Instagram's live presence data.
 - **Accurate Active Status**: Drops the grace period Instagram keeps someone marked as active for and shortens its native presence refresh, so the native green dot turns off when they actually leave rather than minutes later. Independent of the notification switches: it changes Instagram's own UI whether or not anybody is tracked. Changes apply immediately, including after switching accounts. The grace period is not exposed on 410.1.0, where only the shorter refresh applies.
@@ -321,7 +329,7 @@ Its own page, reached from a single row on the Messages topic that shows how man
 - **Confirm Inbox Refresh**: Confirmation before pull-to-refresh in the inbox, which would reload threads and drop preserved messages.
 
 ### Interface
-- **Last Active**: Shows the exact time someone was last active in the chat header ("Active at 1:15 AM") instead of a relative label ("Active 2h ago"). Only reformats the presence Instagram already shows — no extra tracking — and leaves the live "Active now" window untouched. Choose **Off**, **Smart** (time alone for today, adds the date for older days), or **Date & Time** (always shows both).
+- **Last Active**: Shows the exact time someone was last active in the chat header ("Active at 1:15 AM") instead of a relative label ("Active 2h ago"). Only reformats the presence Instagram already shows — no extra tracking — and leaves the live "Active now" window untouched. Choose **Off**, **Smart** (time alone for today, "yesterday", then the date for older days), or **Date & Time** (always shows both). A timestamp longer than the header scrolls the way Instagram scrolls a long group-chat subtitle.
 - **Hide Typing Status**: Suppresses your typing indicator.
 - **Hide Reels Blend Button**, **Hide Audio Call Button**, **Hide Video Call Button**, **Hide Flag Button**, **No Suggested Chats**.
 
@@ -336,11 +344,12 @@ Its own page, reached from a single row on the Messages topic that shows how man
 - **Disable Screenshot Detection**: Allows screen capture while vanish mode is active.
 
 ### Notes & Location
-- **Hide Notes Tray**.
+- **Hide Notes Tray**: Removes the notes tray from the top of the inbox. On accounts where Instagram shows a row of tiles there instead (your note, stories, map), the whole row is removed.
 - **Download Notes Audio**: Long-press a note in the tray to add a "Save audio" row to its menu (Save Audio to Files, Share Audio, Save Audio to Gallery, Play Audio, or Copy Audio Download URL). Only appears on notes that carry audio. **(restart)**
 - **Copy Note Text**: Long-press a note to add a "Copy text" row to its menu. Only appears on text notes. **(restart)**
 - _Note actions are not supported on IG 410.1.0 (yet)._
-- **Hide Friends Map**.
+- **Pause Other Audio for Music Notes**: When a note with a song starts playing, music or podcasts from other apps pause so the two don't play over each other. The other audio stays paused while you swipe between notes and comes back once you leave them. On by default.
+- **Hide Friends Map**: Removes the Friends Map entry from the inbox, both from the notes tray and from the row of tiles some accounts get instead.
 - **Fake Location**: Opens the page below.
 
 ### Fake Location
@@ -367,7 +376,7 @@ Its own page, reached from a single row on the Messages topic that shows how man
 ## Instants
 
 ### Inbox
-- **Hide Instants in Inbox**: Removes the Instants stack from the top of the Direct inbox, the same result as Instagram's own *Hide Instants in inbox* setting, which Instagram only offers to some accounts. Takes effect live: a stack already on screen is removed when the inbox next lays it out. Instants on profiles and in the camera are unaffected. While it is on, every other setting on this page is locked: values are kept, but they can't be changed until it is turned off.
+- **Hide Instants in Inbox**: Removes the Instants stack from the top of the Direct inbox, the same result as Instagram's own *Hide Instants in inbox* setting, which Instagram only offers to some accounts. On accounts where Instagram shows a row of tiles at the top of the inbox instead, the Instants tile is removed from it. Takes effect live: a stack already on screen is removed when the inbox next lays it out. Instants on profiles and in the camera are unaffected. While it is on, every other setting on this page is locked: values are kept, but they can't be changed until it is turned off.
 
 ### Action Button
 - **Instants Action Button**, **Default Tap Action**, **Configure Actions**: Actions resolve the currently visible Instant with its author, posted date, and full-resolution media. Bulk actions retain every Instant encountered during the current viewer session until it closes, including ones already tapped past.
@@ -397,6 +406,32 @@ Its own page, reached from a single row on the Messages topic that shows how man
 
 ---
 
+## Explore
+
+### Grid
+- **Hide Explore Posts Grid**: Hides the suggested-post grid on Explore. This follows the active account when **Per-Account Settings** is enabled.
+- **Hide Trending Searches** *(restart)*: Hides the trending searches shown under the search bar on Explore.
+- **Square Grid**: Shows Explore grid tiles as squares instead of the taller 3:4 layout. Long-form videos keep their two-column width and become one square row high, so the tile beside them lines up. Reopen Explore to apply.
+- **Default Feed**: The feed Explore opens in: **For You** (Instagram's default), **Not Personalized**, or **Remember Last**. Not Personalized and Remember Last also keep Instagram from switching back to For You after ten minutes away. Applies only where Instagram offers Not Personalized.
+- **Disable Video Autoplay**: Videos in the Explore grid stay still instead of playing as they scroll into view, in both For You and Not Personalized. Tiles keep their cover; opening one plays it as usual. Separate from the Feed setting, and applies without a restart.
+  - **Show Carousel Badge**: Shown while Disable Video Autoplay is on. Marks carousel posts with a small icon in the corner, so they stand apart from single photos. On by default, and hidden from screenshots and recordings when Hide UI on Capture is on.
+
+### Explore Tab
+- **Tap While on Explore**: What tapping the Explore tab does while Explore is already showing. **Default** scrolls to the top and refreshes the grid, as Instagram does. **Scroll to Top** never refreshes. **Open Search** goes straight to search. **Scroll, Then Search** scrolls to the top first if you are further down, and opens search once you are at the top. A post or profile opened from Explore stays put: the tap goes back to Explore as usual. Pair the search choices with **Hide Explore Posts Grid** to use Explore just for search.
+- **Open Search From Other Tabs**: Tapping Explore from another tab opens search straight away instead of the grid.
+- **Show Keyboard**: Brings up the keyboard when a tap on the Explore tab opens search, ready to type. Turn it off to open search with the keyboard down and browse your recent searches first. Available while either of the above can open search.
+
+### Refresh
+- **Confirm Explore Refresh**: Asks before the Explore grid refreshes from a pull, or from a tap on the Explore tab under Default. A tap scrolls up first and shows the refresh spinner while it asks, like a pull; cancelling stops the spinner and leaves the grid at the top.
+
+### Search
+- **Hide Recent Searches** *(restart)*: Hides existing recent searches and stops search bars from saving new queries.
+- **Pin People in Search**: Hold a person in search to pin or unpin them. Pinned people get their own **Pinned** section above your recent searches, with no limit and a pin count in its title, and are left out of Recent so nobody appears twice. Pinned people show their story ring like any other row; Sparkle checks for new stories when search opens, so a ring can take a moment to appear. Opening a pinned person no longer leaves an extra keyword entry for them in Recent, and isn't added to Instagram's search history. Pins are kept by Sparkle, so they survive Instagram trimming, syncing or clearing its history. Tap **Reorder** on the section, then hold and drag to change the order. Tap the **Pinned** header to fold the section away and tap again to open it; the choice is remembered. Per account.
+- **Restore Account Search**: Shows people as normal account results instead of popular searches (keyword rows named after the person that open a results page first). One tap opens the profile again, and Recent lists each person once instead of adding a keyword entry beside them. Keyword suggestions for topics, hashtags and places stay.
+- **Hide Suggestions**: Search shows only accounts and hashtags while you type, without suggested searches such as places or topics. Per account.
+
+---
+
 ## Profile
 
 ### Action Button
@@ -413,6 +448,7 @@ Its own page, reached from a single row on the Messages topic that shows how man
 - **Square Grid**: Shows thumbnails on the posts and tagged grids as squares instead of the taller 3:4 layout, and uses a square icon for the grid tab. Reopen a profile to apply.
 - **Posts Tab Filter**: Off, All or Posts Only. Adds a menu to the posts tab for hiding reels from a profile's posts. The option sets what each profile opens with. Open the menu from the chevron, or tap the posts tab again once its tabs are at the top.
 - **Reels Tab Sort**: Default, On or Off for the menu on the Reels tab that sorts a profile's reels by most viewed. Instagram turns it on and off for an account over time; On keeps it on and Off removes it on every profile. Default leaves Instagram's choice. Profiles the server marks ineligible get no chevron even when On. Reopen a profile to apply.
+- **Jump to Just Watched Reel**: When you open a profile from a reel, its Reels tab shows Instagram's own Just Watched button, which jumps to that reel even if it's an old one. Instagram is rolling this out gradually; this turns it on for your account. If Instagram already gives your account the button, its own faster version is used and the setting says so. Otherwise Sparkle loads further down the grid until it reaches the reel, so an old one on a busy profile takes a few seconds; tap again to cancel. The button stays hidden for deleted or archived reels, and while the reel is already on screen. Not available on 410. Reopen a profile to apply.
 - **Saved Tab**: Adds your saved collections as a tab at the end of your own profile's tab strip, using Instagram's own Saved page (header collapse and pull to refresh included). Refresh your profile to apply.
 
 ### Indicators
@@ -550,7 +586,7 @@ Every surface has the same **Filter Mode**: `All` saves everything except what y
 
 ### Audio
 - **Audio Downloads**: Adds audio actions (save/share/copy download URL) to supported media.
-- **Audio Page Button**: Adds an action button to the music/audio page.
+- **Audio Page Button**: Adds an action button to the music/audio page. On the redesigned page it is a glass circle beside the bookmark and more buttons, shows the default action's icon, and hides with them when the header collapses.
 - **Audio Page Default Action**: Default tap action for the audio page button: `Save Audio to Files`, `Share Audio`, `Save Audio to Gallery`, `Play Audio`, `Copy Audio Download URL`, or `None`.
 
 ---
@@ -565,7 +601,7 @@ uploaded. Accounts with more than 13,000 total connections (followers + followin
 can't be analyzed because a single scan would hit Instagram's rate limits.
 
 ### Analyzer
-- **Open Profile Analyzer**: Dashboard with your profile header (avatar, @username, and posts/followers/following — your identity shows even before the first scan), a Scan Now/Again button that intermittently surfaces when you last analyzed, and the insight categories below.
+- **Open Profile Analyzer**: Dashboard with your profile header (avatar, @username, and posts/followers/following — your identity shows even before the first scan), a Scan Now/Again button that intermittently surfaces when you last analyzed (while any scan runs, manual or Auto Refresh, it shows a stop icon; tap it to stop the scan without saving results), and the insight categories below.
 - **Auto Refresh**: Scans again on its own when you open Instagram and your last scan is older than the interval you pick (**Every Day**, **Every 3 Days**, **Every Week**, **Every 2 Weeks**, or **Off**). Set per account under **Options**. It needs one manual scan first, waits until the launch has settled, pauses in Low Power Mode, and waits an hour before retrying a failed scan so it can't hammer Instagram's rate limits.
 - **Insights** (always available after a scan):
   - **Mutual Followers**: accounts you follow that also follow you.
@@ -676,7 +712,9 @@ Settings from before this change carry over: a group stays on unless every notif
 ## About
 
 ### Updates
-- **Update prompt**: A little after launch, when a newer Sparkle is out, a compact sheet shows the new version against yours. Dragging the sheet up (the hint under the version says so; tapping it works too) grows it to full height with the changelog, which is already loaded by then and lists only the versions you do not have yet (**Show Earlier Versions** brings back the rest), with **Update**, **Not Now** and **Skip** still at the bottom; swiping down returns to the compact sheet. If the changelog cannot load, **Retry** or **Open in Safari**. It comes back on every launch until you update or tap **Skip vX.Y.Z**, which silences that version only; **Not Now** waits for the next launch; the sheet cannot be swiped or tapped away, so it is never dismissed unread. The main button opens the package in Sileo, Zebra or Cydia on jailbroken devices and the Telegram channel on sideloaded installs. Sparkle never downloads or installs anything itself. It waits for whatever else is on screen to close rather than covering it.
+- **Update prompt**: A little after launch, when a newer Sparkle is out, a compact sheet shows the new version against yours. Dragging the sheet up (the hint under the version says so; tapping it works too) grows it to full height with the changelog, which is already loaded by then and lists only the versions you do not have yet (**Show Earlier Versions** brings back the rest), with **Update**, **Not Now** and **Skip** still at the bottom; swiping down returns to the compact sheet. If the changelog cannot load, **Retry** or **Open in Safari**. It comes back on every launch until you update or tap **Skip vX.Y.Z**, which silences that version only; **Not Now** waits for the next launch; the sheet cannot be swiped or tapped away, so it is never dismissed unread. The main button opens the package in Sileo, Zebra or Cydia on jailbroken devices. On sideloaded installs it downloads the update (below), or opens the Telegram channel for a release published without a downloadable IPA. It waits for whatever else is on screen to close rather than covering it.
+- **Update install (sideloaded installs)**: **Update** grows the sheet into a list of the apps that install your apps, each shown with its own icon, the same way dragging it up opens the changelog, and hands the update to the one you pick. Next time the button reads **Update with** that app and goes straight to it; **Use a Different App** opens the list again. **Back**, or dragging the sheet down, returns to the version, **Cancel** closes the sheet, and dragging it up again opens the changelog. Inside LiveContainer, LiveContainer comes first: it cannot take the link from a running app, so Sparkle copies the download link and opens LiveContainer, where you paste it into **Install from URL** and replace the installed copy. Then a build without app extensions lists AltStore and SideStore, then Feather or RyukSign, KSign and FlareStore; a full build lists Feather or RyukSign first, then KSign and FlareStore. Feather and RyukSign share a row that shows whichever one you have (RyukSign when both are installed, since it answers Feather's link). Those apps get the release's download link from the signed release list for your build (a build that needs a newer iOS is never offered), then download, sign and install it themselves. If the app is not installed, Sparkle says so and you can pick another. The new copy replaces this one when signed with the same bundle ID and certificate type as before, otherwise it installs beside it or is refused.
+- **Update download (Other App)**: **Other App** downloads the IPA here instead and shows its progress in the notification pill. It keeps downloading while Instagram is in the background (with **Continue in Background** on, Instagram also stays running until it is done, as for media downloads), picks up where it stopped after a dropped connection or a pause (the pill's close button), and needs room for the IPA twice over, since the installing app makes its own copy. The file must match the release's size and SHA-256 exactly, or it is deleted. When it is ready, tap the pill to hand it from the share sheet to the app that installs your apps. With notifications for Downloads & Saves turned off, the share sheet opens by itself when the download is ready. Under LiveContainer, save it to Files and import it in LiveContainer. If it finishes or fails while Instagram is in the background, a system notification says so (when Instagram is allowed to send notifications): tap it to install the update, or to try again. The download is deleted once you are on the new version. Its pills follow **Downloads & Saves**.
 - **Sparkle version row**: Shows what the last check found: **Up to Date**, or an **Update** badge. Tapping it opens the update sheet, even for a skipped version, or checks again right away.
 - **Changelog**: Every release's notes inside the app, with the version you have labeled **Installed**. Needs a connection; if it cannot load, **Retry** or **Open in Safari**.
 

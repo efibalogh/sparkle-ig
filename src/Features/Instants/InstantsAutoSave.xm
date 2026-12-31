@@ -170,17 +170,21 @@ void SPKInstantsAutoSaveConsiderCurrentSnapInView(UIView *viewInHierarchy) {
     SPKInstantsAutoSaveScheduleConsider(viewInHierarchy, NO);
 }
 
-/// The tap controller's own "this press was a hold, not a tap" flag -- a Swift Bool
-/// ivar, so it has to be read at its offset rather than via KVC. Defaults to NO when
-/// absent, which just means a hold costs a few wasted resolves.
-static BOOL SPKInstantsAutoSaveDidTriggerLongPress(id tapController) {
-    Ivar ivar = class_getInstanceVariable([tapController class], "didTriggerLongPress");
+/// Reads one of the tap controller's Swift Bool ivars, which have to be read at their
+/// offset rather than via KVC. NO when this IG version doesn't have it.
+static BOOL SPKInstantsAutoSaveTapControllerFlag(id tapController, const char *name) {
+    Ivar ivar = class_getInstanceVariable([tapController class], name);
     if (!ivar)
         return NO;
     return *(BOOL *)((char *)(__bridge void *)tapController + ivar_getOffset(ivar));
 }
 
 static void replaced_instantsAutoSaveDidPress(id self, SEL _cmd, id recognizer) {
+    // Holding a burst doesn't advance on release. IG clears this flag while handling the
+    // lift, so it has to be read before the original runs. IG 460 dropped
+    // didTriggerLongPress (below); there, any other press advances however long it was.
+    BOOL wasHoldingBurst = SPKInstantsAutoSaveTapControllerFlag(self, "isHoldingBurst");
+
     if (orig_instantsAutoSaveDidPress)
         orig_instantsAutoSaveDidPress(self, _cmd, recognizer);
 
@@ -193,7 +197,7 @@ static void replaced_instantsAutoSaveDidPress(id self, SEL _cmd, id recognizer) 
 
     // A hold pauses rather than advances, so waiting for a snap that isn't coming would
     // just burn the whole retry budget.
-    if (SPKInstantsAutoSaveDidTriggerLongPress(self))
+    if (wasHoldingBurst || SPKInstantsAutoSaveTapControllerFlag(self, "didTriggerLongPress"))
         return;
 
     // `view` is the stack view the recognizer is attached to; the tap controller holds

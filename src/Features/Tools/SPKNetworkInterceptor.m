@@ -219,6 +219,22 @@ static BOOL SPKNetworkIsSensitiveField(NSString *name) {
     return name.length > 0 && [regex firstMatchInString:name options:0 range:NSMakeRange(0, name.length)] != nil;
 }
 
+/// Instagram's session tokens are blanked wherever they appear, whatever field or
+/// list holds them: health metrics, for one, send the bearer token in a "claims"
+/// array, which no field name rule reaches.
+static NSString *SPKNetworkRedactedTokens(NSString *text) {
+    static NSRegularExpression *token;
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        token = [NSRegularExpression regularExpressionWithPattern:@"(?:Bearer\\s+)?IGT:[0-9]+:[A-Za-z0-9+/=_-]+"
+                                                          options:0
+                                                            error:nil];
+    });
+    if ([text rangeOfString:@"IGT:"].location == NSNotFound)
+        return text;
+    return [token stringByReplacingMatchesInString:text options:0 range:NSMakeRange(0, text.length) withTemplate:kSPKNetworkRedacted];
+}
+
 /// Blanks sensitive fields in JSON text, including JSON escaped inside a JSON string
 /// (signed_body payloads and GraphQL variables).
 static NSString *SPKNetworkRedactedText(NSString *text) {
@@ -232,8 +248,9 @@ static NSString *SPKNetworkRedactedText(NSString *text) {
     });
     if (text.length == 0 || [text rangeOfString:@":"].location == NSNotFound)
         return text;
-    NSString *out = [plain stringByReplacingMatchesInString:text options:0 range:NSMakeRange(0, text.length)
-                                               withTemplate:[NSString stringWithFormat:@"$1\"%@\"", kSPKNetworkRedacted]];
+    NSString *out = SPKNetworkRedactedTokens(text);
+    out = [plain stringByReplacingMatchesInString:out options:0 range:NSMakeRange(0, out.length)
+                                     withTemplate:[NSString stringWithFormat:@"$1\"%@\"", kSPKNetworkRedacted]];
     return [escaped stringByReplacingMatchesInString:out options:0 range:NSMakeRange(0, out.length)
                                         withTemplate:[NSString stringWithFormat:@"$1\\\\\"%@\\\\\"", kSPKNetworkRedacted]];
 }

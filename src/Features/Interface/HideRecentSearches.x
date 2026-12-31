@@ -19,7 +19,7 @@
 static BOOL gSPKHideRecentSearchesActive = NO;
 
 static BOOL SPKHideRecentSearchesPreferenceEnabled(void) {
-    return [SPKUtils getBoolPref:@"general_hide_recent_searches"];
+    return [SPKUtils getBoolPref:@"explore_hide_recent_searches"];
 }
 
 #pragma mark - IGSearchEntityRouter (gate recents at the source)

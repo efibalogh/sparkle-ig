@@ -31,6 +31,8 @@ NS_ASSUME_NONNULL_BEGIN
 /// the section's group is explained by an info button or by a plain footer. Set
 /// it with `SPKTopicSectionWithInfoSheet()`; absent, the row count decides.
 FOUNDATION_EXPORT NSString *const SPKTopicSectionInfoSheetKey;
+/// Section key for an `NSString *(^)(void)` read each time the footer is drawn.
+FOUNDATION_EXPORT NSString *const SPKTopicSectionFooterProviderKey;
 
 /// The rows of `section` that carry help text, in display order. Rows currently
 /// removed by their `hiddenProvider` are skipped, so an explanation never

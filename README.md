@@ -4,7 +4,7 @@
 
 # Sparkle for Instagram
 
-`v1.7.0` · Tested on versions **457.0.0** and **410.1.0**
+`v1.8.0` · Tested on versions **460.0.0** and **410.1.0**
 
 [📣 IPA Releases](https://t.me/sparkle_ig) · [💬 Chat & Support](https://t.me/+f-Xo21HnfCY3NmE0) · [📦 Jailbreak Repo](https://efibalogh.github.io/sparkle-ig/) · [📥 DEB Releases](https://github.com/efibalogh/sparkle-ig/releases/latest) · [🐛 Issues](https://github.com/efibalogh/sparkle-ig/issues/new/choose) · [❤️ Support](https://ko-fi.com/sparkle_ig)
 
@@ -72,10 +72,11 @@ For the full list of features, check out [`FEATURES.md`](FEATURES.md).
 - **Privacy & focus**:
   - Hide ads, Meta AI, Muse, and suggested content.
   - Disable seen receipts, typing status, screenshot detection, and view-once limits, or keep stories and chats seen only on your device.
-  - Unlock native message previews from the inbox long-press menu on supported Instagram versions.
-  - Block doom-scrolling.
+  - Preview chats from the inbox long-press menu without marking them as seen on supported Instagram versions, make the preview taller and scroll through earlier messages in it.
+  - Block doom-scrolling, and lock the block for a set time, permanently, behind a passcode, or with a 24 hour wait to turn it off.
   - Build a custom tab bar with a live preview: reorder or hide destinations, choose launch and swipe behavior, trade a hidden tab for one-tap access to Saved collections in the custom layout, and drop the bar entirely when a single tab is left.
   - Hold any tab to jump straight to a Sparkle screen, your Saved posts, or a link you copied.
+  - Tap Explore to go straight to search, from another tab or once you are already on Explore.
   - Bring back the Saved tab on your own profile, right beside your posts, tagged, and reels.
   - Hide reels from a profile's posts tab with a menu on the tab, per profile or by default, including posts opened from the grid.
   - Switch profile and Explore grids back to square thumbnails instead of the taller 3:4 layout.
@@ -150,7 +151,7 @@ By default, **long-press the Home tab** or the **Profile settings button** to op
 
 Tap the **Translate** button in the top-right of Sparkle Settings for the language sheet. Sparkle ships English, Japanese, and Polish; **Add a Language** opens the published list, where one tap installs a translation; its more menu imports a pack from Files or a link. The share button at the top of the language sheet (**Export Strings**) shares any listed language as a zip: English to start a translation, another language to correct it. A swipe removes an installed pack. Installed packs refresh themselves when a release publishes newer ones, so the screens a release adds arrive translated rather than in English; it checks after each Sparkle update, only for languages you already have, and never replaces a pack you imported from a file. **Check for Updates** runs the same check on demand, and shows while a downloaded pack is installed. Importing only makes a language available; switching to it is a separate tap. A System Default row follows Instagram. A restart applies the choice across every Instagram account. Anything untranslated falls back to English.
 
-When a new version is out, Sparkle offers it in a short sheet after launch, on every launch until you update or skip that version. The Sparkle row in **About** shows whether you are up to date, and tapping it checks again.
+When a new version is out, Sparkle offers it in a short sheet after launch, on every launch until you update or skip that version. On a sideloaded install, **Update** hands the matching IPA from the signed release to your signing app (AltStore, SideStore, Feather, RyukSign, KSign or FlareStore), which installs it; any other app gets a downloaded, checked copy through the share sheet. The Sparkle row in **About** shows whether you are up to date, and tapping it checks again.
 
 ## Screenshots
 

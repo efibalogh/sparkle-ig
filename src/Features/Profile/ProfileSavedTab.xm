@@ -141,6 +141,44 @@ static long long hooked_placeholderStyleForTabIdentifier(id self, SEL _cmd, id i
 
 #pragma mark - Page
 
+// Newer builds store the collections owner as a GraphQL user identity fragment
+// instead of an IGUser. Their convenience initializer converts its argument with
+// -asIGUserIdentityFragment, which neither IGUser nor the identity fragment itself
+// answers; it expects a parent fragment that spreads the identity one. The
+// designated initializer takes the identity fragment directly, so on those builds
+// it is called with the same defaults the convenience initializer passes. The
+// ivar's declared type says which kind of owner the build expects.
+static id SPKMakeProfileSavedTabConfiguration(Class configurationClass, IGUser *user, id userSession) {
+    Ivar ivar = class_getInstanceVariable(configurationClass, "_user");
+    const char *encoding = ivar ? ivar_getTypeEncoding(ivar) : NULL;
+    BOOL wantsFragment = encoding && strstr(encoding, "IGUserIdentityFragment") != NULL;
+    if (!wantsFragment) {
+        if (![configurationClass instancesRespondToSelector:@selector(initWithUser:andLauncherSet:showOnlyPublicCollections:)]) {
+            SPKLog(@"ProfileSavedTab", @"Saved collections configuration initializer unavailable");
+            return nil;
+        }
+        return [[configurationClass alloc] initWithUser:user andLauncherSet:userSession showOnlyPublicCollections:NO];
+    }
+
+    SEL designatedSelector = NSSelectorFromString(@"_initWithUser:launcherSet:overridedCollectionTypes:disabledCollectionTypes:additionalCollectionTypes:showOnlyPublicCollections:collectionsCount:");
+    SEL fragmentSelector = NSSelectorFromString(@"asIGUserIdentityFragmentImmutableModel");
+    if (![configurationClass instancesRespondToSelector:designatedSelector] || ![user respondsToSelector:fragmentSelector]) {
+        SPKLog(@"ProfileSavedTab", @"Saved collections fragment initializer unavailable");
+        return nil;
+    }
+    id fragment = ((id (*)(id, SEL))objc_msgSend)(user, fragmentSelector);
+    Protocol *fragmentProtocol = NSProtocolFromString(@"IGUserIdentityFragment");
+    BOOL isFragment = fragment && ((fragmentProtocol && [fragment conformsToProtocol:fragmentProtocol]) ||
+                                   [fragment respondsToSelector:NSSelectorFromString(@"graphQLID")]);
+    if (!isFragment) {
+        SPKLog(@"ProfileSavedTab", @"User identity fragment rejected: %@", fragment ? NSStringFromClass([fragment class]) : @"nil");
+        return nil;
+    }
+    id configuration = [configurationClass alloc];
+    return ((id (*)(id, SEL, id, id, id, id, id, BOOL, id))objc_msgSend)(
+        configuration, designatedSelector, fragment, userSession, nil, nil, nil, NO, nil);
+}
+
 static UIViewController *SPKMakeProfileSavedTabPage(IGProfileViewController *profileController) {
     IGUserSession *userSession = [SPKUtils getIvarForObj:profileController name:"_userSession"];
     IGUser *user = [userSession isKindOfClass:NSClassFromString(@"IGUserSession")] ? userSession.user : nil;
@@ -149,12 +187,10 @@ static UIViewController *SPKMakeProfileSavedTabPage(IGProfileViewController *pro
     if (!userSession || !user || !configurationClass || !pageClass)
         return nil;
 
-    if (![configurationClass instancesRespondToSelector:@selector(initWithUser:andLauncherSet:showOnlyPublicCollections:)]) {
-        SPKLog(@"ProfileSavedTab", @"Saved collections configuration initializer unavailable");
-        return nil;
-    }
     IGSavedMediaCollectionsOwnerDataSourceConfiguration *configuration =
-        [[configurationClass alloc] initWithUser:user andLauncherSet:userSession showOnlyPublicCollections:NO];
+        SPKMakeProfileSavedTabConfiguration(configurationClass, user, userSession);
+    if (!configuration)
+        return nil;
 
     // Edge insets are left nil: the profile page drives the insets through
     // -updateContentInsets once the page is registered in its tab map.

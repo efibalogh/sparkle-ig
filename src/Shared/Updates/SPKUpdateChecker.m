@@ -4,6 +4,7 @@
 #import <dlfcn.h>
 
 #import "SPKStrings.h"
+#import "SPKUpdateFeed.h"
 #import "SPKUpdateSheetViewController.h"
 #import "../../Settings/SPKSetting.h"
 #import "../../Tweak.h"
@@ -176,7 +177,7 @@ static NSMutableArray<void (^)(BOOL)> *sSPKPendingCompletions = nil;
 /// break the stored defaults.
 + (NSDictionary *)storableFeedFromFeed:(NSDictionary *)feed {
     NSMutableDictionary *stored = [NSMutableDictionary dictionary];
-    for (NSString *key in @[ @"jailbreakURL", @"sideloadURL" ]) {
+    for (NSString *key in @[ @"jailbreakURL", @"sideloadURL", @"feed" ]) {
         if ([feed[key] isKindOfClass:[NSString class]])
             stored[key] = feed[key];
     }
@@ -397,6 +398,76 @@ static NSMutableArray<void (^)(BOOL)> *sSPKPendingCompletions = nil;
         [urls addObject:[NSURL URLWithString:kSPKSideloadUpdateURL]];
     }
     [self openURLs:urls];
+}
+
+#pragma mark - Release feed
+
++ (nullable NSURL *)releaseFeedURL {
+    NSURL *url = [self feedURLForKey:@"feed"];
+    // Any https host: the feed is signed with the pinned release key, so the host is not what makes
+    // it trustworthy, and the files can move to another host without an app update.
+    if (![url.scheme.lowercaseString isEqualToString:@"https"] || !url.host.length)
+        return nil;
+    return url;
+}
+
++ (BOOL)canDownloadUpdate {
+    return ![self isJailbreakInstall] && [self releaseFeedURL] != nil;
+}
+
++ (void)fetchVerifiedBuildWithCompletion:(void (^)(SPKUpdateBuild *_Nullable build, NSError *_Nullable error))completion {
+    void (^finish)(SPKUpdateBuild *, NSError *) = ^(SPKUpdateBuild *build, NSError *error) {
+        if (error)
+            SPKLog(@"Update", @"Release feed rejected: %ld %@", (long)error.code, error.userInfo[NSDebugDescriptionErrorKey]);
+        else
+            SPKLog(@"Update", @"Release feed verified: %@", build);
+        dispatch_async(dispatch_get_main_queue(), ^{
+            completion(build, error);
+        });
+    };
+    // Captured now: the announced version could change under a refresh while the feed loads.
+    NSString *announced = [self latestKnownVersion];
+    NSString *installed = [self installedVersion];
+    NSURL *url = [self releaseFeedURL];
+    if (!announced || !url) {
+        finish(nil, [NSError errorWithDomain:SPKUpdateFeedErrorDomain
+                                        code:SPKUpdateFeedErrorNoFeed
+                                    userInfo:@{NSDebugDescriptionErrorKey : announced ? @"latest.json names no release feed" : @"no announced version"}]);
+        return;
+    }
+
+    NSURLSessionConfiguration *configuration = [NSURLSessionConfiguration ephemeralSessionConfiguration];
+    configuration.timeoutIntervalForRequest = 12.0;
+    configuration.timeoutIntervalForResource = 20.0;
+    configuration.requestCachePolicy = NSURLRequestReloadIgnoringLocalCacheData;
+    NSURLSession *session = [NSURLSession sessionWithConfiguration:configuration];
+    NSMutableURLRequest *request = [NSMutableURLRequest requestWithURL:url];
+    [request setValue:[NSString stringWithFormat:@"Sparkle/%@", SPKVersionString] forHTTPHeaderField:@"User-Agent"];
+    [[session dataTaskWithRequest:request completionHandler:^(NSData *data, NSURLResponse *response, NSError *networkError) {
+        [session finishTasksAndInvalidate];
+        NSHTTPURLResponse *http = [response isKindOfClass:[NSHTTPURLResponse class]] ? (NSHTTPURLResponse *)response : nil;
+        if (networkError || !http || http.statusCode < 200 || http.statusCode >= 300 || data.length == 0 || data.length > kSPKMaxFeedBytes) {
+            NSString *reason = networkError.localizedDescription ?: [NSString stringWithFormat:@"HTTP %ld, %lu bytes", (long)http.statusCode, (unsigned long)data.length];
+            finish(nil, [NSError errorWithDomain:SPKUpdateFeedErrorDomain code:SPKUpdateFeedErrorNetwork userInfo:@{NSDebugDescriptionErrorKey : reason}]);
+            return;
+        }
+        NSError *error = nil;
+        SPKUpdateRelease *release = [SPKUpdateFeed releaseFromSignedFeedData:data error:&error];
+        if (!release) {
+            finish(nil, error);
+            return;
+        }
+        // A validly signed feed for another version, served in place of this one, must not
+        // install an older release over a newer one.
+        if ([self compareVersion:release.version toVersion:announced] != NSOrderedSame ||
+            [self compareVersion:release.version toVersion:installed] != NSOrderedDescending) {
+            NSString *reason = [NSString stringWithFormat:@"signed %@, announced %@, installed %@", release.version, announced, installed];
+            finish(nil, [NSError errorWithDomain:SPKUpdateFeedErrorDomain code:SPKUpdateFeedErrorVersionMismatch userInfo:@{NSDebugDescriptionErrorKey : reason}]);
+            return;
+        }
+        SPKUpdateBuild *build = [release buildForCurrentInstallWithError:&error];
+        finish(build, build ? nil : error);
+    }] resume];
 }
 
 #if SPK_DEV

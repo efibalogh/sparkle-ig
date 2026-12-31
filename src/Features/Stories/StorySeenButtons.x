@@ -271,10 +271,11 @@ static void SPKUpdateStorySeenButtonIcon(UIButton *button) {
                      completion:nil];
 }
 
+// Some accounts get a Swift story viewer that does not inherit from the
+// Objective-C one, so both classes count.
 static UIViewController *SPKStoryViewerControllerForOverlay(UIView *overlayView) {
-    Class viewerClass = NSClassFromString(@"IGStoryViewerViewController");
     for (UIResponder *responder = overlayView; responder; responder = responder.nextResponder) {
-        if (viewerClass && [responder isKindOfClass:viewerClass])
+        if (SPKStoryObjectIsViewerController(responder))
             return (UIViewController *)responder;
     }
     return nil;
@@ -411,7 +412,7 @@ UIView *SPKActiveStoryOverlayForInteractions(void) {
 
     if (showSeenButton && seenButton) {
         seenButton.frame = CGRectMake(nextX, y, size, size);
-        [overlayView bringSubviewToFront:seenButton];
+        SPKStoryKeepButtonAboveInstagramViews(overlayView, seenButton);
         nextX -= (size - spacingReduction);
     } else if (seenButton) {
         [seenButton removeFromSuperview];

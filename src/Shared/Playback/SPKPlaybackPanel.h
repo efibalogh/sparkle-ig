@@ -23,6 +23,8 @@ NS_ASSUME_NONNULL_BEGIN
 /// The model object speeds are keyed by for the "This Video" scope.
 @property (nonatomic, copy) id _Nullable (^speedItem)(void);
 @property (nonatomic, copy) void (^applySpeed)(double speed);
+/// Where the panel collapses when the view it grew out of has gone. Defaults to the anchor.
+@property (nonatomic, copy, nullable) UIView *_Nullable (^fallbackSource)(void);
 @end
 
 #ifdef __cplusplus

@@ -167,6 +167,10 @@ case "$MODE" in
         for localization in "$ROOT_DIR"/resources/Sparkle.bundle/*.lproj; do
             cp -R "$localization" "$DESTINATION/"
         done
+        # Images the UI loads from the bundle (signing app icons in the update sheet).
+        if [ -d "$ROOT_DIR/resources/Sparkle.bundle/Images" ]; then
+            cp -R "$ROOT_DIR/resources/Sparkle.bundle/Images" "$DESTINATION/"
+        fi
         if [ "$MODE" != "--localizations-only" ]; then
             stage_ffmpeg_frameworks "$DESTINATION" sealed
         fi

@@ -253,6 +253,10 @@ static size_t const kPBKDF2KeyLength = 32;
     return match;
 }
 
+- (NSTimeInterval)passcodeRetryDelay {
+    return 0.0;
+}
+
 - (void)removePasscode {
     [self deleteStoredPasscodeHash];
     self.isLockEnabled = NO;

@@ -32,6 +32,7 @@
 #import "../../Features/Messages/DeletedMessagesLog/SPKDeletedMessagesViewController.h"
 #import "../../Settings/SPKOnboardingViewController.h"
 #import "../../Settings/SPKWhatsNewViewController.h"
+#import "../Updates/SPKUpdateSheetViewController.h"
 #import "../Gallery/SPKGalleryCoreDataStack.h"
 #import "../Gallery/SPKGalleryFile.h"
 #import "../MediaPreview/SPKFullScreenMediaPlayer.h"
@@ -556,6 +557,12 @@ static NSDictionary<NSString *, dispatch_block_t> *SPKDevTourScreens(void) {
         },
         @"screen/whats-new" : ^{
             [SPKWhatsNewViewController presentFromViewController:nil onFinish:nil];
+        },
+        @"screen/update-sheet" : ^{
+            [SPKUpdateSheetViewController presentFromViewController:nil];
+        },
+        @"screen/update-install" : ^{
+            [SPKUpdateSheetViewController presentInstallPageFromViewController:nil variant:nil];
         },
         @"screen/onboarding" : ^{
             [SPKOnboardingViewController presentFromViewController:nil onFinish:nil];

@@ -178,6 +178,9 @@ static void SPKAddStickerFromGalleryFile(SPKGalleryFile *file, IGStoryMediaCompo
             id model = [[modelClass alloc] initWithVideoClip:clip];
             if ([viewClass instancesRespondToSelector:@selector(initWithModel:)]) {
                 stickerView = [[viewClass alloc] initWithModel:model];
+            } else if ([viewClass instancesRespondToSelector:@selector(initWithModel:audioStatusAnnouncing:)]) {
+                // IG 458+. The view is Objective-C and only messages the announcer, so nil is a no-op.
+                stickerView = [[viewClass alloc] initWithModel:model audioStatusAnnouncing:nil];
             } else if ([viewClass instancesRespondToSelector:@selector(initWithModel:launcherSetProvider:)]) {
                 stickerView = [[viewClass alloc] initWithModel:model launcherSetProvider:nil];
             }

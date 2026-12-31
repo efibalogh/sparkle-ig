@@ -6,6 +6,7 @@
 @interface SPKProgressPillButton ()
 @property (nonatomic, strong) UILabel *label;
 @property (nonatomic, strong) CALayer *fillLayer;
+@property (nonatomic, strong) UIImageView *accessoryView;
 @end
 
 @implementation SPKProgressPillButton
@@ -28,8 +29,21 @@
     [NSLayoutConstraint activateConstraints:@[
         [_label.centerXAnchor constraintEqualToAnchor:self.centerXAnchor],
         [_label.centerYAnchor constraintEqualToAnchor:self.centerYAnchor],
-        [_label.leadingAnchor constraintGreaterThanOrEqualToAnchor:self.leadingAnchor constant:16.0],
-        [_label.trailingAnchor constraintLessThanOrEqualToAnchor:self.trailingAnchor constant:-16.0],
+        // Room for the trailing busy accessory on both sides, since the label stays centered.
+        [_label.leadingAnchor constraintGreaterThanOrEqualToAnchor:self.leadingAnchor constant:40.0],
+        [_label.trailingAnchor constraintLessThanOrEqualToAnchor:self.trailingAnchor constant:-40.0],
+    ]];
+
+    _accessoryView = [UIImageView new];
+    _accessoryView.translatesAutoresizingMaskIntoConstraints = NO;
+    _accessoryView.contentMode = UIViewContentModeScaleAspectFit;
+    _accessoryView.hidden = YES;
+    [self addSubview:_accessoryView];
+    [NSLayoutConstraint activateConstraints:@[
+        [_accessoryView.trailingAnchor constraintEqualToAnchor:self.trailingAnchor constant:-16.0],
+        [_accessoryView.centerYAnchor constraintEqualToAnchor:self.centerYAnchor],
+        [_accessoryView.widthAnchor constraintEqualToConstant:18.0],
+        [_accessoryView.heightAnchor constraintEqualToConstant:18.0],
     ]];
 
     [self applyColors];
@@ -44,6 +58,7 @@
     UIColor *base = [SPKUtils SPKColor_InstagramPrimaryText];
     UIColor *text = [SPKUtils SPKColor_InstagramBackground];
     self.label.textColor = text;
+    self.accessoryView.tintColor = text;
     if (self.busy) {
         self.backgroundColor = [base colorWithAlphaComponent:0.30];
         self.fillLayer.backgroundColor = base.CGColor;
@@ -88,8 +103,25 @@
     }
 }
 
+- (void)setBusyAccessoryImage:(UIImage *)image {
+    _busyAccessoryImage = image;
+    self.accessoryView.image = [image imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate];
+    [self updateBusyAccessory];
+}
+
+- (void)setBusyAccessibilityHint:(NSString *)hint {
+    _busyAccessibilityHint = [hint copy];
+    [self updateBusyAccessory];
+}
+
+- (void)updateBusyAccessory {
+    self.accessoryView.hidden = !(self.busy && self.busyAccessoryImage);
+    self.accessibilityHint = self.busy ? self.busyAccessibilityHint : nil;
+}
+
 - (void)setBusy:(BOOL)busy {
     _busy = busy;
+    [self updateBusyAccessory];
     if (!busy) {
         _progress = 0;
     }

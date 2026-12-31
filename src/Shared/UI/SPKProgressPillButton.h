@@ -14,6 +14,13 @@ NS_ASSUME_NONNULL_BEGIN
 /// When YES the pill dims its track and reveals the progress fill; setting NO resets progress.
 @property (nonatomic, assign, getter=isBusy) BOOL busy;
 
+/// Optional glyph shown at the trailing edge while \c busy, e.g. a stop icon when a tap cancels
+/// the running work. Rendered as a template in the title color.
+@property (nonatomic, strong, nullable) UIImage *busyAccessoryImage;
+
+/// VoiceOver hint applied while \c busy (cleared when idle).
+@property (nonatomic, copy, nullable) NSString *busyAccessibilityHint;
+
 - (void)setText:(NSString *)text;
 /// Like \c setText: but cross-dissolves the label when the text actually changes.
 /// Use for discrete state swaps (e.g. "Scan Now" ⇄ "Scan Again"); keep

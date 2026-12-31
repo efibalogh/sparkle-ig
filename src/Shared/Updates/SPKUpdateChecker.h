@@ -7,10 +7,14 @@
 //
 //  The last answer is kept, so the prompt appears on every launch while an update is waiting,
 //  without waiting on the network, until the user updates or skips that version. The feed itself
-//  is refreshed every few hours. Nothing is downloaded or installed: the update action hands off
-//  to the package manager on jailbroken devices and to the release channel on sideloaded ones.
+//  is refreshed every few hours. The update action hands off to the package manager on jailbroken
+//  devices. On sideloaded ones, when `latest.json` names a signed release feed (SPKUpdateFeed), it
+//  asks which app installs the update (the update sheet's install page) and opens the release
+//  channel otherwise.
 
 #import <UIKit/UIKit.h>
+
+@class SPKUpdateBuild;
 
 NS_ASSUME_NONNULL_BEGIN
 
@@ -62,6 +66,16 @@ FOUNDATION_EXPORT NSNotificationName const SPKUpdateCheckerStateDidChangeNotific
 /// Orders dotted versions numerically ("1.5.10" after "1.5.9"). A leading "v" and anything after
 /// the numeric components ("-beta") are ignored; missing components count as zero.
 + (NSComparisonResult)compareVersion:(NSString *)lhs toVersion:(NSString *)rhs;
+
+/// YES on a sideloaded install whose latest announced release names a signed release feed, so its
+/// IPA can be downloaded and handed to the installer here rather than fetched from the channel.
++ (BOOL)canDownloadUpdate;
+
+/// Fetches the signed release feed `latest.json` named for the latest known version and returns
+/// the IPA for this install's variant. Fails unless the feed verifies against the built-in release
+/// key, its version is the announced one, and that version is newer than the installed one.
+/// Calls back on the main thread.
++ (void)fetchVerifiedBuildWithCompletion:(void (^)(SPKUpdateBuild *_Nullable build, NSError *_Nullable error))completion;
 
 #if SPK_DEV
 /// Forgets every check, skip and cached result, so the next launch behaves like a first check.

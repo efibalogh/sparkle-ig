@@ -28,6 +28,7 @@ void SPKInstallNoSuggestedChatsHooksIfEnabled(void) {
     static dispatch_once_t onceToken;
     dispatch_once(&onceToken, ^{
         %init(SPKNoSuggestedChatsHooks,
-                       IGDirectInboxHeaderSectionController = SPKResolveIGClass(@"IGDirectInboxViewControllerSwift.IGDirectInboxHeaderSectionController", @"IGDirectInboxHeaderSectionController"));
+                       IGDirectInboxHeaderSectionController = SPKResolveIGClass(@"IGDirectInboxHeader.IGDirectInboxHeaderSectionController", nil)
+                           ?: SPKResolveIGClass(@"IGDirectInboxViewControllerSwift.IGDirectInboxHeaderSectionController", @"IGDirectInboxHeaderSectionController"));
     });
 }

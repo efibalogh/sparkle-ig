@@ -5,6 +5,7 @@
 #import "../../AssetUtils.h"
 #import "../../Features/Profile/FollowIndicator.h"
 #import "../../Features/Profile/HighlightReorder.h"
+#import "../../Features/Profile/JustWatchedButton.h"
 #import "../../Shared/ActionButton/SPKActionButtonConfiguration.h"
 #import "../../Utils.h"
 #import "../SPKTopicSettingsSupport.h"
@@ -178,6 +179,20 @@ static UIMenu *SPKFollowIndicatorModeMenu(void) {
                                                         icon:SPKSettingsIcon(@"sort")
                                                         menu:SPKProfileReelsSortModeMenu()],
                                SPKL(@"PROFILE_TABS_REELS_SORT_HELP")), @"v1.7.0", @"profile_reels_sort_mode"),
+            ({
+                BOOL available = SPKProfileJustWatchedButtonIsAvailable();
+                SPKSetting *justWatched = SPKSettingWithHelp([SPKSetting switchCellWithTitle:SPKL(@"PROFILE_TABS_JUST_WATCHED_TITLE")
+                                                                                        icon:SPKSettingsIcon(@"history")
+                                                                                 defaultsKey:@"profile_just_watched_button"],
+                                                             SPKL(@"PROFILE_TABS_JUST_WATCHED_HELP"));
+                justWatched.enabledProvider = ^BOOL {
+                    return available;
+                };
+                justWatched.subtitleProvider = ^NSString * {
+                    return SPKProfileJustWatchedButtonIsProvidedByInstagram() ? SPKL(@"PROFILE_TABS_JUST_WATCHED_PROVIDED_SUBTITLE") : nil;
+                };
+                SPKSettingMarkedNew(justWatched, @"v1.8.0");
+            }),
             SPKSettingWithHelp([SPKSetting switchCellWithTitle:SPKL(@"PROFILE_TABS_SAVED_TAB_TITLE")
                                                           icon:SPKSettingsIcon(@"save")
                                                    defaultsKey:@"profile_saved_tab"],

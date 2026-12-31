@@ -258,7 +258,7 @@ static UIMenu *SPKDebugNetworkMenu(void) {
     NSMutableArray<UIMenuElement *> *children = [NSMutableArray array];
     if (recording) {
         [children addObject:[UIAction actionWithTitle:SPKL(@"TOOLS_DEBUG_BUTTON_MENU_NETWORK_STOP_AND_SHOW")
-                                                image:[SPKAssetUtils menuIconNamed:@"stop_filled"]
+                                                image:[SPKAssetUtils menuIconNamed:@"stop_filled" fallbackSystemName:@"stop.fill"]
                                            identifier:nil
                                               handler:^(__unused UIAction *action) {
                                                   [SPKNetworkInterceptorViewController setRecording:NO clearFirst:NO];
@@ -272,7 +272,7 @@ static UIMenu *SPKDebugNetworkMenu(void) {
                                               }]];
     } else {
         [children addObject:[UIAction actionWithTitle:SPKL(@"TOOLS_DEBUG_BUTTON_MENU_NETWORK_CLEAR_AND_RECORD")
-                                                image:[SPKAssetUtils menuIconNamed:@"backspace"]
+                                                image:[SPKAssetUtils menuIconNamed:@"backspace" fallbackSystemName:@"delete.left"]
                                            identifier:nil
                                               handler:^(__unused UIAction *action) {
                                                   [SPKNetworkInterceptorViewController setRecording:YES clearFirst:YES];

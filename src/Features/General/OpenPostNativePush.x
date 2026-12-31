@@ -28,8 +28,11 @@ static void (^spk_openPostOnDismiss)(void) = nil;
 static NSDate *spk_openPostWindowExpiry = nil;
 static __weak UIViewController *spk_openPostPresenter = nil;
 // The page the pending route pushes: the single-post page for instagram://media,
-// the audio page for an /reels/audio/<id>/ link.
+// the audio page for an /reels/audio/<id>/ link. Instagram 457 and later push a
+// rebuilt Swift audio page while 410 keeps the original, so an audio link waits for
+// either one; the alternate class is Nil for every other route.
 static Class spk_openPostCaptureClass = Nil;
+static Class spk_openPostCaptureAltClass = Nil;
 static void (^spk_openPostFallback)(void) = nil;
 // Separate from the expiry: the window closing is what stops the hook acting on a
 // stale push, but the fallback has to be able to run *because* the window closed.
@@ -39,6 +42,11 @@ static BOOL spk_openPostPending = NO;
 // capture, so the post would open behind the Gallery and sit there until the
 // window lapsed seconds later. Without the hook we must not arm at all.
 static BOOL spk_openPostHooksInstalled = NO;
+// Every arm (and every re-route within one) bumps the generation, so a timer left
+// over from an earlier attempt can never act on a later one.
+static NSUInteger spk_openPostGeneration = 0;
+static CFTimeInterval spk_openPostArmedAt = 0.0;
+static NSString *spk_openPostRoute = nil;
 
 void SPKOpenPostArmRouterHomeGuard(void);
 
@@ -51,6 +59,7 @@ static void SPKOpenPostDisarm(void) {
     spk_openPostWindowExpiry = nil;
     spk_openPostPresenter = nil;
     spk_openPostCaptureClass = Nil;
+    spk_openPostCaptureAltClass = Nil;
     spk_openPostFallback = nil;
     spk_openPostOnDismiss = nil;
 }
@@ -61,7 +70,7 @@ static void SPKOpenPostFallbackIfStillArmed(void) {
     if (!spk_openPostPending)
         return;
     void (^fallback)(void) = spk_openPostFallback;
-    SPKLog(@"OpenPost", @"no page push captured within %.1fs, falling back", kSPKOpenPostCaptureWindow);
+    SPKLog(@"OpenPost", @"no page push captured via %@ within %.1fs, falling back", spk_openPostRoute, kSPKOpenPostCaptureWindow);
     SPKOpenPostDisarm();
     if (fallback)
         fallback();
@@ -72,7 +81,9 @@ static void SPKOpenPostFallbackIfStillArmed(void) {
 // nothing to redirect and keeps the legacy behaviour; the authenticated
 // instagram://media route pushes the single-post page. An audio page link
 // (/reels/audio/<id>/) pushes the audio page from either route.
-static Class SPKOpenPostCaptureClassForURL(NSURL *url) {
+static Class SPKOpenPostCaptureClassForURL(NSURL *url, Class *altClass) {
+    if (altClass)
+        *altClass = Nil;
     NSString *scheme = url.scheme.lowercaseString ?: @"";
     if ([scheme isEqualToString:@"instagram"] && [url.host.lowercaseString isEqualToString:@"media"])
         return objc_getClass("IGSingleFeedViewController");
@@ -82,46 +93,149 @@ static Class SPKOpenPostCaptureClassForURL(NSURL *url) {
             if (segment.length > 0)
                 [segments addObject:segment.lowercaseString];
         }
-        if (segments.count >= 3 && [segments[0] isEqualToString:@"reels"] && [segments[1] isEqualToString:@"audio"])
-            return objc_getClass("IGAudioPageViewController");
+        if (segments.count >= 3 && [segments[0] isEqualToString:@"reels"] && [segments[1] isEqualToString:@"audio"]) {
+            Class legacy = SPKCachedClass("IGAudioPageViewController");
+            Class rebuilt = SPKCachedClass("_TtC13IGAudioPageV227IGAudioPageV2ViewController");
+            if (altClass)
+                *altClass = legacy ? rebuilt : Nil;
+            return legacy ?: rebuilt;
+        }
     }
     return Nil;
+}
+
+static void SPKOpenPostScheduleFallback(void) {
+    NSUInteger generation = spk_openPostGeneration;
+    // Fires slightly after the window closes. Scheduling it exactly on the expiry
+    // raced with the expiry itself: the timer found the window already lapsed, so
+    // the fallback silently never ran.
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)((kSPKOpenPostCaptureWindow + 0.3) * NSEC_PER_SEC)),
+                   dispatch_get_main_queue(), ^{
+                       if (generation == spk_openPostGeneration)
+                           SPKOpenPostFallbackIfStillArmed();
+                   });
+}
+
+// Declared so ARC applies init ownership: each consumes the alloc'd receiver and
+// returns a retained object. Calling them through a cast objc_msgSend hid that and
+// over-released the receiver.
+@protocol SPKAudioPageInitializers
+- (id)initWithIntentTarget:(id)target userSession:(id)session isInPartialSheet:(BOOL)partialSheet;
+- (id)initWithAudioAsset:(id)asset
+                         audioID:(id)audioID
+                     canonicalID:(id)canonicalID
+     audioPageNavigationDelegate:(id)delegate
+                           style:(unsigned long long)style
+             pivotPageEntryPoint:(id)entryPoint
+                   sourceMediaPk:(id)sourceMediaPk
+             sourceMediaAuthorPk:(id)sourceMediaAuthorPk
+     sourceMediaRankingInfoToken:(id)rankingToken
+        sourceMediaEffectsConfig:(id)effectsConfig
+                   mediaTapToken:(id)mediaTapToken
+              pivotPageSessionId:(id)sessionID
+                       mediaList:(id)mediaList
+               preloadedMediaPks:(id)preloadedMediaPks
+   audioPagePartialSheetListener:(id)listener
+          shouldNotAutoplayAudio:(BOOL)shouldNotAutoplay
+        alwaysHideUseAudioButton:(BOOL)alwaysHideUseAudio;
+@end
+
+// The rebuilt audio page can be built directly, skipping the web link's trip through
+// Instagram's universal-link handling. The intent target carries exactly what
+// Instagram's own router gives it for an /reels/audio/<id>/ link: the audio ID, the
+// default style, the "www_url" entry point and a fresh pivot session ID. The page
+// loads everything else from the ID, as it does for a link. Returns nil whenever a
+// piece is missing, so the caller falls back to the router.
+static UIViewController *SPKOpenPostBuildAudioPage(NSURL *url) {
+    NSString *scheme = url.scheme.lowercaseString ?: @"";
+    if (![scheme isEqualToString:@"http"] && ![scheme isEqualToString:@"https"])
+        return nil;
+    NSMutableArray<NSString *> *segments = [NSMutableArray array];
+    for (NSString *segment in [url.path componentsSeparatedByString:@"/"]) {
+        if (segment.length > 0)
+            [segments addObject:segment];
+    }
+    if (segments.count < 3 || ![segments[0].lowercaseString isEqualToString:@"reels"] ||
+        ![segments[1].lowercaseString isEqualToString:@"audio"])
+        return nil;
+    NSString *audioID = segments[2];
+    NSCharacterSet *nonDigits = [[NSCharacterSet decimalDigitCharacterSet] invertedSet];
+    if (audioID.length == 0 || [audioID rangeOfCharacterFromSet:nonDigits].location != NSNotFound)
+        return nil;
+
+    Class pageClass = SPKCachedClass("_TtC13IGAudioPageV227IGAudioPageV2ViewController");
+    Class targetClass = SPKCachedClass("IGAudioPageIntentTarget");
+    SEL pageInit = NSSelectorFromString(@"initWithIntentTarget:userSession:isInPartialSheet:");
+    SEL targetInit = NSSelectorFromString(@"initWithAudioAsset:audioID:canonicalID:audioPageNavigationDelegate:style:pivotPageEntryPoint:sourceMediaPk:sourceMediaAuthorPk:sourceMediaRankingInfoToken:sourceMediaEffectsConfig:mediaTapToken:pivotPageSessionId:mediaList:preloadedMediaPks:audioPagePartialSheetListener:shouldNotAutoplayAudio:alwaysHideUseAudioButton:");
+    id session = [SPKUtils activeUserSession];
+    if (!pageClass || !targetClass || !session || ![pageClass instancesRespondToSelector:pageInit] ||
+        ![targetClass instancesRespondToSelector:targetInit])
+        return nil;
+
+    NSString *sessionID = [[NSUUID UUID].UUIDString stringByReplacingOccurrencesOfString:@"-" withString:@""].lowercaseString;
+    id target = [(id<SPKAudioPageInitializers>)[targetClass alloc] initWithAudioAsset:nil
+                                                                               audioID:audioID
+                                                                           canonicalID:nil
+                                                           audioPageNavigationDelegate:nil
+                                                                                 style:0
+                                                                   pivotPageEntryPoint:@"www_url"
+                                                                         sourceMediaPk:nil
+                                                                   sourceMediaAuthorPk:nil
+                                                           sourceMediaRankingInfoToken:nil
+                                                              sourceMediaEffectsConfig:nil
+                                                                         mediaTapToken:nil
+                                                                    pivotPageSessionId:sessionID
+                                                                             mediaList:nil
+                                                                     preloadedMediaPks:nil
+                                                         audioPagePartialSheetListener:nil
+                                                                shouldNotAutoplayAudio:NO
+                                                              alwaysHideUseAudioButton:NO];
+    if (!target)
+        return nil;
+    id page = [(id<SPKAudioPageInitializers>)[pageClass alloc] initWithIntentTarget:target userSession:session isInPartialSheet:NO];
+    return [page isKindOfClass:UIViewController.class] ? page : nil;
 }
 
 BOOL SPKOpenPostPushMediaURL(NSURL *url, UIViewController *presentingVC, void (^fallback)(void), void (^onDismiss)(void)) {
     if (!url || !presentingVC) {
         return NO;
     }
-    Class captureClass = SPKOpenPostCaptureClassForURL(url);
+    Class captureAltClass = Nil;
+    Class captureClass = SPKOpenPostCaptureClassForURL(url, &captureAltClass);
     if (!captureClass) {
         return NO;
     }
     if (!spk_openPostHooksInstalled) {
         return NO;
     }
+    if (presentingVC.view.window) {
+        CFTimeInterval started = CACurrentMediaTime();
+        UIViewController *audioPage = SPKOpenPostBuildAudioPage(url);
+        if (audioPage && [SPKUtils pushViewControllerOnNativeHost:audioPage fromViewController:presentingVC onDismiss:onDismiss]) {
+            SPKLog(@"OpenPost", @"built the audio page directly in %.0fms", (CACurrentMediaTime() - started) * 1000.0);
+            return YES;
+        }
+    }
     spk_openPostPresenter = presentingVC;
     spk_openPostCaptureClass = captureClass;
+    spk_openPostCaptureAltClass = captureAltClass;
     spk_openPostFallback = [fallback copy];
     spk_openPostOnDismiss = [onDismiss copy];
     spk_openPostWindowExpiry = [NSDate dateWithTimeIntervalSinceNow:kSPKOpenPostCaptureWindow];
     spk_openPostPending = YES;
+    spk_openPostGeneration++;
+    spk_openPostArmedAt = CACurrentMediaTime();
     SPKOpenPostArmRouterHomeGuard();
 
     // Presented UI stays up: the push we are about to intercept never becomes
     // visible, so there is nothing to reveal.
+    spk_openPostRoute = @"web";
     BOOL routed = [SPKUtils openInstagramMediaURL:url dismissingPresentedViewControllers:NO];
     if (!routed) {
         SPKOpenPostDisarm();
         return NO;
     }
-
-    // Fires slightly after the window closes. Scheduling it exactly on the expiry
-    // raced with the expiry itself: the timer found the window already lapsed, so
-    // the fallback silently never ran.
-    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)((kSPKOpenPostCaptureWindow + 0.3) * NSEC_PER_SEC)),
-                   dispatch_get_main_queue(), ^{
-                       SPKOpenPostFallbackIfStillArmed();
-                   });
+    SPKOpenPostScheduleFallback();
     return YES;
 }
 
@@ -139,7 +253,9 @@ BOOL SPKOpenPostPushMediaURL(NSURL *url, UIViewController *presentingVC, void (^
         %orig;
         return;
     }
-    if (!spk_openPostCaptureClass || ![viewController isKindOfClass:spk_openPostCaptureClass]) {
+    BOOL matchesCapture = (spk_openPostCaptureClass && [viewController isKindOfClass:spk_openPostCaptureClass]) ||
+                          (spk_openPostCaptureAltClass && [viewController isKindOfClass:spk_openPostCaptureAltClass]);
+    if (!matchesCapture) {
         SPKLog(@"OpenPost", @"armed, ignoring push of %@", NSStringFromClass(viewController.class));
         %orig;
         return;
@@ -155,6 +271,9 @@ BOOL SPKOpenPostPushMediaURL(NSURL *url, UIViewController *presentingVC, void (^
         %orig;
         return;
     }
+
+    SPKLog(@"OpenPost", @"captured %@ via %@ route after %.0fms", NSStringFromClass(viewController.class),
+           spk_openPostRoute, (CACurrentMediaTime() - spk_openPostArmedAt) * 1000.0);
 
     // Suppressing %orig is the whole point: the page must not land on the feed
     // stack, where it would sit behind the Gallery and strand the back button.
@@ -395,6 +514,7 @@ static void SPKInstallRouterHomeGuard(void) {
         }
     }
 }
+
 
 void SPKInstallOpenPostNativePushHooksIfNeeded(void) {
     static dispatch_once_t onceToken;

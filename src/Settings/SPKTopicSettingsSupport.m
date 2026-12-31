@@ -60,19 +60,33 @@ NSDictionary *SPKTopicSectionWithInfoSheet(NSDictionary *section, BOOL usesInfoS
     return [overridden copy];
 }
 
+NSDictionary *SPKTopicSectionWithFooterProvider(NSDictionary *section, NSString * (^provider)(void)) {
+    NSMutableDictionary *live = [section mutableCopy];
+    live[SPKTopicSectionFooterProviderKey] = [provider copy];
+    return [live copy];
+}
+
 UIImage *SPKSettingsIcon(NSString *name) {
     return [SPKAssetUtils instagramIconNamed:name pointSize:SPKSettingsCellIconPointSize];
 }
 
-UIImage *SPKSettingsPlaybackIcon(void) {
-    // SPKSettingsIcon substitutes a placeholder for a missing glyph, so look it up
-    // without one to know when to fall back.
-    UIImage *glyph = [SPKAssetUtils resolvedImageNamed:@"playback"
+// SPKSettingsIcon substitutes a placeholder for a missing glyph, so the glyph is
+// looked up without one to know when to fall back to the SF Symbol.
+static UIImage *SPKSettingsIconWithSystemFallback(NSString *name, NSString *systemName, UIImageSymbolWeight weight) {
+    UIImage *glyph = [SPKAssetUtils resolvedImageNamed:name
                                              pointSize:SPKSettingsCellIconPointSize
                                                 weight:UIImageSymbolWeightRegular
                                                 source:SPKResolvedImageSourceInstagramIcon
                                          renderingMode:UIImageRenderingModeAlwaysTemplate];
-    return glyph ?: SPKSettingsSystemIcon(@"speedometer", SPKSettingsCellIconPointSize, UIImageSymbolWeightRegular);
+    return glyph ?: SPKSettingsSystemIcon(systemName, SPKSettingsCellIconPointSize, weight);
+}
+
+UIImage *SPKSettingsPlaybackIcon(void) {
+    return SPKSettingsIconWithSystemFallback(@"playback", @"speedometer", UIImageSymbolWeightRegular);
+}
+
+UIImage *SPKSettingsTapIcon(void) {
+    return SPKSettingsIconWithSystemFallback(@"tap", @"hand.point.up", UIImageSymbolWeightSemibold);
 }
 
 UIImage *SPKSettingsSystemIcon(NSString *name, CGFloat pointSize, UIImageSymbolWeight weight) {
@@ -298,6 +312,35 @@ UIMenu *SPKMainFeedModeMenu(void) {
     ]];
 }
 
+UIMenu *SPKExploreFeedModeMenu(void) {
+    return [UIMenu menuWithChildren:@[
+        SPKMenuCommand(SPKL(@"MENU_FOR_YOU"), @"user_circle", nil, @"explore_feed_mode", @"default", NO),
+        SPKMenuCommand(SPKL(@"EXPLORE_DEFAULT_FEED_NOT_PERSONALIZED_OPTION"), @"globe", nil, @"explore_feed_mode", @"non_personalized", NO),
+        [UIMenu menuWithTitle:@""
+                        image:nil
+                   identifier:nil
+                      options:UIMenuOptionsDisplayInline
+                     children:@[
+                         SPKMenuCommand(SPKL(@"EXPLORE_DEFAULT_FEED_REMEMBER_LAST_OPTION"), @"history", nil, @"explore_feed_mode", @"remember", NO)
+                     ]]
+    ]];
+}
+
+UIMenu *SPKExploreTabTapMenu(void) {
+    return [UIMenu menuWithChildren:@[
+        SPKMenuCommand(SPKL(@"MENU_DEFAULT"), nil, nil, @"explore_tab_tap_action", @"default", NO),
+        [UIMenu menuWithTitle:@""
+                        image:nil
+                   identifier:nil
+                      options:UIMenuOptionsDisplayInline
+                     children:@[
+                         SPKMenuCommand(SPKL(@"EXPLORE_TAB_TAP_SCROLL_TOP_OPTION"), nil, nil, @"explore_tab_tap_action", @"scroll_top", NO),
+                         SPKMenuCommand(SPKL(@"EXPLORE_TAB_TAP_SEARCH_OPTION"), nil, nil, @"explore_tab_tap_action", @"search", NO),
+                         SPKMenuCommand(SPKL(@"EXPLORE_TAB_TAP_SCROLL_THEN_SEARCH_OPTION"), nil, nil, @"explore_tab_tap_action", @"scroll_then_search", NO)
+                     ]]
+    ]];
+}
+
 UIMenu *SPKLinkOpeningModeMenu(void) {
     return [UIMenu menuWithChildren:@[
         SPKMenuCommand(SPKL(@"MENU_DEFAULT"), nil, nil, @"general_link_opening_mode", @"default", NO),
@@ -325,6 +368,14 @@ UIMenu *SPKHiddenChatsRevealResetMenu(void) {
         SPKMenuCommand(SPKL(@"MENU_LEAVING_THE_INBOX"), nil, nil, @"msgs_hidden_chats_reveal_reset", @"leave_inbox", NO),
         SPKMenuCommand(SPKL(@"MENU_APP_BACKGROUNDED"), nil, nil, @"msgs_hidden_chats_reveal_reset", @"background", NO),
         SPKMenuCommand(SPKL(@"MENU_MANUALLY"), nil, nil, @"msgs_hidden_chats_reveal_reset", @"never", NO)
+    ]];
+}
+
+UIMenu *SPKMessagePreviewSizeMenu(void) {
+    return [UIMenu menuWithChildren:@[
+        SPKMenuCommand(SPKL(@"MESSAGES_MESSAGING_PREVIEW_SIZE_SMALL"), nil, nil, @"msgs_chat_preview_size", @"small", NO),
+        SPKMenuCommand(SPKL(@"MESSAGES_MESSAGING_PREVIEW_SIZE_MEDIUM"), nil, nil, @"msgs_chat_preview_size", @"medium", NO),
+        SPKMenuCommand(SPKL(@"MESSAGES_MESSAGING_PREVIEW_SIZE_LARGE"), nil, nil, @"msgs_chat_preview_size", @"large", NO)
     ]];
 }
 

@@ -6,6 +6,10 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
+/// Posted with the page as its object when a settings page loads and when it closes
+/// for good (popped or dismissed, not merely covered).
+FOUNDATION_EXPORT NSNotificationName const SPKSettingsPageVisitBoundaryNotification;
+
 @interface SPKSettingsViewController : UIViewController <UITableViewDataSource, UITableViewDelegate, UISearchResultsUpdating>
 
 - (instancetype)initWithTitle:(NSString *)title sections:(NSArray *)sections reduceMargin:(BOOL)reduceMargin;

@@ -220,6 +220,9 @@ static CGPoint SPKCenterForBounds(CGRect bounds) {
 @property (nonatomic, copy, nullable)
     SPKMediaPreviewPlaybackBlock resumePlaybackBlock;
 @property (nonatomic, assign) BOOL explicitPlaybackPauseActive;
+/// Screens left live under an over-full-screen presentation that this viewer told
+/// were disappearing, so each is told it is back once the viewer is gone.
+@property (nonatomic, strong, nullable) NSHashTable<UIViewController *> *coveredLiveControllers;
 /// Set when playback was paused for a screen pushed over this player, so returning resumes it.
 @property (nonatomic, assign) BOOL pausedForNavigationAway;
 
@@ -578,9 +581,16 @@ static CGPoint SPKCenterForBounds(CGRect bounds) {
             : UIModalPresentationOverFullScreen;
     navigationController.modalPresentationCapturesStatusBarAppearance = YES;
     navigationController.transitioningDelegate = self;
+    NSArray<UIViewController *> *covered =
+        [self shouldUseLifecycleSuppressingPresentation] && !presenter.presentedViewController
+            ? [self beginCoveringLiveControllersBelowPresenter:presenter]
+            : @[];
     [presenter presentViewController:navigationController
                             animated:YES
-                          completion:nil];
+                          completion:^{
+                              for (UIViewController *controller in covered)
+                                  [controller endAppearanceTransition];
+                          }];
 }
 
 #pragma mark - Lifecycle
@@ -2289,7 +2299,90 @@ static SPKAudioSource SPKAudioSourceForGallerySource(SPKGallerySource source) {
     }
 }
 
+// Seeking the source only once the viewer is gone leaves it loading that position
+// in plain sight, so it is told as soon as a close starts. A swipe that is let go
+// again leaves it there; the settled call after the real dismissal corrects it.
+- (void)beginReturningPlaybackPositions {
+    for (UIViewController *controller in self.controllerCache.allValues) {
+        if (![controller isKindOfClass:[SPKFullScreenVideoViewController class]])
+            continue;
+        SPKFullScreenVideoViewController *video = (SPKFullScreenVideoViewController *)controller;
+        SPKPlaybackReturnHandler handler = video.mediaItem.playbackReturnHandler;
+        NSTimeInterval position = video.currentPlaybackPosition;
+        if (handler && position >= 0)
+            handler(position, NO);
+    }
+}
+
+// Runs from every dismissal path, after cleanupAll recorded where each video stopped.
+- (void)returnPlaybackPositionsIfNeeded {
+    for (SPKMediaItem *item in self.items) {
+        SPKPlaybackReturnHandler handler = item.playbackReturnHandler;
+        if (!handler)
+            continue;
+        item.playbackReturnHandler = nil;
+        if (item.lastPlaybackTime >= 0)
+            handler(item.lastPlaybackTime, YES);
+    }
+}
+
+// A full-screen presentation only tells the screen it covers that it is going
+// away. A screen pushed through an over-full-screen host (a post opened from the
+// clipboard, a profile) sits above a feed that was never told it disappeared, and
+// once the viewer pauses the pushed post Instagram hands playback back to that
+// feed, so it plays under the viewer. Every screen still live beneath the
+// presenter gets the disappearance it would have had without the host.
+- (NSArray<UIViewController *> *)beginCoveringLiveControllersBelowPresenter:(UIViewController *)presenter {
+    NSMutableArray<UIViewController *> *covered = [NSMutableArray array];
+    UIViewController *layer = presenter;
+    while (layer.parentViewController)
+        layer = layer.parentViewController;
+    for (NSInteger depth = 0; layer.presentingViewController && depth < 8; depth++) {
+        if (![self presentationKeepsPresenterLive:layer])
+            break;
+        UIViewController *below = layer.presentingViewController;
+        if (below.viewIfLoaded.window && ![covered containsObject:below])
+            [covered addObject:below];
+        layer = below;
+        while (layer.parentViewController)
+            layer = layer.parentViewController;
+    }
+    if (covered.count == 0)
+        return covered;
+
+    self.coveredLiveControllers = [NSHashTable weakObjectsHashTable];
+    for (UIViewController *controller in covered) {
+        SPKLog(@"MediaPreview", @"covering live %@ below the viewer", NSStringFromClass([controller class]));
+        [controller beginAppearanceTransition:NO animated:YES];
+        [self.coveredLiveControllers addObject:controller];
+    }
+    return covered;
+}
+
+- (BOOL)presentationKeepsPresenterLive:(UIViewController *)presented {
+    switch (presented.modalPresentationStyle) {
+    case UIModalPresentationOverFullScreen:
+    case UIModalPresentationOverCurrentContext:
+        return YES;
+    default:
+        break;
+    }
+    UIPresentationController *presentationController = presented.presentationController;
+    return presentationController && !presentationController.shouldRemovePresentersView;
+}
+
+- (void)uncoverLiveControllersIfNeeded {
+    NSArray<UIViewController *> *covered = self.coveredLiveControllers.allObjects;
+    self.coveredLiveControllers = nil;
+    for (UIViewController *controller in covered) {
+        [controller beginAppearanceTransition:YES animated:NO];
+        [controller endAppearanceTransition];
+    }
+}
+
 - (void)restorePreviewPlaybackIfNeeded {
+    [self returnPlaybackPositionsIfNeeded];
+    [self uncoverLiveControllersIfNeeded];
     if (self.explicitPlaybackPauseActive && self.resumePlaybackBlock) {
         self.resumePlaybackBlock();
     }
@@ -2299,6 +2392,7 @@ static SPKAudioSource SPKAudioSourceForGallerySource(SPKGallerySource source) {
 #pragma mark - Actions
 
 - (void)closeTapped {
+    [self beginReturningPlaybackPositions];
     UIViewController *dismissTarget = self.navigationController ?: self;
     [dismissTarget
         dismissViewControllerAnimated:YES
@@ -2744,8 +2838,8 @@ static SPKAudioSource SPKAudioSourceForGallerySource(SPKGallerySource source) {
 // silently fall back to the mobile-sized variant. Fetch them here too.
 //
 // Returns YES when a fetch was started; `retry` re-runs the operation once the
-// candidates have landed (or the request failed, which is marked so it is not
-// retried on every tap).
+// candidates have landed (or the request failed; that action then proceeds
+// without them, and the next tap tries again).
 - (BOOL)beginFetching4KCandidatesForItem:(SPKMediaItem *)item
                               identifier:(NSString *)identifier
                                    retry:(void (^)(void))retry {
@@ -2782,6 +2876,10 @@ static SPKAudioSource SPKAudioSourceForGallerySource(SPKGallerySource source) {
                                      dispatch_async(dispatch_get_main_queue(), ^{
                                          if (retry)
                                              retry();
+                                         // The mark only stops the retry from fetching
+                                         // again; a failure stays retryable on the next tap.
+                                         if (!response)
+                                             [SPKMediaQualityManager clearWebPhotoCandidatesFetchedForPK:mediaPK];
                                      });
                                  }];
     return YES;
@@ -3341,6 +3439,7 @@ static SPKAudioSource SPKAudioSourceForGallerySource(SPKGallerySource source) {
 
     self.interactiveDismissalInProgress = YES;
     self.interactiveDismissAnchorPoint = self.pageViewController.view.center;
+    [self beginReturningPlaybackPositions];
     UIViewController *dismissTarget = self.navigationController ?: self;
     [dismissTarget dismissViewControllerAnimated:YES completion:nil];
 }
@@ -3527,6 +3626,28 @@ static SPKAudioSource SPKAudioSourceForGallerySource(SPKGallerySource source) {
 }
 
 #pragma mark - Cleanup
+
+// Every dismissal path hands the source its position back after cleanupAll, but
+// a dismissal that none of them drives (Instagram dismissing what is presented
+// over it) would skip that, so the viewer's own disappearance does it as well.
+// Whichever runs first releases the handlers; the other finds none.
+- (void)viewDidDisappear:(BOOL)animated {
+    [super viewDidDisappear:animated];
+    UIViewController *container = self.navigationController ?: self;
+    if (!container.isBeingDismissed || self.pictureInPictureHandoffActive)
+        return;
+    for (UIViewController *controller in self.controllerCache.allValues) {
+        if (![controller isKindOfClass:[SPKFullScreenVideoViewController class]])
+            continue;
+        SPKFullScreenVideoViewController *video = (SPKFullScreenVideoViewController *)controller;
+        NSTimeInterval position = video.currentPlaybackPosition;
+        if (position >= 0)
+            video.mediaItem.lastPlaybackTime = position;
+    }
+    dispatch_async(dispatch_get_main_queue(), ^{
+        [self returnPlaybackPositionsIfNeeded];
+    });
+}
 
 - (void)cleanupAll {
     for (UIViewController *controller in self.controllerCache.allValues) {
