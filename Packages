@@ -2,16 +2,16 @@ Package: com.sparkle.sparkle
 SileoDepiction: https://efibalogh.github.io/sparkle-ig/depiction.json
 Depiction: https://efibalogh.github.io/sparkle-ig/changelog.html
 Icon: https://efibalogh.github.io/sparkle-ig/icon.png
-Version: 1.7.0
+Version: 1.8.0
 Architecture: iphoneos-arm64
 Maintainer: efibalogh
-Installed-Size: 36984
+Installed-Size: 37548
 Depends: mobilesubstrate
-Filename: https://github.com/efibalogh/sparkle-ig/releases/download/v1.7.0/Sparkle_v1.7.0_rootless.deb
-Size: 9257744
-MD5sum: e868ce891af8f109e2de7a16ddc2b1bf
-SHA1: cf8ea721079ca40b225a8129f997c12a81adc095
-SHA256: a8b22a2a4c8758bd53ad7da9f931f815aa2ea7f711845b318d21f08fe30e0cb2
+Filename: https://github.com/efibalogh/sparkle-ig/releases/download/v1.8.0/Sparkle_v1.8.0_rootless.deb
+Size: 9503964
+MD5sum: eb87fc5b171d5defe845279e02918b3f
+SHA1: a335e0cb03d0a84b62c5a6128a42c9253055649a
+SHA256: aac6ac8b980f9c168f84ebae78bc3c2969225121c30dfff3f4e50dd0a93bfe7c
 Section: Tweaks
 Homepage: https://github.com/efibalogh/sparkle-ig
 Description: Bring the spark back to Instagram!
@@ -22,16 +22,16 @@ Package: com.sparkle.sparkle
 SileoDepiction: https://efibalogh.github.io/sparkle-ig/depiction.json
 Depiction: https://efibalogh.github.io/sparkle-ig/changelog.html
 Icon: https://efibalogh.github.io/sparkle-ig/icon.png
-Version: 1.7.0
+Version: 1.8.0
 Architecture: iphoneos-arm
 Maintainer: efibalogh
-Installed-Size: 36984
+Installed-Size: 37548
 Depends: mobilesubstrate
-Filename: https://github.com/efibalogh/sparkle-ig/releases/download/v1.7.0/Sparkle_v1.7.0_rootful.deb
-Size: 9259952
-MD5sum: a2cce366cd7ad6f016911551bb59a5f8
-SHA1: aa8da9285bc8e76a3236c00e336fcd3a52845587
-SHA256: 8c7d13488f171a05dff07af76984d991060b4936be16a285a2e08734906a482a
+Filename: https://github.com/efibalogh/sparkle-ig/releases/download/v1.8.0/Sparkle_v1.8.0_rootful.deb
+Size: 9501790
+MD5sum: 7dd11f81f15618e8f3966f0eb8bf3214
+SHA1: 15b36f4b2e967a017315b149cc43dcbefaa21873
+SHA256: 445abb6b65bd0bd5da0cfc6f8023132ea0f3feb9c768b18f78d6f396fa979015
 Section: Tweaks
 Homepage: https://github.com/efibalogh/sparkle-ig
 Description: Bring the spark back to Instagram!

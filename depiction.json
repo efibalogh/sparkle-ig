@@ -17,7 +17,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Version",
-          "text": "1.7.0"
+          "text": "1.8.0"
         },
         {
           "class": "DepictionTableTextView",
@@ -27,12 +27,12 @@
         {
           "class": "DepictionTableTextView",
           "title": "Size",
-          "text": "8.8 MB"
+          "text": "9.1 MB"
         },
         {
           "class": "DepictionTableTextView",
           "title": "Released",
-          "text": "2026-11-27"
+          "text": "2026-12-31"
         },
         {
           "class": "DepictionSeparatorView"
@@ -67,6 +67,24 @@
       "class": "DepictionStackView",
       "tabname": "Changelog",
       "views": [
+        {
+          "class": "DepictionSubheaderView",
+          "title": "v1.8.0",
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionLabelView",
+          "text": "2026-12-31",
+          "textColor": "#8E8E93",
+          "fontSize": 12
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "## ✨ What's new?\n\n- Works with Instagram 460\n\n**Explore**\n- Explore has its own settings page now. The Explore and search settings moved there from Interface, and your choices are kept\n- **Tap While on Explore**: choose what tapping the Explore tab does when you're already there. Scroll to the top without refreshing, open search, or scroll up first and then open search\n- **Open Search From Other Tabs**: go straight to search when you tap Explore from another tab, with or without the keyboard\n- **Default Feed**: open Explore in For You, Not Personalized, or whichever you used last. Works where Instagram offers Not Personalized\n- **Disable Video Autoplay**: videos in the Explore grid stay still. Carousels can get a small badge so you can tell them apart from single photos\n- **Confirm Explore Refresh**: get asked before the grid refreshes\n- **Hide Suggestions**: search shows only accounts and hashtags while you type\n\n**Messages**\n- **Chat Preview** replaces Unlock Message Preview. It's now Sparkle's own preview, so it works on every account and never marks messages as seen. If you had the old setting on, it stays on¹\n- **Preview Size** and **Scroll Preview**: pick how tall the preview is and scroll back through older messages. Tap it after scrolling and the chat opens at the message you stopped at¹\n- **Pause Other Audio for Music Notes**: your music or podcast pauses while a note plays a song and comes back when you leave. On by default\n- Tapping an activity notification opens the chat, switching accounts first if it needs to\n\n**Reels**\n- **Commitment Lock** makes Disable Scrolling Reels hard to turn off. Lock it for a set time, behind a passcode a friend keeps, with a 24 hour wait, or permanently\n- Disable Scrolling Reels now blocks pull to refresh and re-tapping the Reels tab too\n- Instagram's long video viewer gets the action button, playback controls, Hold Send to Copy Link, and the like, double tap and repost confirmations¹\n- **Hide Social Context**: remove the \"liked by\" and \"followed by\" line under reel captions\n- **Resume Expanded Videos**: videos you expand from the feed or reels continue where they were playing, and the post picks up where you stopped (on Instagram 410, reels start over instead). On by default\n- The scrolling limits have their own Limits page, with a shortcut to hide the Reels tab\n\n**Profile**\n- **Jump to Just Watched Reel**: open a profile from a reel and jump to that reel in its Reels tab, even if it's an old one¹\n- You can stop a Profile Analyzer scan while it's running\n\n**Updates**\n- On sideloaded installs, future Sparkle updates can go straight to your signing app: AltStore, SideStore, Feather, RyukSign, KSign or FlareStore. LiveContainer and other apps are covered too. You'll see it when the next version comes out\n\n## 🛠 Fixes & Improvements\n\n- Stories no longer lag on Instagram 459\n- The Saved tab no longer crashes profiles on Instagram 459\n- 4K photo downloads are back, and one failed try no longer blocks 4K for that post\n- Disable Video Autoplay works in the feed again\n- Explore no longer shows grey tiles every time you come back to it\n- **Unlock Story Preview** works in more places, including comments, search and activity, and on accounts Instagram doesn't offer Plus to\n- The seen button in stories works on accounts with Instagram's newer story viewer\n- Story reaction confirmation and marking stories seen on reply work again\n- Hide Notes Tray, Hide Friends Map and Hide Instants in Inbox work with the row of tiles some accounts now have at the top of the inbox\n- Upload Audio is back in the chat plus menu\n- Typing notifications work again. Activity notifications show the group name, and stay quiet for hidden and muted chats\n- Last Active shows the full time in the chat header\n- Changing a chat theme asks for confirmation again\n- Keep Deleted Messages no longer brings back shortcuts Instagram had hidden next to messages\n- The audio page button works on Instagram's redesigned audio page\n- Pinned people in search show their story ring\n- Pinned people no longer shift the share sheet around\n- Square Grid lines up when a long video is in the row\n- The profile suggestions button can be closed and opened again\n- Hide Muse no longer leaves an empty spot in the profile side bar on iPhone Duo\n- Expanding a post no longer opens it or keeps other videos playing behind it\n- Posts opened from a profile no longer get a flat bar at the top\n- Notifications at the bottom of the screen stay put while an alert is showing\n- Network Interceptor removes your Instagram session tokens from exports\n\n¹ Not available on Instagram 410.\n"
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
         {
           "class": "DepictionSubheaderView",
           "title": "v1.7.0",

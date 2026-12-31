@@ -1,6 +1,7 @@
 {
-  "version": "1.7.0",
-  "date": "2026-11-27",
+  "version": "1.8.0",
+  "date": "2026-12-31",
   "changelog": "https://efibalogh.github.io/sparkle-ig/changelog.html",
-  "release": "https://github.com/efibalogh/sparkle-ig/releases/tag/v1.7.0"
+  "release": "https://github.com/efibalogh/sparkle-ig/releases/tag/v1.8.0",
+  "feed": "https://dl.waffles.studio/feed/1.8.0.json"
 }
