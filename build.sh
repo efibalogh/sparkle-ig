@@ -220,6 +220,40 @@ register_private_url_scheme() {
     "$buddy" -c "Add :CFBundleURLTypes:0:CFBundleURLSchemes: string ${scheme}" "$plist"
 }
 
+# Args: app dir. Lets Sparkle's update sheet tell Feather from RyukSign: both
+# open feather:// links, only RyukSign also registers ryuksign://, and
+# canOpenURL: answers only for schemes the app declares. iOS honours just the
+# first 50 entries of LSApplicationQueriesSchemes and Instagram ships more, so
+# ours go first, and two shopping-app checks Instagram has no need of make room
+# for them so none of its other entries drops past the limit. Runs once per
+# plist: a second run finds ours in front and leaves it alone.
+declare_update_signer_queries() {
+    python3 -I - "$1/Info.plist" <<'PY'
+import plistlib, sys
+path = sys.argv[1]
+with open(path, "rb") as f:
+    data = f.read()
+fmt = plistlib.FMT_BINARY if data.startswith(b"bplist") else plistlib.FMT_XML
+info = plistlib.loads(data)
+ours = ["feather", "ryuksign"]
+original = list(info.get("LSApplicationQueriesSchemes", []))
+if original[:len(ours)] == ours:
+    sys.exit(0)
+schemes = [s for s in original if s not in ours]
+# Make room by dropping one shopping-app check per scheme added, in this order.
+room_needed = len(ours)
+for unused in ["wayfairapp", "vrbo", "rocketmoney", "com.amazon.mobile.shopping"]:
+    if room_needed == 0:
+        break
+    if unused in schemes:
+        schemes.remove(unused)
+        room_needed -= 1
+info["LSApplicationQueriesSchemes"] = ours + schemes
+with open(path, "wb") as f:
+    plistlib.dump(info, f, fmt=fmt)
+PY
+}
+
 # Args: appex dir. Compiles the Safari extension's native half into it. The
 # bundle is otherwise plain files, but iOS only loads an extension that has an
 # executable with the principal class its Info.plist names.
@@ -553,6 +587,8 @@ then
 
     # Inject Sparkle alternate icons
     inject_custom_icons "$app_dir"
+
+    declare_update_signer_queries "$app_dir"
 
     CYAN_FILES=()
     if [ "$OPT_INJECT" -eq 1 ]; then
