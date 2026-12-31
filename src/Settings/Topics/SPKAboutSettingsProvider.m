@@ -5,6 +5,10 @@
 #import "../../AssetUtils.h"
 #import "../../Shared/Links/SPKIssueReport.h"
 #import "../../Shared/Updates/SPKChangelogViewController.h"
+#import "../../Shared/Updates/SPKUpdateDownloadPresenter.h"
+#import "../../Shared/Updates/SPKUpdateDownloader.h"
+#import "../../Shared/Updates/SPKUpdateFeed.h"
+#import "../../Shared/UI/SPKIGAlertPresenter.h"
 #import "../../Shared/Updates/SPKUpdateChecker.h"
 #import "../../Tweak.h"
 #import "../../Utils.h"
@@ -45,6 +49,80 @@ static SPKSetting *SPKFeedbackLinkCell(NSString *title, NSString *subtitle, NSSt
 }
 
 #if SPK_DEV
+/// Shows what the release feed resolved to, or why it was rejected.
+static void SPKUpdatesDevShowFeedResult(SPKUpdateBuild *build, NSError *error) {
+    NSString *title = build ? SPKL(@"ABOUT_UPDATES_DEV_FEED_VERIFIED_TITLE") : SPKL(@"ABOUT_UPDATES_DEV_FEED_REJECTED_TITLE");
+    NSString *details;
+    if (build) {
+        NSMutableString *hex = [NSMutableString string];
+        const uint8_t *bytes = build.sha256.bytes;
+        for (NSUInteger i = 0; i < 8; i++)
+            [hex appendFormat:@"%02x", bytes[i]];
+        NSString *size = [NSByteCountFormatter stringFromByteCount:(long long)build.size countStyle:NSByteCountFormatterCountStyleFile];
+        details = [NSString stringWithFormat:@"%@ · IG %@ · %@\n%@\nsha256 %@…", build.variant, build.instagramVersion, size, build.fileName, hex]; // SPK_I18N_IGNORE: dev diagnostics
+    } else {
+        details = [NSString stringWithFormat:@"%ld: %@", (long)error.code, error.userInfo[NSDebugDescriptionErrorKey] ?: @""]; // SPK_I18N_IGNORE: dev diagnostics
+    }
+    [SPKIGAlertPresenter presentAlertFromViewController:topMostController()
+                                                  title:title
+                                                message:details
+                                                actions:@[ [SPKIGAlertAction actionWithTitle:SPKL(@"COMMON_ACTION_CLOSE") style:SPKIGAlertActionStyleCancel handler:nil] ]];
+}
+
+/// Fetches and verifies the release feed for the latest known version and shows what it resolved to.
+static void SPKUpdatesDevVerifyReleaseFeed(void) {
+    [SPKUpdateChecker fetchVerifiedBuildWithCompletion:^(SPKUpdateBuild *build, NSError *error) {
+        SPKUpdatesDevShowFeedResult(build, error);
+    }];
+}
+
+/// Starts, pauses or resumes the update download; the row shows where it stands.
+static SPKSetting *SPKUpdatesDevDownloadCell(void) {
+    SPKSetting *row = [SPKSetting buttonCellWithTitle:SPKL(@"ABOUT_UPDATES_DEV_DOWNLOAD_TITLE")
+                                             subtitle:nil
+                                                 icon:nil
+                                               action:^{
+                                                   SPKUpdateDownloader *downloader = [SPKUpdateDownloader sharedDownloader];
+                                                   if (downloader.state == SPKUpdateDownloadStateDownloading) {
+                                                       [downloader pause];
+                                                       return;
+                                                   }
+                                                   [SPKUpdateDownloadPresenter downloadLatestUpdate];
+                                               }];
+    row.accessoryTextProvider = ^NSString * {
+        SPKUpdateDownloader *downloader = [SPKUpdateDownloader sharedDownloader];
+        switch (downloader.state) {
+        case SPKUpdateDownloadStateIdle:
+            return nil;
+        case SPKUpdateDownloadStateDownloading:
+            return [NSNumberFormatter localizedStringFromNumber:@(floor(downloader.progress * 100.0) / 100.0) numberStyle:NSNumberFormatterPercentStyle];
+        case SPKUpdateDownloadStatePaused:
+            return SPKL(@"ABOUT_UPDATES_DEV_DOWNLOAD_PAUSED_VALUE");
+        case SPKUpdateDownloadStateVerifying:
+            return SPKL(@"ABOUT_UPDATES_DEV_DOWNLOAD_VERIFYING_VALUE");
+        case SPKUpdateDownloadStateReady:
+            return SPKL(@"ABOUT_UPDATES_DEV_DOWNLOAD_READY_VALUE");
+        case SPKUpdateDownloadStateFailed:
+            return SPKL(@"ABOUT_UPDATES_DEV_DOWNLOAD_FAILED_VALUE");
+        }
+        return nil;
+    };
+    // Diagnostics: bytes so far, and why it last stopped.
+    row.subtitleProvider = ^NSString * {
+        SPKUpdateDownloader *downloader = [SPKUpdateDownloader sharedDownloader];
+        if (downloader.state == SPKUpdateDownloadStateIdle)
+            return nil;
+        NSString *bytes = [NSString stringWithFormat:@"%@ / %@", // SPK_I18N_IGNORE: dev diagnostics
+                                                     [NSByteCountFormatter stringFromByteCount:downloader.bytesReceived countStyle:NSByteCountFormatterCountStyleFile],
+                                                     [NSByteCountFormatter stringFromByteCount:downloader.bytesExpected countStyle:NSByteCountFormatterCountStyleFile]];
+        NSError *error = downloader.lastError;
+        if (!error)
+            return bytes;
+        return [NSString stringWithFormat:@"%@ · %ld %@", bytes, (long)error.code, error.userInfo[NSDebugDescriptionErrorKey] ?: @""]; // SPK_I18N_IGNORE: dev diagnostics
+    };
+    return row;
+}
+
 // Dev builds only: compare against a pretend installed version, or a feed of your own, to see the
 // update sheet without publishing a release.
 static NSDictionary *SPKUpdatesDevSection(void) {
@@ -62,6 +140,19 @@ static NSDictionary *SPKUpdatesDevSection(void) {
                                    icon:nil
                                  action:^{
                                      [SPKUpdateChecker resetState];
+                                 }],
+        [SPKSetting buttonCellWithTitle:SPKL(@"ABOUT_UPDATES_DEV_VERIFY_FEED_TITLE")
+                               subtitle:nil
+                                   icon:nil
+                                 action:^{
+                                     SPKUpdatesDevVerifyReleaseFeed();
+                                 }],
+        SPKUpdatesDevDownloadCell(),
+        [SPKSetting buttonCellWithTitle:SPKL(@"ABOUT_UPDATES_DEV_DOWNLOAD_DELETE_TITLE")
+                               subtitle:nil
+                                   icon:nil
+                                 action:^{
+                                     [[SPKUpdateDownloader sharedDownloader] discard];
                                  }]
     ],
                            nil);

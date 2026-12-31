@@ -79,6 +79,7 @@ SPK_NOTIF_CONST(kSPKNotificationPresenceRead, "presence_read");
 SPK_NOTIF_CONST(kSPKNotificationPresenceUserRule, "presence_user_rule");
 SPK_NOTIF_CONST(kSPKNotificationUnsentReaction, "unsent_reaction");
 SPK_NOTIF_CONST(kSPKNotificationInstantsUpload, "instants_upload");
+SPK_NOTIF_CONST(kSPKNotificationSparkleUpdateDownload, "sparkle_update_download");
 SPK_NOTIF_CONST(kSPKNotificationInstantsAutoSave, "instants_auto_save");
 SPK_NOTIF_CONST(kSPKNotificationInstantsAutoSaveUserRule, "toggle_instants_auto_save_user_rule");
 SPK_NOTIF_CONST(kSPKNotificationInstantsMarkSeen, "instants_mark_seen");
@@ -245,6 +246,7 @@ NSDictionary<NSString *, NSArray<NSString *> *> *SPKNotificationGroupMembership(
                 kSPKNotificationMediaPreviewSaveGallery,
                 kSPKNotificationMediaPreviewShare,
                 kSPKNotificationInstantsUpload,
+                kSPKNotificationSparkleUpdateDownload,
             ],
             @"copies" : @[
                 kSPKNotificationCopyDownloadLink,
@@ -1261,6 +1263,14 @@ static UIView *SPKNotificationDirectComposer(UIView *root) {
 - (SPKNotificationPillView *)beginTransientProgressWithTitle:(NSString *)title
                                                     onCancel:(void (^)(void))onCancel {
     return [self beginUnmanagedProgressWithTitle:title onCancel:onCancel transient:YES];
+}
+
+- (BOOL)isShowingProgressPill {
+    for (SPKNotificationSlot *slot in self.visible) {
+        if (slot.progress && slot.pill.superview && !slot.pill.isDismissing)
+            return YES;
+    }
+    return NO;
 }
 
 - (void)dismissTransientProgressPill {

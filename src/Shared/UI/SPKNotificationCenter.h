@@ -52,6 +52,7 @@ FOUNDATION_EXPORT NSString *const kSPKNotificationPresenceTyping;
 FOUNDATION_EXPORT NSString *const kSPKNotificationPresenceRead;
 FOUNDATION_EXPORT NSString *const kSPKNotificationPresenceUserRule;
 FOUNDATION_EXPORT NSString *const kSPKNotificationInstantsUpload;
+FOUNDATION_EXPORT NSString *const kSPKNotificationSparkleUpdateDownload;
 FOUNDATION_EXPORT NSString *const kSPKNotificationInstantsAutoSave;
 FOUNDATION_EXPORT NSString *const kSPKNotificationInstantsAutoSaveUserRule;
 FOUNDATION_EXPORT NSString *const kSPKNotificationInstantsMarkSeen;
@@ -197,6 +198,10 @@ SPKNotificationPillView *_Nullable SPKNotifyProgress(NSString *identifier,
 - (SPKNotificationPillView *)beginTransientProgressWithTitle:(nullable NSString *)title
                                                     onCancel:(nullable void (^)(void))onCancel;
 - (void)dismissTransientProgressPill;
+// YES while a progress pill is on screen, whatever it shows. Starting progress adopts that
+// pill, so a long flow that must not share it with another (which keeps writing to it) can
+// check first. Main thread only.
+- (BOOL)isShowingProgressPill;
 @end
 
 NS_ASSUME_NONNULL_END

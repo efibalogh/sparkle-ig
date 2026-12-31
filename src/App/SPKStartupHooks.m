@@ -3,6 +3,8 @@
 #import "../Utils.h"
 #import "../Shared/i18n/SPKLanguagePackUpdater.h"
 #import "../Shared/Updates/SPKUpdateChecker.h"
+#import "../Shared/Updates/SPKUpdateDownloadPresenter.h"
+#import "../Shared/Updates/SPKUpdateDownloader.h"
 #import "SPKHookBisect.h"
 #import "SPKStabilityGuard.h"
 #import "../Features/Tools/SPKNetworkInterceptor.h"
@@ -434,6 +436,9 @@ void SPKInstallGeneralUIHooksIfNeeded(void) {
     [SPKLanguagePackUpdater checkForUpdatesIfDue];
     // Not a hook either: offers a newer Sparkle once launch settles, refreshing the feed when due.
     [SPKUpdateChecker scheduleLaunchCheck];
+    // Not a hook: picks an update download back up, or drops one the installed version made obsolete.
+    [SPKUpdateDownloadPresenter startObserving];
+    [SPKUpdateDownloader restoreIfNeeded];
     SPK_INSTALL(SPKInstallTweakGeneralUIHooksIfNeeded);
     // Not a hook: shows the floating debug button from Tools > Diagnostics.
     SPK_INSTALL(SPKInstallDebugButtonIfEnabled);

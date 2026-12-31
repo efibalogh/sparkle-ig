@@ -7,6 +7,7 @@
 #import "SPKStabilityGuard.h"
 #import "SPKStartupProfiler.h"
 #import "../Shared/Navigation/SPKTabConfiguration.h"
+#import "../Shared/Updates/SPKUpdateDownloader.h"
 
 static BOOL sSPKAppDidBecomeActive = NO;
 static BOOL sSPKStagedHooksFinished = NO;
@@ -152,6 +153,14 @@ static void SPKScheduleStagedFeatureHooks(void) {
     }
 
     return result;
+}
+
+// Installed with the delegate's other hooks at load, not staged: after a relaunch in the background
+// for a finished update download, this arrives right after didFinishLaunching.
+- (void)application:(UIApplication *)application handleEventsForBackgroundURLSession:(NSString *)identifier completionHandler:(void (^)(void))completionHandler {
+    if ([SPKUpdateDownloader handleEventsForBackgroundURLSession:identifier completionHandler:completionHandler])
+        return;
+    %orig;
 }
 
 - (void)applicationDidBecomeActive:(id)arg1 {
