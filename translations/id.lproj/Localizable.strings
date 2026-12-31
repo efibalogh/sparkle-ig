@@ -2860,6 +2860,8 @@
 "UPDATE_DOWNLOAD_INTERRUPTED_TITLE" = "Unduhan pembaruan terputus";
 "UPDATE_DOWNLOAD_MISMATCH_TITLE" = "Unduhan tidak cocok dengan rilis";
 "UPDATE_DOWNLOAD_NEEDS_IOS_FORMAT" = "Pembaruan ini memerlukan iOS %@";
+"UPDATE_DOWNLOAD_NOTIFICATION_FAILED_TITLE_FORMAT" = "Tidak dapat mengunduh Sparkle %@";
+"UPDATE_DOWNLOAD_NOTIFICATION_RETRY_BODY" = "Ketuk untuk mencoba lagi";
 "UPDATE_DOWNLOAD_PAUSED_TITLE" = "Unduhan pembaruan dijeda";
 "UPDATE_DOWNLOAD_PREPARING_PROGRESS" = "Menyiapkan pembaruan...";
 "UPDATE_DOWNLOAD_PROGRESS_FORMAT" = "Mengunduh Sparkle %@...";

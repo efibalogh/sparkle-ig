@@ -2860,6 +2860,8 @@
 "UPDATE_DOWNLOAD_INTERRUPTED_TITLE" = "अपडेट डाउनलोड बाधित हुआ";
 "UPDATE_DOWNLOAD_MISMATCH_TITLE" = "डाउनलोड रिलीज़ से मेल नहीं खाता";
 "UPDATE_DOWNLOAD_NEEDS_IOS_FORMAT" = "इस अपडेट के लिए iOS %@ चाहिए";
+"UPDATE_DOWNLOAD_NOTIFICATION_FAILED_TITLE_FORMAT" = "Sparkle %@ डाउनलोड नहीं हो सका";
+"UPDATE_DOWNLOAD_NOTIFICATION_RETRY_BODY" = "फिर से कोशिश करने के लिए टैप करें";
 "UPDATE_DOWNLOAD_PAUSED_TITLE" = "अपडेट डाउनलोड रुका हुआ है";
 "UPDATE_DOWNLOAD_PREPARING_PROGRESS" = "अपडेट तैयार हो रहा है...";
 "UPDATE_DOWNLOAD_PROGRESS_FORMAT" = "Sparkle %@ डाउनलोड हो रहा है...";

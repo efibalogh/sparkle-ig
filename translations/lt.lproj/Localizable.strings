@@ -2860,6 +2860,8 @@
 "UPDATE_DOWNLOAD_INTERRUPTED_TITLE" = "Naujinio atsisiuntimas nutrūko";
 "UPDATE_DOWNLOAD_MISMATCH_TITLE" = "Atsisiuntimas neatitinka leidimo";
 "UPDATE_DOWNLOAD_NEEDS_IOS_FORMAT" = "Šiam naujiniui reikia iOS %@";
+"UPDATE_DOWNLOAD_NOTIFICATION_FAILED_TITLE_FORMAT" = "Nepavyko atsisiųsti Sparkle %@";
+"UPDATE_DOWNLOAD_NOTIFICATION_RETRY_BODY" = "Palieskite, kad bandytumėte dar kartą";
 "UPDATE_DOWNLOAD_PAUSED_TITLE" = "Naujinio atsisiuntimas pristabdytas";
 "UPDATE_DOWNLOAD_PREPARING_PROGRESS" = "Ruošiamas naujinys...";
 "UPDATE_DOWNLOAD_PROGRESS_FORMAT" = "Atsisiunčiama Sparkle %@...";

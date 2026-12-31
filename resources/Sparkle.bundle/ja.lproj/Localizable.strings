@@ -2860,6 +2860,8 @@
 "UPDATE_DOWNLOAD_INTERRUPTED_TITLE" = "アップデートのダウンロードが中断されました";
 "UPDATE_DOWNLOAD_MISMATCH_TITLE" = "ダウンロードがリリースと一致しませんでした";
 "UPDATE_DOWNLOAD_NEEDS_IOS_FORMAT" = "このアップデートには iOS %@ が必要です";
+"UPDATE_DOWNLOAD_NOTIFICATION_FAILED_TITLE_FORMAT" = "Sparkle %@ をダウンロードできませんでした";
+"UPDATE_DOWNLOAD_NOTIFICATION_RETRY_BODY" = "タップして再試行";
 "UPDATE_DOWNLOAD_PAUSED_TITLE" = "アップデートのダウンロードを一時停止しました";
 "UPDATE_DOWNLOAD_PREPARING_PROGRESS" = "アップデートを準備中...";
 "UPDATE_DOWNLOAD_PROGRESS_FORMAT" = "Sparkle %@ をダウンロード中...";

@@ -2860,6 +2860,8 @@
 "UPDATE_DOWNLOAD_INTERRUPTED_TITLE" = "Güncelleme indirmesi kesildi";
 "UPDATE_DOWNLOAD_MISMATCH_TITLE" = "İndirilen dosya sürümle eşleşmiyor";
 "UPDATE_DOWNLOAD_NEEDS_IOS_FORMAT" = "Bu güncelleme iOS %@ gerektirir";
+"UPDATE_DOWNLOAD_NOTIFICATION_FAILED_TITLE_FORMAT" = "Sparkle %@ indirilemedi";
+"UPDATE_DOWNLOAD_NOTIFICATION_RETRY_BODY" = "Tekrar denemek için dokunun";
 "UPDATE_DOWNLOAD_PAUSED_TITLE" = "Güncelleme indirmesi duraklatıldı";
 "UPDATE_DOWNLOAD_PREPARING_PROGRESS" = "Güncelleme hazırlanıyor...";
 "UPDATE_DOWNLOAD_PROGRESS_FORMAT" = "Sparkle %@ indiriliyor...";

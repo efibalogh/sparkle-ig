@@ -2860,6 +2860,8 @@
 "UPDATE_DOWNLOAD_INTERRUPTED_TITLE" = "Update-Download unterbroche";
 "UPDATE_DOWNLOAD_MISMATCH_TITLE" = "Download stimmt nöd mit em Release überii";
 "UPDATE_DOWNLOAD_NEEDS_IOS_FORMAT" = "Das Update brucht iOS %@";
+"UPDATE_DOWNLOAD_NOTIFICATION_FAILED_TITLE_FORMAT" = "Sparkle %@ het nöd chöne abeglade werde";
+"UPDATE_DOWNLOAD_NOTIFICATION_RETRY_BODY" = "Tippe zum's nomau probiere";
 "UPDATE_DOWNLOAD_PAUSED_TITLE" = "Update-Download pausiert";
 "UPDATE_DOWNLOAD_PREPARING_PROGRESS" = "Update wird vorbereitet...";
 "UPDATE_DOWNLOAD_PROGRESS_FORMAT" = "Sparkle %@ wird abeglade...";

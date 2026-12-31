@@ -2927,6 +2927,8 @@
 "UPDATE_DOWNLOAD_INTERRUPTED_TITLE" = "Update download interrupted";
 "UPDATE_DOWNLOAD_MISMATCH_TITLE" = "Download didn't match the release";
 "UPDATE_DOWNLOAD_NEEDS_IOS_FORMAT" = "This update needs iOS %@";
+"UPDATE_DOWNLOAD_NOTIFICATION_FAILED_TITLE_FORMAT" = "Couldn't download Sparkle %@";
+"UPDATE_DOWNLOAD_NOTIFICATION_RETRY_BODY" = "Tap to try again";
 "UPDATE_DOWNLOAD_PAUSED_TITLE" = "Update download paused";
 "UPDATE_DOWNLOAD_PREPARING_PROGRESS" = "Preparing update...";
 "UPDATE_DOWNLOAD_PROGRESS_FORMAT" = "Downloading Sparkle %@...";

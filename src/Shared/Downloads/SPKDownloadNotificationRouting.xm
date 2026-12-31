@@ -6,9 +6,11 @@
 #import "../Messages/SPKPresenceNotificationRouting.h"
 #import "SPKDownloadBackgroundKeeper.h"
 #import "SPKDownloadService.h"
+#import "../Updates/SPKUpdateDownloadPresenter.h"
 
 // Tapping the "Downloads finished" notification has to open Sparkle's download
-// history, tapping an activity notification has to open its chat, and the only callback that reports the tap is
+// history, tapping an activity notification has to open its chat, tapping an
+// update download notification has to install or retry it, and the only callback that reports the tap is
 // -userNotificationCenter:didReceiveNotificationResponse:withCompletionHandler:
 // on Instagram's own notification delegate. That delegate is an Instagram class
 // whose name changes between versions, so it is reached through the setter that
@@ -54,6 +56,8 @@ static BOOL SPKHandleNotificationResponse(UNNotificationResponse *response) {
     }
     if (![response isKindOfClass:UNNotificationResponse.class])
         return NO;
+    if ([SPKUpdateDownloadPresenter handleNotificationTapWithUserInfo:response.notification.request.content.userInfo])
+        return YES;
     return SPKPresenceHandleNotificationTap(response.notification.request.content.userInfo);
 }
 

@@ -2860,6 +2860,8 @@
 "UPDATE_DOWNLOAD_INTERRUPTED_TITLE" = "Naputol ang pag-download ng update";
 "UPDATE_DOWNLOAD_MISMATCH_TITLE" = "Hindi tugma ang download sa release";
 "UPDATE_DOWNLOAD_NEEDS_IOS_FORMAT" = "Kailangan ng update na ito ang iOS %@";
+"UPDATE_DOWNLOAD_NOTIFICATION_FAILED_TITLE_FORMAT" = "Hindi ma-download ang Sparkle %@";
+"UPDATE_DOWNLOAD_NOTIFICATION_RETRY_BODY" = "I-tap para subukan ulit";
 "UPDATE_DOWNLOAD_PAUSED_TITLE" = "Naka-pause ang pag-download ng update";
 "UPDATE_DOWNLOAD_PREPARING_PROGRESS" = "Inihahanda ang update...";
 "UPDATE_DOWNLOAD_PROGRESS_FORMAT" = "Dina-download ang Sparkle %@...";

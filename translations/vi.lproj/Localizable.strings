@@ -2860,6 +2860,8 @@
 "UPDATE_DOWNLOAD_INTERRUPTED_TITLE" = "Tải bản cập nhật bị gián đoạn";
 "UPDATE_DOWNLOAD_MISMATCH_TITLE" = "Bản tải không khớp với bản phát hành";
 "UPDATE_DOWNLOAD_NEEDS_IOS_FORMAT" = "Bản cập nhật này cần iOS %@";
+"UPDATE_DOWNLOAD_NOTIFICATION_FAILED_TITLE_FORMAT" = "Không thể tải Sparkle %@";
+"UPDATE_DOWNLOAD_NOTIFICATION_RETRY_BODY" = "Chạm để thử lại";
 "UPDATE_DOWNLOAD_PAUSED_TITLE" = "Đã tạm dừng tải bản cập nhật";
 "UPDATE_DOWNLOAD_PREPARING_PROGRESS" = "Đang chuẩn bị bản cập nhật...";
 "UPDATE_DOWNLOAD_PROGRESS_FORMAT" = "Đang tải Sparkle %@...";

@@ -63,6 +63,8 @@ static NSString *_Nullable SPKSilentAudioFilePath(void) {
 
 @interface SPKDownloadBackgroundKeeper ()
 @property (nonatomic, assign) BOOL hasActiveWork;
+@property (nonatomic, assign) BOOL queueActive;
+@property (nonatomic, assign) BOOL updateActive;
 @property (nonatomic, assign) BOOL inBackground;
 @property (nonatomic, assign) UIBackgroundTaskIdentifier backgroundTask;
 @property (nonatomic, strong, nullable) dispatch_source_t watchdog;
@@ -113,16 +115,31 @@ static NSString *_Nullable SPKSilentAudioFilePath(void) {
 
 - (void)setHasActiveWork:(BOOL)hasActiveWork {
     if (NSThread.isMainThread) {
-        [self applyActiveWork:hasActiveWork];
+        self.queueActive = hasActiveWork;
+        [self applyActiveWork];
         return;
     }
     __weak typeof(self) weakSelf = self;
     dispatch_async(dispatch_get_main_queue(), ^{
-        [weakSelf applyActiveWork:hasActiveWork];
+        weakSelf.queueActive = hasActiveWork;
+        [weakSelf applyActiveWork];
     });
 }
 
-- (void)applyActiveWork:(BOOL)hasActiveWork {
+- (void)setUpdateDownloadActive:(BOOL)active {
+    __weak typeof(self) weakSelf = self;
+    void (^apply)(void) = ^{
+        weakSelf.updateActive = active;
+        [weakSelf applyActiveWork];
+    };
+    if (NSThread.isMainThread)
+        apply();
+    else
+        dispatch_async(dispatch_get_main_queue(), apply);
+}
+
+- (void)applyActiveWork {
+    BOOL hasActiveWork = self.queueActive || self.updateActive;
     if (_hasActiveWork == hasActiveWork)
         return;
     _hasActiveWork = hasActiveWork;
