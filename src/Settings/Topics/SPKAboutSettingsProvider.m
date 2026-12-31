@@ -8,6 +8,7 @@
 #import "../../Shared/Updates/SPKUpdateDownloadPresenter.h"
 #import "../../Shared/Updates/SPKUpdateDownloader.h"
 #import "../../Shared/Updates/SPKUpdateFeed.h"
+#import "../../Shared/Updates/SPKUpdateSheetViewController.h"
 #import "../../Shared/UI/SPKIGAlertPresenter.h"
 #import "../../Shared/Updates/SPKUpdateChecker.h"
 #import "../../Tweak.h"
@@ -148,6 +149,28 @@ static NSDictionary *SPKUpdatesDevSection(void) {
                                      SPKUpdatesDevVerifyReleaseFeed();
                                  }],
         SPKUpdatesDevDownloadCell(),
+        [SPKSetting buttonCellWithTitle:SPKL(@"DEV_UPDATES_INSTALL_CHOOSER_TITLE")
+                               subtitle:nil
+                                   icon:nil
+                                 action:^{
+                                     // The order differs by build, so either one can be previewed.
+                                     NSMutableArray<SPKIGAlertAction *> *actions = [NSMutableArray array];
+                                     for (NSString *variant in @[ @"standard", @"no-ext" ]) { // SPK_I18N_IGNORE: feed variant ids
+                                         [actions addObject:[SPKIGAlertAction actionWithTitle:variant
+                                                                                        style:SPKIGAlertActionStyleDefault
+                                                                                      handler:^{
+                                                                                          // After the action sheet has gone, or the chooser finds it still presenting.
+                                                                                          dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.4 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+                                                                                              [SPKUpdateSheetViewController presentInstallPageFromViewController:nil variant:variant];
+                                                                                          });
+                                                                                      }]];
+                                     }
+                                     [actions addObject:[SPKIGAlertAction actionWithTitle:SPKL(@"ALERT_ACTION_CANCEL") style:SPKIGAlertActionStyleCancel handler:nil]];
+                                     [SPKIGAlertPresenter presentActionSheetFromViewController:nil
+                                                                                         title:[SPKUpdateFeed currentInstallVariant]
+                                                                                       message:nil
+                                                                                       actions:actions];
+                                 }],
         [SPKSetting buttonCellWithTitle:SPKL(@"ABOUT_UPDATES_DEV_DOWNLOAD_DELETE_TITLE")
                                subtitle:nil
                                    icon:nil

@@ -30,7 +30,7 @@ usage() {
 # .theos is wiped between builds.
 sparkle_resource_hash() {
     find "$ROOT_DIR/resources/Sparkle.bundle" -type f \
-        \( -name '*.strings' -o -name '*.stringsdict' -o -name 'Info.plist' \) \
+        \( -name '*.strings' -o -name '*.stringsdict' -o -name 'Info.plist' -o -name '*.png' \) \
         -exec shasum {} + \
         | sed "s|$ROOT_DIR/||" \
         | sort \
