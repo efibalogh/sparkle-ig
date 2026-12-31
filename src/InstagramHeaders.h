@@ -1481,3 +1481,259 @@ typedef struct {
 - (id)initWithTools:(id)tools store:(id)store;
 - (id)initWithTools:(id)tools userSession:(id)session;
 @end
+
+// Data Privacy: telemetry loggers and uploaders resolved by runtime class name.
+// The privacy trampolines swap these methods by selector, never calling them through
+// these declarations; the argument types are placeholders for documentation only.
+@interface FBAnalyticsCoreLogger : NSObject
+- (void)logUntypedEvent:(id)arg1 logEventMetadata:(id)arg2 payloadBlock:(id)arg3;
+- (void)logEventWithName:(id)arg1 payload:(id)arg2 logEventMetadata:(id)arg3 eventConfig:(id)arg4;
+- (void)logCounter:(id)arg1;
+- (void)logCounter:(id)arg1 value:(id)arg2;
+- (void)logCounter:(id)arg1 value:(id)arg2 eventName:(id)arg3;
+- (void)logCounter:(id)arg1 value:(id)arg2 eventName:(id)arg3 logEventMetadata:(id)arg4;
+- (void)_captureAnalyticsEvent:(id)arg1;
+- (BOOL)_captureAnalyticsEventForBatchUpload:(id)arg1;
+- (BOOL)_instrumented_captureAnalyticsEventForBatchUpload:(id)arg1;
+- (BOOL)_captureAnalyticsEventForFederatedOnDeviceStorage:(id)arg1;
+- (BOOL)_captureAnalyticsEventForStreaming:(id)arg1;
+- (void)flush;
+- (void)oneFabricFlush;
+- (void)_logAggregateCounters;
+- (void)_logAggregateCounters:(id)arg1 serializedUserIdentity:(id)arg2;
+@end
+
+@interface FBAnalyticsForExtensions : NSObject
+- (void)logUntypedEvent:(id)arg1 logEventMetadata:(id)arg2 payloadBlock:(id)arg3;
+- (void)logCounter:(id)arg1;
+- (void)logCounter:(id)arg1 value:(id)arg2;
+- (void)logCounter:(id)arg1 value:(id)arg2 eventName:(id)arg3;
+@end
+
+@interface FBAnalyticsFileBasedStoreProvider : NSObject
+- (void)insertAnalyticsEvent:(id)arg1;
+- (BOOL)insertAnalyticsEventAndReturnSuccess:(id)arg1;
+@end
+
+@interface FBAnalyticsIdentityBasedFileStore : NSObject
+- (void)insertAnalyticsEvent:(id)arg1;
+- (BOOL)insertAnalyticsEventAndReturnSuccess:(id)arg1;
+@end
+
+@interface FBAnalyticsPersistentStoreProvider : NSObject
+- (void)insertAnalyticsEvent:(id)arg1 serializedData:(id)arg2 appIdentity:(id)arg3 userIdentity:(id)arg4;
+- (void)insertAnalyticsEvent:(id)arg1;
+@end
+
+@interface IGAnalyticsDeferredLogger : NSObject
+- (void)logEvent:(id)arg1;
+- (void)logEventImmediately:(id)arg1;
+- (void)logUntypedEvent:(id)arg1 logEventMetadata:(id)arg2 payloadBlock:(id)arg3;
+- (void)logCounter:(id)arg1;
+- (void)logCounter:(id)arg1 value:(id)arg2;
+- (void)logCounter:(id)arg1 value:(id)arg2 eventName:(id)arg3;
+- (void)flush;
+- (void)logTimeSpentForModule:(id)arg1;
+- (void)saveTimeSpentForOrientationChange:(id)arg1;
+@end
+
+@interface IGAnalyticsEventCollector : NSObject
+- (void)analytics:(id)arg1 willLogEvent:(id)arg2 module:(id)arg3 extra:(id)arg4 time:(id)arg5 requestedLatency:(id)arg6;
+@end
+
+@interface FBAnalyticsBladeRunnerRequestStreamProvider : NSObject
+- (void)writeEventToStream:(id)arg1;
+@end
+
+@interface IGAnalyticsTimeSpent : NSObject
+- (void)save;
+- (void)saveWithTrigger:(id)arg1 extras:(id)arg2;
+@end
+
+@interface FBAnalyticsNetworkConfigurator : NSObject
+- (BOOL)performRequestWithContext:(id)arg1 requestContext:(id)arg2;
+@end
+
+@interface IGAnalyticsNetworkConfigurator : NSObject
+- (BOOL)performRequestWithContext:(id)arg1 requestContext:(id)arg2;
+@end
+
+@interface FBQPLHealthCounterLogger : NSObject
+- (void)startLogging:(id)arg1;
+- (void)logCounters;
+@end
+
+@interface IGNetworkDispatcherPerformanceLogger : NSObject
+- (void)startMarkerForRequest:(id)arg1 policy:(id)arg2;
+- (void)markRequestDidStart:(id)arg1;
+- (void)markRequest:(id)arg1 didReceiveResponse:(id)arg2;
+- (void)markRequest:(id)arg1 withResponseSize:(id)arg2;
+- (void)markRequestDidSucceed:(id)arg1;
+- (void)markRequestDidFail:(id)arg1;
+- (void)markRequestDidCancel:(id)arg1;
+@end
+
+@interface IGDataUsageLogger : NSObject
+- (void)logDataUsageForModule:(id)arg1 behavior:(id)arg2 requestType:(id)arg3 bytesReceived:(id)arg4 bytesSent:(id)arg5;
+- (void)logRealtimeDataUsageForTopic:(id)arg1 bytesReceived:(id)arg2 bytesSent:(id)arg3;
+- (void)sendAnalyticsForUserSessionAndReset:(id)arg1;
+@end
+
+@interface IGNetworkSignalLogger : NSObject
+- (void)logBssidAvailable;
+- (void)logBssidUnavailableNoWifi;
+- (void)logBssidUnavailableNoLocation;
+@end
+
+@interface IGAnalyticsEventNetworkLogger : NSObject
+- (void)logEventWithName:(id)arg1 module:(id)arg2 extraValues:(id)arg3 logger:(id)arg4;
+@end
+
+@interface METATerminationReporterReportUploader : NSObject
+- (void)uploadReports:(id)arg1 completion:(id)arg2;
+- (void)updateReportUploadStatusForPastRequestsWithCompletion:(id)arg1;
+@end
+
+@interface METATerminationReporterBackgroundNetworkClient : NSObject
+- (void)performRequest:(id)arg1 attemptStartHandler:(id)arg2 attemptCompletionHandler:(id)arg3 completion:(id)arg4;
+- (void)reconcilePastRequestsWithCompletion:(id)arg1;
+- (void)URLSessionDidFinishEventsForBackgroundURLSession:(id)arg1;
+@end
+
+@interface METATerminationReporterInProcessNetworkClient : NSObject
+- (void)performRequest:(id)arg1 attemptStartHandler:(id)arg2 attemptCompletionHandler:(id)arg3 completion:(id)arg4;
+- (void)reconcilePastRequestsWithCompletion:(id)arg1;
+@end
+
+@interface METATerminationReporterCrashpadReportProcessor : NSObject
+- (void)processReport:(id)arg1;
+@end
+
+@interface METATerminationReporterReportProcessorQPL : NSObject
+- (void)processReport:(id)arg1;
+@end
+
+@interface METATerminationReporterReportProcessorIGLog : NSObject
+- (void)processReport:(id)arg1;
+@end
+
+@interface METATerminationReporterReportProcessorBlackbox : NSObject
+- (void)processReport:(id)arg1;
+@end
+
+@interface METATerminationReporterReportProcessorGWPASan : NSObject
+- (void)processReport:(id)arg1;
+@end
+
+@interface METATerminationReporterReportProcessorZombie : NSObject
+- (void)processReport:(id)arg1;
+@end
+
+@interface FBSDKCrashHandler : NSObject
+- (void)_sendCrashLogs;
+@end
+
+@interface FBSDKCrashObserver : NSObject
+- (void)didReceiveCrashLogs:(id)arg1;
+@end
+
+@interface IGHangLoggerBreakpad : NSObject
+- (void)hangEventDidBegin:(id)arg1;
+- (void)hangEvent:(id)arg1 didExceedWatchdogTimeout:(id)arg2;
+- (void)hangEventDidUpdate:(id)arg1;
+- (void)hangEventDidEnterForeground:(id)arg1;
+- (void)hangEventDidEnterBackground:(id)arg1;
+- (void)hangEventDidEnd:(id)arg1;
+- (void)runLoopCompleted;
+@end
+
+@interface METAHangLoggerMME : NSObject
+- (void)hangEventDidBegin:(id)arg1;
+- (void)hangEvent:(id)arg1 didExceedWatchdogTimeout:(id)arg2;
+- (void)hangEventDidUpdate:(id)arg1;
+- (void)hangEventDidEnterForeground:(id)arg1;
+- (void)hangEventDidEnterBackground:(id)arg1;
+- (void)hangEventDidEnd:(id)arg1;
+- (void)runLoopCompleted;
+@end
+
+@interface METAHangLoggerQpl : NSObject
+- (void)hangEventDidBegin:(id)arg1;
+- (void)hangEvent:(id)arg1 didExceedWatchdogTimeout:(id)arg2;
+- (void)hangEventDidUpdate:(id)arg1;
+- (void)hangEventDidEnterForeground:(id)arg1;
+- (void)hangEventDidEnterBackground:(id)arg1;
+- (void)hangEventDidEnd:(id)arg1;
+- (void)runLoopCompleted;
+- (void)_hangQplMarkerStart:(id)arg1;
+- (void)_checkExceededMaxDuration:(id)arg1;
+@end
+
+@interface IGBugReportUploader : NSObject
+- (void)_submitBugReport:(id)arg1 bugReportUploadTimeout:(id)arg2 attachments:(id)arg3 retryCount:(id)arg4 maxRetryAttempts:(id)arg5 uploadResultPresenter:(id)arg6 reliabilityLogger:(id)arg7 entryIdHolder:(id)arg8;
+- (void)_submitBugReport:(id)arg1 bugReportUploadTimeout:(id)arg2 attachments:(id)arg3 maxRetryAttempts:(id)arg4 reliabilityLogger:(id)arg5 bugUploadSuccessBlock:(id)arg6 bugUploadFailedBlock:(id)arg7 allAttachmentsDoneBlock:(id)arg8 attachmentProgressBlock:(id)arg9;
+- (void)drainerSubmit:(id)arg1 attachments:(id)arg2 completion:(id)arg3;
+@end
+
+@interface IGBugReportUploaderWrapper : NSObject
+- (void)submitBugReport:(id)arg1 bugReportUploadTimeout:(id)arg2 attachments:(id)arg3 maxRetryAttempts:(id)arg4 uploadResultPresenter:(id)arg5 reliabilityLogger:(id)arg6;
+@end
+
+@interface METAAttributionLogger : NSObject
+- (void)flush;
+- (void)logError:(id)arg1;
+@end
+
+@interface METAAttributionSdkClientLogger : NSObject
+- (void)logEvent:(id)arg1;
+@end
+
+@interface FBSDKAppEvents : NSObject
+- (void)logEvent:(id)arg1;
+- (void)logEvent:(id)arg1 valueToSum:(id)arg2;
+- (void)logEvent:(id)arg1 parameters:(id)arg2;
+- (void)logEvent:(id)arg1 valueToSum:(id)arg2 parameters:(id)arg3;
+- (void)logEvent:(id)arg1 valueToSum:(id)arg2 parameters:(id)arg3 accessToken:(id)arg4;
+- (void)logEvent:(id)arg1 valueToSum:(id)arg2 parameters:(id)arg3 isImplicitlyLogged:(id)arg4 accessToken:(id)arg5;
+- (void)logInternalEvent:(id)arg1 isImplicitlyLogged:(id)arg2;
+- (void)logInternalEvent:(id)arg1 valueToSum:(id)arg2 isImplicitlyLogged:(id)arg3;
+- (void)logInternalEvent:(id)arg1 parameters:(id)arg2 isImplicitlyLogged:(id)arg3;
+- (void)logInternalEvent:(id)arg1 parameters:(id)arg2 isImplicitlyLogged:(id)arg3 accessToken:(id)arg4;
+- (void)logInternalEvent:(id)arg1 valueToSum:(id)arg2 parameters:(id)arg3 isImplicitlyLogged:(id)arg4;
+- (void)logInternalEvent:(id)arg1 valueToSum:(id)arg2 parameters:(id)arg3 isImplicitlyLogged:(id)arg4 accessToken:(id)arg5;
+- (void)logImplicitEvent:(id)arg1 valueToSum:(id)arg2 parameters:(id)arg3 accessToken:(id)arg4;
+- (void)flush;
+- (void)flushForReason:(id)arg1;
+- (void)flushOnMainQueue:(id)arg1 forReason:(id)arg2;
+- (void)publishInstall;
+- (void)activateApp;
+- (void)checkPersistedEvents;
+- (void)applicationDidBecomeActive;
+- (void)applicationMovingFromActiveStateOrTerminating;
+- (void)startObservingApplicationLifecycleNotifications;
+@end
+
+@interface FBSDKAppEventsStateManager : NSObject
+- (void)persistAppEventsData:(id)arg1;
+@end
+
+@interface FBSDKAppEventsDeviceInfo : NSObject
+- (void)_collectPersistentData;
+- (void)_collectGroup1Data;
+@end
+
+@interface FBSDKBackgroundEventLogger : NSObject
+- (void)logBackgroundRefreshStatus:(id)arg1;
+@end
+
+@interface FBSDKLoginManagerLogger : NSObject
+- (void)startSessionForLoginManager:(id)arg1;
+- (void)endSession;
+- (void)startAuthMethod:(id)arg1;
+- (void)endLoginWithResult:(id)arg1 error:(id)arg2;
+- (void)postLoginHeartbeat;
+- (void)heartbestTimerDidFire;
+- (void)willAttemptAppSwitchingBehaviorWithUrlScheme:(id)arg1;
+- (void)logEvent:(id)arg1 params:(id)arg2;
+- (void)logEvent:(id)arg1 result:(id)arg2 error:(id)arg3;
+@end

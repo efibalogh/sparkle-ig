@@ -79,6 +79,22 @@ marked **(restart)** and prompt for a relaunch when changed.
 
 ---
 
+## Data Privacy
+
+Open **Data Privacy** from the top of Sparkle Settings. Every switch is on by default, works immediately without a restart, and can be turned off individually.
+
+- **Block telemetry**: Stops Instagram from collecting usage analytics in the background. Signing in, messages and security checks keep working.
+- **Block analytics uploads**: Stops queued analytics data from being sent to Meta servers.
+- **Block performance & network logs**: Stops performance, network and data-usage logging.
+- **Block QPL C-core**: Turns off Instagram's QPL performance logging.
+- **Block crash & hang diagnostics**: Stops crash and hang reports from being processed or sent.
+- **Block bug report uploads**: Stops manual and automatic bug reports from being uploaded.
+- **Block attribution & ad SDK logs**: Stops ad and attribution SDKs from logging events or sending them.
+- **Block Meta SDK telemetry**: Stops Meta/Facebook SDK analytics, config checks and health checks.
+- **Block ad requests**: Stops Instagram from downloading ads.
+
+---
+
 ## Interface
 
 ### Notifications

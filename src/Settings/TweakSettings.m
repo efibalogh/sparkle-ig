@@ -11,6 +11,7 @@
 #import "Topics/SPKInterfaceSettingsProvider.h"
 #import "Topics/SPKMessagesSettingsProvider.h"
 #import "Topics/SPKProfileAnalyzerSettingsProvider.h"
+#import "Topics/SPKPrivacySettingsProvider.h"
 #import "Topics/SPKProfileSettingsProvider.h"
 #import "Topics/SPKReelsSettingsProvider.h"
 #import "Topics/SPKStoriesSettingsProvider.h"
@@ -23,6 +24,7 @@
         @{
             @"header" : @"",
             @"rows" : @[
+                [SPKPrivacySettingsProvider rootSetting],
                 [SPKGeneralSettingsProvider rootSetting],
                 [SPKInterfaceSettingsProvider rootSetting],
                 [SPKFeedSettingsProvider rootSetting],

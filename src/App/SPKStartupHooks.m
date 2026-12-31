@@ -7,6 +7,7 @@
 #import "SPKStabilityGuard.h"
 #import "../Features/Tools/SPKNetworkInterceptor.h"
 
+FOUNDATION_EXPORT void SPKInstallPrivacyHooks(void);
 FOUNDATION_EXPORT void SPKInstallLiquidGlassHooksIfEnabled(void);
 FOUNDATION_EXPORT void SPKInstallNativeTabBarHooksIfEnabled(void);
 FOUNDATION_EXPORT void SPKInstallProgressiveBlurHooksIfEnabled(void);
@@ -183,6 +184,8 @@ void SPKInstallLaunchCriticalHooks(void) {
         return;
     }
     SPKHookBisectSetCurrentSurface(@"Launch");
+    // Reads each switch at call time, so one launch can block any subset.
+    SPK_INSTALL(SPKInstallPrivacyHooks);
     // Installed first so requests made during startup are recorded. A no-op
     // unless recording is on.
     SPK_INSTALL(SPKNetworkInterceptorInstallIfEnabled);
