@@ -432,6 +432,7 @@ static NSArray *SPKMessagesSettingsSections(void) {
                                                                            icon:SPKSettingsIcon(@"story_preview")
                                                                     defaultsKey:@"msgs_chat_preview"],
                                                  SPKL(@"MESSAGES_MESSAGING_CHAT_PREVIEW_HELP"));
+    SPKSettingMarkedNew(chatPreview, @"v1.8.0");
     SPKSetting *previewSize = SPKSettingApplySelectedMenuIcon([SPKSetting menuCellWithTitle:SPKL(@"MESSAGES_MESSAGING_PREVIEW_SIZE_TITLE")
                                                                                        icon:SPKSettingsIcon(@"expand")
                                                                                        menu:SPKMessagePreviewSizeMenu()],
